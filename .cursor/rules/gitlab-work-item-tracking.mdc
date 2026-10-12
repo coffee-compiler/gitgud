@@ -1,0 +1,10 @@
+---
+description: When committing or opening a merge request, read the GitLab work item number from the branch name and add Closes #<n> to the merge request
+alwaysApply: false
+---
+
+# GitLab work item tracking
+
+- Read the current branch name when committing or opening a merge request.
+- If the branch name starts with digits and a hyphen, the digits are the GitLab work item number. For example, `42-add-lightbox` is work item 42.
+- When opening a merge request, if the branch name yields a work item number, put `Closes #<work-item-number>` in the description. For example, branch `42-add-lightbox` uses `Closes #42`. If the number is not known, omit the `Closes` line.
