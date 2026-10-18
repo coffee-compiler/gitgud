@@ -1,10 +1,20 @@
 ---
-description: When committing or opening a merge request, read the GitLab work item number from the branch name and add Closes #<n> to the merge request
-alwaysApply: false
+description: Before planning or editing code on main, ask whether a GitLab work item is needed and follow the git-workflow skill
+alwaysApply: true
 ---
 
-# GitLab work item tracking
+# Work item gate
 
-- Read the current branch name when committing or opening a merge request.
-- If the branch name starts with digits and a hyphen, the digits are the GitLab work item number. For example, `42-add-lightbox` is work item 42.
-- When opening a merge request, if the branch name yields a work item number, put `Closes #<work-item-number>` in the description. For example, branch `42-add-lightbox` uses `Closes #42`. If the number is not known, omit the `Closes` line.
+On `main`, before planning or writing code, ask:
+
+1. Create a new work item.
+2. Use an existing work item.
+3. No work item.
+
+If the message already chooses 1 or 2, or already gives a work item number, skip the question and follow the skill. If it already chooses 3, do the task on the current branch.
+
+Questions and explanations are not planning or code. Do not ask for those.
+
+For (1) and (2), do not plan or write code until the `git-workflow` skill has checked out the work-item branch. Follow that skill.
+
+For (3), do the task on the current branch.
