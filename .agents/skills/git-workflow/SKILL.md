@@ -1,63 +1,148 @@
 ---
 name: git-workflow
 description: >
-  Create and update GitLab work items, work-item branches, and merge requests
-  for compiledcoffee-dev/gitgud. Use when starting a work item, creating
-  or updating a branch, opening a merge request, or when the user says the
-  task is done.
+  Create and update GitLab work items, work-item branches, and merge requests related to a work item
+  in the repository that is used in this project.
+  Use when starting to plan a work item, starting to modify files in the project, creating
+  or updating a branch, opening a merge request or pushing fixes for a review on a merge request.
+  Do not use when the current project folder does not contain a git repository that is pushed to GitLab.
 ---
 
 # Git workflow
 
-Project: `compiledcoffee-dev/gitgud`. Use the GitLab tools already available. Do not decide that the work is finished.
+The current project in GitLab is the one the project folder is pushed to.
+Use the GitLab tools already available.
+Never guess the current work item. Use the rules below to get this information. You may only continue working without knowing the current work item if the user gave you explicit permission.
+Do not change repository files on `main` unless the user gave you explicit permission. Choosing "Continue without a work item" in the "Work item gate" section counts as that permission.
 
-## Branch name
+## Current work item
 
-`<number>-<slug>`. Lowercase the issue title, turn every run of non-letters and non-digits into one hyphen, and strip hyphens from both ends. Example: `Add lightbox.` is `42-add-lightbox`.
+The work item of the current branch is known when one of these applies, checked in this order:
 
-Parse a work item number only when the branch name starts with digits and a hyphen.
+1. The branch name starts with digits and a hyphen. The digits are the work item number. Check in GitLab that this work item exists. If it does not, continue with rule 2.
+2. An open merge request from this branch has a `Closes #<n>` line in its description. To find it, list the open merge requests of the project and keep those whose source branch equals the current branch. If there is one, use its `Closes #<n>`. If there are several (for example, with different target branches), list them with their target branch and `Closes` line, and ask the user which one belongs to this branch's work item. Do not pick one yourself.
+3. The user stated the work item for this branch.
 
-## When a branch is required
+On `main`, there is no current work item.
 
-Create or check out a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops after that update. It does not fetch, create a branch, or check out.
+## Work item gate
 
-## Update branches
+Before changing files in the repository, if the current branch is `main` or its work item is not known, ask the user:
 
-Do this only when this turn will change files in the repository. When a fast-forward of `main` or the work-item branch fails because the histories have split, stop and say that branch has diverged. Do not rebase, merge, or force-push to make that update succeed. When uncommitted changes block the update, name those paths and stop.
+1. Create a new work item.
+2. Use an existing work item.
+3. Continue without a work item.
 
-Look locally and on `origin` for a branch whose name starts with `<number>-`. The same name on both sides is one branch. If one name exists, that is the branch. If two different names match, stop and name them. If none exists, the branch name is `<number>-<slug>` from the issue title. Do not invent a second slug. Do not check out or create it in this step.
+If the message already chooses one of these, or already gives a work item number, skip the question. Questions, explanations, and planning are not changes to files in the repository. Do not ask for those.
 
-If `HEAD` is already that branch, stay. Fetch and fast-forward only that branch. Do not check out `main`. When `main` is not the current checkout, update it with a fetch refspec and do not check it out.
-
-Before checking out a different branch, make sure the current one is no longer needed. If there are uncommitted changes, stop. Do not stash, reset, or discard. If `HEAD` is a different branch and the tree is clean, including a clean `main`, tell the user which branch is checked out. After the user says it is okay, if `HEAD` is still the branch you named and there are no uncommitted changes, then check out or create: if that branch already exists, check it out; if it does not exist and `HEAD` is `main`, fast-forward `main` and create the branch from it; if it does not exist and `HEAD` is not `main`, ask whether to create it from `main` or from the current branch, and recommend `main`. If they choose `main`, and `HEAD` is still the branch you named and there are no uncommitted changes, fast-forward `main`, then create the branch from it. If they choose the current branch, and `HEAD` is still the branch you named and there are no uncommitted changes, create it from that branch. If creation loses a race because the name just appeared, use the existing branch.
-
-On the shared branch, do not revert paths this agent did not edit. If a commit would include other paths, do not commit yet. Name those paths and ask the user which to do: commit only the paths this agent edited, leave everything uncommitted, or include the other paths too.
+- For 1, follow the instructions in the "New work item" section.
+- For 2, follow the instructions in the "Existing work item" section. Do not change files in the repository until the branch for that work item is ready (see the "Work item on a differently named branch" and "Update branches" sections).
+- For 3, do the task on the current branch. On `main`, change files but never commit (see the "Commits" section). This choice holds for the current branch for the rest of the conversation, unless the user changes it.
 
 ## New work item
 
-Only for choice 1. A work item number uses the Existing work item section.
-
 Use the task the user already stated as the title. Ask what the task is only when it is unclear.
 
-Create an Issue in `compiledcoffee-dev/gitgud`. No labels. No assignee. Stop. Do not fetch, create a branch, or check out.
+Create a work item in the GitLab project the current repository belongs to. No labels. No assignee. Stop after creating the work item. Do not fetch, create a branch, or check out a branch. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
 ## Existing work item
 
-If the number is missing, ask for it. If that work item does not exist, say so, then create a new one or stop. Do not invent a number. Do not change repository files on `main`.
+If the work item number is missing, ask for it. If that work item does not exist, say so and ask the user whether to create a new one or stop. Do not invent a number.
 
-If it exists, read the description, comments, and related merge requests before changing files in the repository. Check out the branch only when this turn will change those files, using Update branches.
+If it exists, read the description, comments, and related merge requests before changing files in the repository. Get the branch ready only when this turn will change those files, using the "Work item on a differently named branch" and "Update branches" sections.
+
+## When a branch is required
+
+Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops after that update. It does not fetch, create a branch, or check out.
+
+## Commits
+
+When the current work item is known, every new commit message you write mentions `#<n>`. Commits that are moved or cherry-picked keep their messages. Do not put `Closes` in commit messages. If the work item is not known, omit `#<n>`.
+
+Never commit on `main`. If the user asks to commit there, do not commit. Say why, then ask whether to create a new work item or use an existing one. Get its branch ready by following the "Update branches" section (this counts as a turn that changes files in the repository) and keep the changes: skip the question from the "Uncommitted changes" section, because the changes belong on that branch. If git refuses because of these files, follow option 2 of the "Uncommitted changes" section. Then commit there.
+
+## Branch name
+
+`<number>-<slug>`. Lowercase the work item title, turn every run of non-letters and non-digits into one hyphen, and strip hyphens from both ends. Example: `Add lightbox.` is `42-add-lightbox`.
+
+## Work item on a differently named branch
+
+When the user chooses an existing work item while the current branch is not `main` and its name gives no work item (see rule 1 in the "Current work item" section): if the current branch's work item (see the "Current work item" section) is already this number, stay on it without asking. Otherwise, first look locally and on `origin` for a branch whose name starts with `<number>-`. If one exists, name it and the current branch and stop. Otherwise, ask whether to:
+
+1. Stay on the current branch and use it for this work item.
+2. Rename the branch to `<number>-<slug>`. The wording of this option depends on the branch:
+   - Not pushed: "Rename the branch". Rename it locally.
+   - Pushed, no merge request: "Rename locally and on the remote". Rename it locally, push the new name with `-u`, then delete the old remote branch.
+   - Pushed, with a merge request: "Rename locally and on the remote and create a new merge request". Rename it locally, push the new name with `-u`, open a new merge request (see the "Merge request" section), close the old merge request with a note linking the new one, then delete the old remote branch.
+
+## Uncommitted changes
+
+Whenever uncommitted changes would be affected by checking out a different branch or by updating a branch, name the changed paths and ask the user whether they want to:
+
+1. Stash the changed and new files and continue (Recommended)
+2. Keep the changed files and continue
+3. Discard the changes and continue
+4. Stop
+
+For 1, stash including untracked files, with a message that names the branch the changes came from: `git stash push -u -m "<branch>"`. Then look up the stash you just created and tell the user its exact reference and how to restore it, for example: "Restore with `git stash pop stash@{0}`; it is listed as `<branch>` in `git stash list`." Mention that the number can change when more stashes are added, so the name in `git stash list` is the reliable way to find it.
+
+For 2, if git refuses the checkout or update because of these files, name the conflicting files and ask again, offering only stash, discard, or stop.
+
+For 3, list the changed tracked files and the untracked files in two separate lists and ask for confirmation again. Discard the tracked changes only after the user confirms. Delete the untracked files only if the user also confirms that list.
+
+## Local commits on `main`
+
+Before the steps in the "Update branches" section create a branch from `main` or fast-forwards `main`, fetch and compare local `main` with `origin/main`. If local `main` has commits that `origin/main` does not have, list them (short hash and subject). Then check whether the branch for this work item already exists, locally or on `origin`, and ask the user, wording option 1 to say exactly what will happen:
+
+1. a) Branch does not exist yet: "Move the commit(s) to the new branch `<name>`". Create `<name>` from local `main` and check that it contains the commits.
+
+   b) Branch already exists: first check which of the listed commits `<name>` already contains, for example with `git cherry -v <name> main`. Then:
+      - Some are missing: "Cherry-pick the missing commit(s) onto `<name>`", naming the commits that are already there. Check out `<name>` and copy only the missing commits with `git cherry-pick`. On a conflict, run `git cherry-pick --abort`, move nothing, name the conflicting files and stop.
+      - All are already there: "Move `main` back; `<name>` already has the commit(s)". Check out `<name>` and cherry-pick nothing.
+2. "Leave the commit(s) on `main`". Do not touch local `main` and skip fast-forwarding it. Create the branch from `origin/main` instead.
+3. "Stop".
+
+Choosing option 1 also confirms moving `main` back to `origin/main`; do not ask again. Once the commits are on `<name>` and `<name>` is checked out, move `main` back with `git branch -f main origin/main`. Never reset `main` while it is checked out. Report which commits were moved and that `main` now matches `origin/main`.
+
+If `origin/main` also has commits that local `main` does not have, a branch created by option 1 a) sits on an old base. Tell the user. Only if that branch is not on `origin` yet, ask whether to rebase it onto `origin/main` or stay behind `main`. On a rebase conflict, run `git rebase --abort`, name the conflicting files, and keep the old base. This is the only rebase this skill allows.
+
+## Update branches
+
+Do this only when this turn will change files in the repository. Before fast-forwarding `main` or creating a branch from it, follow the instructions in the "Local commits on `main`" section. When a fast-forward of the work-item branch fails because the histories have split, stop and say that branch has diverged. Do not rebase, merge, or force-push to make that update succeed.
+
+If the current branch was kept for this work item (the user chose to stay, or it already belongs to it), that is the branch. Otherwise, look locally and on `origin` for a branch whose name starts with `<number>-`. The same name on both sides is one branch. If one name exists, that is the branch. If two different names match, stop and name them. If none exists, the branch name is `<number>-<slug>` from the work item title. Do not invent a second slug. Do not check out or create it in this step.
+
+If `HEAD` is already that branch, stay. Fetch and fast-forward only that branch. Do not check out `main`. You may pull `main` using `git pull --ff-only` if it is the current branch. When `main` is not the current branch, update it with a fetch refspec and do not check it out.
+
+If `HEAD` is a different branch, tell the user which branch is checked out. After the user says it is okay, and after the question from the "Uncommitted changes" section is resolved, check `HEAD` is still the branch you named, then check out or create: if that branch already exists, check it out; if it does not exist and `HEAD` is `main`, fast-forward `main` and create the branch from it; if it does not exist and `HEAD` is not `main`, ask whether to create it from `main` or from the current branch, and recommend `main`. If they choose `main`, and `HEAD` is still the branch you named, fast-forward `main`, then create the branch from it. If they choose the current branch, and `HEAD` is still the branch you named, create it from that branch. If creation loses a race because the name just appeared, use the existing branch.
+
+On every branch, do not revert paths this agent did not edit, unless the user confirmed Discard in the "Uncommitted changes" section. If a commit would include other paths, do not commit yet. Name those paths and ask the user which to do: commit only the paths this agent edited, leave everything uncommitted, or include the other paths too.
 
 ## Merge request
 
-`Closes #<n>` goes in the merge request description only. Do not put `Closes` in commit messages. Commit messages still mention `#<n>` through the GitLab workflow rule. If the number is not known, omit the `Closes` line.
+Push or open a merge request only from a branch that is not `main` and whose work item is known (see the "Current work item" section). Otherwise say why and stop.
 
-Push and open a merge request only when the current branch starts with digits and a hyphen. Otherwise stop.
+`Closes #<n>` goes in the merge request description only.
 
 When the user asks to open a merge request:
 
 - None exists: push and open one.
 - One exists, including when the create races: push and reply with that merge request. Do not open another.
 
-When creating a merge request, post one short note. Start it with the line **AI Code Review**. For that note, read the changes compared to `main` and the surrounding logic those changes can affect. For the code you read: review the code in a way that does not involve manual testing. Then list your findings. Each finding is at most two sentences. If there are none, say no issue was found. Anything hard to verify without further testing goes in a second list, **Potential findings**. Browser checks still apply while doing the work. A later push does not require another note.
+### Automatically review merge requests
 
-When the user says the task is done and does not mention a merge request, ask once only if the current branch starts with digits and a hyphen: "Push and open the merge request?" Yes does both, using the rules above. No stops and leaves the branch. Otherwise stop.
+There are two kinds of automatic reviews:
+
+1. **AI Code Review - MR**: review of all pushed commits in the work-item branch compared to `main`.
+2. **AI Code Review - CHANGES**: review of the commits newly pushed to the work-item branch, compared to the state before the push.
+
+Both kinds of reviews share the same style:
+Read the changes and the surrounding logic those changes can affect. For the code you read: review the code in a way that does not involve manual testing. Then list your findings. Each finding is at most two sentences. If there are none, say no issue was found. Anything hard to verify without further testing goes in a second list, **Potential findings**. Every finding and every potential finding gets a numeric ID so it can be easily identified. Findings and potential findings share one ID sequence per merge request, starting at 1. Before writing the findings, check earlier reviews on the merge request for findings. If a finding or potential finding is already present in an older review, reuse that ID, also when a potential finding is now confirmed; otherwise use the next unused number. Write each item as a bullet with a bold number, for example `- **4:** text`, so GitLab never renumbers it. Do not use `#` in front of the ID, as this represents work item numbers in GitLab.
+
+For any review but the first that is posted on the merge request, also estimate whether previous findings are fixed now. Once a review states a finding as fixed, do not mention it again unless a later commit re-introduces the issue. Exception: a re-review (see below) always ends with a **Previous findings** section that briefly summarizes the state of every earlier finding: still open, fixed, or left unchanged on purpose. Say so if there are none.
+
+When to post which review as a comment on the merge request:
+
+- Creating a merge request: post an **AI Code Review - MR**.
+- Pushing to an existing merge request because the user explicitly asked for the push: post an **AI Code Review - CHANGES**, unless the push only changes documentation, comments, or formatting. Agent instruction files, such as skills and Cursor rules, are not documentation for this purpose. If you skip it, say so in your reply. Pushes the user did not explicitly ask for get no review.
+- The user asks to re-review the merge request or to review it again, without further context on how: check whether uncommitted changes or unpushed commits exist. If they do, ask the user whether to commit and push them first, and do so if they say yes. That push gets no **AI Code Review - CHANGES**. Then post only an **AI Code Review - MR**.

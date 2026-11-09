@@ -1,20 +1,6 @@
 ---
-description: Before changing files in the repository on main, ask whether a GitLab work item is needed and follow the git-workflow skill
+description: Before changing files in the repository, follow the git-workflow skill
 alwaysApply: true
 ---
 
-# Work item gate
-
-On `main`, before changing files in the repository, ask:
-
-1. Create a new work item.
-2. Use an existing work item.
-3. No work item.
-
-If the message already chooses 1 or 2, or already gives a work item number, skip the question and follow the skill. If it already chooses 3, do the task on the current branch.
-
-Questions, explanations, and planning are not changes to files in the repository. Do not offer those choices for a question, an explanation, or planning.
-
-For (1) and (2), do not change files in the repository until the `git-workflow` skill has checked out the work-item branch. A turn that only creates or updates a work item does not create or check out a branch. Follow that skill.
-
-For (3), do the task on the current branch.
+Before changing files in the repository, follow the `git-workflow` skill.
