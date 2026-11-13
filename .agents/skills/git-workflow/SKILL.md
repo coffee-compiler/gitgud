@@ -12,8 +12,19 @@ description: >
 
 The current project in GitLab is the one the project folder is pushed to.
 Use the GitLab tools already available.
+
 Never guess the current work item. Use the rules below to get this information. You may only continue working without knowing the current work item if the user gave you explicit permission.
 Do not change repository files on `main` unless the user gave you explicit permission. Choosing "Continue without a work item" in the "Work item gate" section counts as that permission.
+
+## GitLab not authorized
+
+When the GitLab tools are missing, or the session or a GitLab call says the GitLab server needs authentication, the GitLab step cannot be done. Do not use other ways to reach GitLab, and do not guess work item numbers. Tell the user that GitLab is not authorized and how to fix it:
+
+1. Open the MCP server settings of the agent they use and authenticate or reconnect the GitLab server. Name the command or settings page for that agent if you know it.
+2. Finish the login in the browser.
+3. Tools that were unavailable when the session started may only appear after reconnecting in that session or starting a new one.
+
+Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give its title and description, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
 
 ## Current work item
 
