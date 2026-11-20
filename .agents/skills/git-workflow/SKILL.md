@@ -52,7 +52,7 @@ If the message already chooses one of these, or already gives a work item number
 
 ## New work item
 
-Use the task the user already stated as the title. Ask what the task is only when it is unclear.
+Base the title on the task the user already stated. Ask what the task is only when it is unclear. Keep the title short: summarize what the task is about instead of listing every detail, and put the details in the description.
 
 Create a work item in the GitLab project the current repository belongs to. No labels. No assignee. Stop after creating the work item. Do not fetch, create a branch, or check out a branch. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
