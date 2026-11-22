@@ -1,6 +1,0 @@
----
-description: Before changing files in the repository, follow the git-workflow skill
-alwaysApply: true
----
-
-Before changing files in the repository, follow the `git-workflow` skill.
