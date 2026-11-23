@@ -3,7 +3,7 @@
 Agent skills for working with GitLab work items, branches and merge requests. This repo is where
 they are developed.
 
-- `.agents/skills/git-workflow/`: the workflow skill (Claude Code, Cursor and other agents)
+- `skills/git-workflow/`: the workflow skill (Claude Code, Cursor and other agents)
 
 `main` is the released version. Only push finished changes there.
 
