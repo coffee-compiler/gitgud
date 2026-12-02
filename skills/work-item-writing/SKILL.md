@@ -141,7 +141,7 @@ A comment is only for context that fits neither the title nor the description. T
 - A specific test that can show the work item is done.
 - Open questions the user cannot answer yet, as a list.
 
-Add the comment when you create or edit the work item. Skip it when you have nothing that belongs there. When GitLab is not authorized, give this comment text with the title and description for the user to paste.
+Add the comment when you create or edit the work item. Leave out anything an existing comment already says, and skip the comment when nothing is left. When GitLab is not authorized, give this comment text with the title and description for the user to paste.
 
 ## Linked Work Items
 
