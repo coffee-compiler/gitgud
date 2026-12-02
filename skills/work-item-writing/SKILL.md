@@ -54,7 +54,13 @@ A bug is existing behavior that does not work as intended. For a bug, replace `#
 ### Actual Behavior
 ```
 
-At least one of Functional Context and Technical Context is required. Leave the other out when it has nothing of its own to say. Task Description is required. For a bug, Bug Description is required instead. In it, Actual Behavior is required. Add Steps to Reproduce, Environment, and Expected Behavior only when they say something that is not obvious. Leave out Expected Behavior when it is only a check for done. When Actual Behavior is the only part, leave out its subheading and write it directly under `## Bug Description`. Out of Scope is optional: add it when something a reader could expect to be included is not part of the work item, and leave it out otherwise. Acceptance Criteria is required and always last.
+Which sections are required:
+
+- Functional Context and Technical Context: at least one is required. Leave the other out when it has nothing of its own to say.
+- Task Description: required. For a bug, Bug Description is required instead.
+- Bug Description: Actual Behavior is required. Add Steps to Reproduce, Environment, and Expected Behavior only when they say something that is not obvious. When Actual Behavior is the only part, leave out its subheading and write it directly under `## Bug Description`.
+- Out of Scope: optional. Add it when something a reader could expect to be included is not part of the work item.
+- Acceptance Criteria: required, and always last.
 
 ### Functional Context and Technical Context
 
