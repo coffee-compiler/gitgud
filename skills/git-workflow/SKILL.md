@@ -62,7 +62,7 @@ Follow the work-item-writing skill for the title, the description, the comment, 
 
 Create each work item in the GitLab project the current repository belongs to. No labels. No assignee. Then add its comment when that skill produced one, and add the links when it named any. The comment, the links, and every work item from a confirmed split are part of creating the work item.
 
-Stop once that is done. Do nothing else until then: do not fetch, create a branch, or check out a branch. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there. When a split created more than one work item, ask which of them the changes belong to, and use only that one's branch.
+Stop once that is done. Do not fetch, create a branch, or check out a branch in this turn. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
 ## Existing work item
 
