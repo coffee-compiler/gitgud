@@ -30,7 +30,7 @@ When a required section is still missing, name it and ask whether to rewrite the
 
 ## Title
 
-About five words, and never more than ten. Summarize what needs to be done. For a bug, name what goes wrong instead, for example "Fullscreen button does nothing". The detail belongs in the description.
+The title summarizes what needs to be done. Aim for 3–5 words, and never use more than ten. For a bug, name what goes wrong instead, for example "Fullscreen button does nothing". The detail belongs in the description.
 
 ## Description
 
