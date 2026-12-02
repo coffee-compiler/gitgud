@@ -83,7 +83,7 @@ Good: When a user opens an album, the images appear almost immediately. Make thi
 
 For a bug, a task description would only say "fix the bug", so the bug sections take its place. Actual Behavior says what happens. Expected Behavior says what should happen instead. Steps to Reproduce says how to make the bug happen. Environment says where it happens, such as the version, browser, or device, when that matters.
 
-Leave out a section the reader can infer from the others. Do not invent steps or an environment. When you do not know them, leave the section out.
+Do not invent steps or an environment. When you do not know them, leave the section out.
 
 Bad:
 
