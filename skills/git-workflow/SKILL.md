@@ -56,10 +56,6 @@ If the message already chooses one of these, or already gives a work item number
 - For 2, follow the instructions in the "Existing work item" section. Do not change files in the repository until the branch for that work item is ready (see the "Work item on a differently named branch" and "Update branches" sections).
 - For 3, do the task on the current branch. On `main`, change files but never commit (see the "Commits" section). This choice holds for the current branch for the rest of the conversation, unless the user changes it.
 
-## Comment
-
-Add the comment, if one was written, when you create or edit the work item. Leave out anything an existing comment already says, and skip the comment when nothing is left. Post the comment on the work item.
-
 ## Links
 
 When the user or the conversation already names a work item that is related to this one, link the two in GitLab. Do not search for related work items. After a confirmed split, link the resulting work items to each other.
@@ -84,7 +80,7 @@ When a required section is still missing, name it and ask whether to rewrite the
 
 Write the title, description, and comment, then follow the "Splitting a work item" section, before creating anything in GitLab. Ask what the task is only when it is unclear.
 
-Create the one work item, or each work item of a confirmed split, in the GitLab project the current repository belongs to. No labels. No assignee. Then add its comment (see the "Comment" section) and add its links (see the "Links" section). The comment, the links, and every work item from a confirmed split are part of creating the work item.
+Create the one work item, or each work item of a confirmed split, in the GitLab project the current repository belongs to. No labels. No assignee. Then post its comment, if one was written, and add its links (see the "Links" section). The comment, the links, and every work item from a confirmed split are part of creating the work item.
 
 Stop once that is done. Do not fetch, create a branch, or check out a branch in this turn. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
@@ -94,9 +90,9 @@ If the work item number is missing, ask for it. If that work item does not exist
 
 If it exists, read the description, comments, and related merge requests before changing files in the repository.
 
-To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab and add its comment (see the "Comment" section).
+To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab and post its comment, if one was written.
 
-When it has not been started, follow the "Splitting a work item" section before any branch step in this turn. If the user confirms the split, update the part this work item keeps, add its comment (see the "Comment" section), and create each other part as in the "New work item" section.
+When it has not been started, follow the "Splitting a work item" section before any branch step in this turn. If the user confirms the split, update the part this work item keeps, post its comment, if one was written, and create each other part as in the "New work item" section.
 
 Get the branch ready only when this turn will change files in the repository, and only after that, using the "Work item on a differently named branch" and "Update branches" sections.
 

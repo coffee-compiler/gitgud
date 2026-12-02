@@ -122,3 +122,5 @@ A comment is only for context that fits neither the title nor the description. T
 - A decision the user made, or that you made with the user, and why, from the state of the project. Call it a decision only after the user confirmed it. Until then, write it as a recommendation.
 - A specific test that can show the work item is done.
 - Open questions the user cannot answer yet, as a list.
+
+Leave out anything an existing comment already says, and skip the comment when nothing is left.
