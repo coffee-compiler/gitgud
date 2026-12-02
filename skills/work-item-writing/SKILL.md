@@ -1,32 +1,17 @@
 ---
 name: work-item-writing
 description: >
-  Write the title and description of a GitLab work item.
-  Use when writing a new work item, or when the user asks to edit an existing work item's text.
-  Do not rewrite a work item the user did not ask to change.
+  Manual for writing a work item's title, description, and comment.
+  Use whenever work item text is written.
 ---
 
 # Writing a Work Item
 
-This skill is a manual on how a work item's title and description should be written. It also covers what context can be added as a comment when it does not fit into the work item's title or description, when to split a work item, and how to link related work items.
+This skill is a manual for writing a work item's title, description, and comment. These rules apply to all work item text you write.
 
 Keep every part as short as it can be without dropping something that matters. Prefer wording that stays true when the implementation changes, unless a specific detail is the requirement. State the goal. Finding the solution is part of doing the work item.
 
 Do not invent context, requirements, numbers, steps, or environments. Write only what the user told you or what you can see in the project. Ask the user, or leave the part out.
-
-## When to Apply the Rules for How Work Items Are Written
-
-### New Work Item
-
-Follow the rules for how work items are written for every **new** work item you write.
-
-### Editing an Existing Work Item
-
-Follow these rules only when the user asks to edit its text, or confirms a suggestion to rewrite it. Change only the part they asked for.
-
-A required section is missing when a section the Description rules below mark as required is absent. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
-
-When a required section is still missing, name it and ask whether to rewrite the work item to these rules. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment (see Comments). Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
 
 ## Title
 
@@ -34,7 +19,7 @@ The title summarizes what needs to be done. Aim for 3–5 words, and never use m
 
 ## Description
 
-Write the description in markdown. Use these headings, in this order:
+Write the description in markdown. Do not repeat links to other work items in the description. Use these headings, in this order:
 
 ```
 ## Functional Context
@@ -129,12 +114,6 @@ You can leave out a criterion that another criterion already implies.
 
 Leave out a point that another section already makes. When a sentence in the Task Description, or in a bug's Expected Behavior, is really a check for done, keep it in the Acceptance Criteria and drop it from there.
 
-## Splitting a Work Item
-
-When a work item has more than one goal that could be delivered and checked on its own, or more than 8 acceptance criteria, name the work items you would split it into and ask the user. Write one work item unless they confirm the split. After a split, link the resulting work items to each other (see Linked Work Items).
-
-This applies to a new work item, and to an existing one that has not been started: it has no related merge request, and it is not marked as in progress or assigned in GitLab. When you split an existing work item, it keeps one part, and the other parts become new work items.
-
 ## Comments
 
 A comment is only for context that fits neither the title nor the description. That context includes:
@@ -142,9 +121,3 @@ A comment is only for context that fits neither the title nor the description. T
 - A decision the user made, or that you made with the user, and why, from the state of the project. Call it a decision only after the user confirmed it. Until then, write it as a recommendation.
 - A specific test that can show the work item is done.
 - Open questions the user cannot answer yet, as a list.
-
-Add the comment when you create or edit the work item. Leave out anything an existing comment already says, and skip the comment when nothing is left. When GitLab is not authorized, give this comment text with the title and description for the user to paste.
-
-## Linked Work Items
-
-When the user or the conversation already names a work item that is related to this one, link the two in GitLab. Do not search for related work items, and do not repeat the links in the description. When GitLab is not authorized, name the links for the user to add.

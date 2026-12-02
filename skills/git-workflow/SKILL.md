@@ -2,7 +2,8 @@
 name: git-workflow
 description: >
   Create and update GitLab work items, work-item branches, and merge requests related to a work item
-  in the repository that is used in this project.
+  in the repository that is used in this project. Follow the work-item-writing skill whenever
+  work item text is written.
   Use when starting to plan a work item, starting to modify files in the project, creating
   or updating a branch, opening a merge request or pushing fixes for a review on a merge request.
   Do not use when the current project folder does not contain a git repository that is pushed to GitLab.
@@ -56,11 +57,39 @@ If the message already chooses one of these, or already gives a work item number
 - For 2, follow the instructions in the "Existing work item" section. Do not change files in the repository until the branch for that work item is ready (see the "Work item on a differently named branch" and "Update branches" sections).
 - For 3, do the task on the current branch. On `main`, change files but never commit (see the "Commits" section). This choice holds for the current branch for the rest of the conversation, unless the user changes it.
 
+## Work item text
+
+Whenever a work item's title, description, or comment is written, follow the work-item-writing skill for that text.
+
+## Comment
+
+A comment holds only what the work-item-writing skill allows. Add it when you create or edit the work item. Leave out anything an existing comment already says, and skip the comment when nothing is left. Post the comment on the work item.
+
+## Links
+
+When the user or the conversation already names a work item that is related to this one, link the two in GitLab. Do not search for related work items. After a confirmed split, link the resulting work items to each other.
+
+## Splitting a work item
+
+After the work-item-writing skill has written a work item, check whether it holds too much work: more than one goal that could be delivered and checked on its own, or more than 8 acceptance criteria. If it does not, keep that one work item.
+
+If it does, name the work items you would split it into and ask the user. Keep the one work item unless they confirm the split. When they confirm, use the work-item-writing skill again for the text of each resulting work item. Link those work items to each other, as in the "Links" section.
+
+The same check applies to an existing work item that has not been started: it has no related merge request, and it is not marked as in progress or assigned in GitLab. When you split it, it keeps one part, and the other parts become new work items.
+
+## Editing an existing work item
+
+Do not rewrite a work item the user did not ask to change. Edit its text only when the user asks, or confirms a suggestion to rewrite it. Change only the part they asked for. Use the work-item-writing skill for the new text of the parts being changed.
+
+A required section is missing when a section the work-item-writing skill marks as required is absent. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
+
+When a required section is still missing, name it and ask whether to rewrite the work item to those rules. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
+
 ## New work item
 
-Follow the work-item-writing skill for the title, the description, the comment, the links, and a split. Ask what the task is only when it is unclear.
+Follow the "Work item text" section, then the "Splitting a work item" section, before creating anything in GitLab. Ask what the task is only when it is unclear.
 
-Create each work item in the GitLab project the current repository belongs to. No labels. No assignee. Then add its comment when that skill produced one, and add the links when it named any. The comment, the links, and every work item from a confirmed split are part of creating the work item.
+Create the one work item, or each work item of a confirmed split, in the GitLab project the current repository belongs to. No labels. No assignee. Then add its comment (see the "Comment" section) and add its links (see the "Links" section). The comment, the links, and every work item from a confirmed split are part of creating the work item.
 
 Stop once that is done. Do not fetch, create a branch, or check out a branch in this turn. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
@@ -68,9 +97,13 @@ Stop once that is done. Do not fetch, create a branch, or check out a branch in 
 
 If the work item number is missing, ask for it. If that work item does not exist, say so and ask the user whether to create a new one or stop. Do not invent a number.
 
-If it exists, read the description, comments, and related merge requests before changing files in the repository. Get the branch ready only when this turn will change those files, using the "Work item on a differently named branch" and "Update branches" sections.
+If it exists, read the description, comments, and related merge requests before changing files in the repository.
 
-If the user confirms a split of this work item, follow the work-item-writing skill for the part it keeps, update that work item, and add its comment when that skill produced one. Create each new part as in the "New work item" section. Finish that before any branch step in this turn.
+To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab and add its comment (see the "Comment" section).
+
+When it has not been started, follow the "Splitting a work item" section before any branch step in this turn. If the user confirms the split, update the part this work item keeps, add its comment (see the "Comment" section), and create each other part in the GitLab project with no labels and no assignee, then its comment and its links (see the "Links" section).
+
+Get the branch ready only when this turn will change files in the repository, and only after that, using the "Work item on a differently named branch" and "Update branches" sections.
 
 ## When a branch is required
 
