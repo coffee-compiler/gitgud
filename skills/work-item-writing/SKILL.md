@@ -44,17 +44,26 @@ Write the description in markdown. Use these headings, in this order:
 ## Acceptance Criteria
 ```
 
-At least one of Functional Context and Technical Context is required. Leave the other out when it has nothing of its own to say. Task Description is required. Out of Scope is optional: add it when something a reader could expect to be included is not part of the work item, and leave it out otherwise. Acceptance Criteria is required and always last.
+For a bug, replace `## Task Description` with these headings, in this order:
+
+```
+## Steps to Reproduce
+## Environment
+## Expected Behavior
+## Actual Behavior
+```
+
+At least one of Functional Context and Technical Context is required. Leave the other out when it has nothing of its own to say. Task Description is required. For a bug, Actual Behavior is required instead. Add Steps to Reproduce, Environment, and Expected Behavior only when they say something that is not obvious. When Actual Behavior is the only bug section, name it `## Bug Description`. Out of Scope is optional: add it when something a reader could expect to be included is not part of the work item, and leave it out otherwise. Acceptance Criteria is required and always last.
 
 ### Functional Context and Technical Context
 
 Each section is one to five sentences.
 
-Functional Context says why the work item exists: the feature that is needed, or the bug that occurred. It stays free of technicalities.
+Functional Context says why the work item exists: the feature that is needed, or the bug that occurred. For a bug, say why it matters, such as its impact, and leave the behavior to the bug sections. It stays free of technicalities.
 
 Technical Context holds technical facts that do not fit Functional Context, or that are the only reason the work item exists. It is the current state of the project and how the code is written or works. Example: a library is outdated and has a security issue.
 
-These sections state what is true. What needs to be done belongs in Task Description.
+These sections state what is true. What needs to be done belongs in Task Description, and how a bug behaves belongs in the bug sections.
 
 Do not invent context. When you cannot write at least one context section from what the user told you and what you can see in the project, ask the user.
 
@@ -69,6 +78,30 @@ Describe the behavior the user or the developer should get. Leave out file names
 Bad: In album.ts lines 234-345 there is a function called layoutAlbums. It fades each photo in a photo frame from black over 100ms. Change that to 300ms so it feels smoother.
 
 Good: When a user opens an album, the images appear almost immediately. Make this smoother.
+
+### Bug Sections
+
+For a bug, a task description would only say "fix the bug", so the bug sections take its place. Actual Behavior says what happens. Expected Behavior says what should happen instead. Steps to Reproduce says how to make the bug happen. Environment says where it happens, such as the version, browser, or device, when that matters.
+
+Leave out a section the reader can infer from the others. Do not invent steps or an environment. When you do not know them, leave the section out.
+
+Bad:
+
+```
+## Steps to Reproduce
+Click the Fullscreen Button in the Gallery.
+## Expected Behavior
+Clicking the Fullscreen Button enables fullscreen.
+## Actual Behavior
+When I click the Fullscreen Button, nothing happens.
+```
+
+Good:
+
+```
+## Bug Description
+Clicking the Fullscreen Button in the Gallery does nothing.
+```
 
 ### Out of Scope
 
