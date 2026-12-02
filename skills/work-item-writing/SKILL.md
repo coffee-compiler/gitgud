@@ -12,6 +12,8 @@ This skill is a manual on how a work item's title and description should be writ
 
 Keep every part as short as it can be without dropping something that matters. Prefer wording that stays true when the implementation changes, unless a specific detail is the requirement. State the goal. Finding the solution is part of doing the work item.
 
+Do not invent context, requirements, numbers, steps, or environments. Write only what the user told you or what you can see in the project. Ask the user, or leave the part out.
+
 ## When to apply the rules for how work items are written
 
 ### New work item
@@ -64,7 +66,7 @@ Technical Context holds technical facts that do not fit Functional Context, or t
 
 These sections state what is true. What needs to be done belongs in Task Description. For a bug, Bug Description takes its place.
 
-Do not invent context. When you cannot write at least one context section from what the user told you and what you can see in the project, ask the user.
+When you cannot write at least one context section, ask the user.
 
 ### Task Description
 
@@ -81,8 +83,6 @@ Good: When a user opens an album, the images appear almost immediately. Make thi
 ### Bug Description
 
 For a bug, a task description would only say "fix the bug", so Bug Description takes its place. Actual Behavior says what happens. Expected Behavior says what should happen instead. Steps to Reproduce says how to make the bug happen. Environment says where it happens, such as the version, browser, or device, when that matters.
-
-Do not invent steps or an environment. When you do not know them, leave that subheading out.
 
 Bad:
 
