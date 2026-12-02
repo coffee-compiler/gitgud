@@ -3,7 +3,7 @@ name: work-item-writing
 description: >
   Write or rewrite a work item's title, description, or comment, including text
   given to the user to paste instead of being created in GitLab. Check an existing
-  work item for missing required sections. Use whenever you write, rewrite, or check a work item's title, description, or comment, also when another skill or workflow creates or edits the work item.
+  work item for missing required sections. Use whenever you write, rewrite, or check a work item's title or description, also when another skill or workflow creates or edits the work item.
 ---
 
 # Writing a Work Item
