@@ -58,7 +58,7 @@ If the message already chooses one of these, or already gives a work item number
 
 ## Comment
 
-Add a comment when you create or edit the work item. Leave out anything an existing comment already says, and skip the comment when nothing is left. Post the comment on the work item.
+Add the comment, if one was written, when you create or edit the work item. Leave out anything an existing comment already says, and skip the comment when nothing is left. Post the comment on the work item.
 
 ## Links
 
@@ -78,7 +78,7 @@ Do not rewrite a work item the user did not ask to change. Edit its text only wh
 
 A required section of the description is missing when that section is absent. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
 
-When a required section is still missing, name it and ask whether to rewrite the missing parts. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
+When a required section is still missing, name it and ask whether to rewrite the work item. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
 
 ## New work item
 
