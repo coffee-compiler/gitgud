@@ -113,6 +113,10 @@ A checklist, one `- [ ]` item per criterion. Each criterion is at most one or tw
 
 Write each one so a developer can check it, and a non-technical customer can check it when the work is not purely technical. Keep each criterion as non-technical as the work item allows.
 
+Leave out checks that every work item needs anyway, such as tests passing, a code review, a green pipeline, or updated documentation, unless the work item is about that very thing.
+
+You can leave out a criterion that another criterion already implies.
+
 Leave out a point that another section already makes. When a sentence in the Task Description is really a check for done, keep it in the Acceptance Criteria and drop it from the Task Description.
 
 ## Comments
