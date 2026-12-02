@@ -58,7 +58,7 @@ If the message already chooses one of these, or already gives a work item number
 
 ## Work item text
 
-Before writing any title, description, or comment, load the work-item-writing skill and follow it for that text. If you cannot invoke a skill by name, read `../work-item-writing/SKILL.md`. The same relative path works in this repo and in an installed `.agents/skills/`. If neither works, tell the user the skill is missing instead of writing the text.
+Before writing or checking a work item's title, description, or comment, load the work-item-writing skill and follow it. If you cannot invoke a skill by name, read `../work-item-writing/SKILL.md` relative to the folder of this `SKILL.md` file: the `work-item-writing` folder next to the `git-workflow` skill folder. In this repo that file is `skills/work-item-writing/SKILL.md`. When the skill is installed, it is `.agents/skills/work-item-writing/SKILL.md`. If neither works, tell the user the skill is missing instead of writing or checking the text.
 
 ## Comment
 
