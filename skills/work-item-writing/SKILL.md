@@ -1,8 +1,10 @@
 ---
 name: work-item-writing
 description: >
-  Manual for writing a work item's title, description, and comment.
-  Use whenever work item text is written.
+  Write or rewrite a work item's title, description, or comment, including text
+  given to the user to paste instead of being created in GitLab. Check an existing
+  work item for missing required sections. Use when another skill or workflow
+  creates or edits the work item.
 ---
 
 # Writing a Work Item
