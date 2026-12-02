@@ -113,6 +113,8 @@ A checklist, one `- [ ]` item per criterion. Each criterion is at most one or tw
 
 Write each one so a developer can check it, and a non-technical customer can check it when the work is not purely technical. Keep each criterion as non-technical as the work item allows.
 
+For a bug, state the behavior that should happen, not just that the bug is fixed.
+
 Leave out checks that every work item needs anyway, such as tests passing, a code review, a green pipeline, or updated documentation, unless the work item is about that very thing.
 
 You can leave out a criterion that another criterion already implies.
