@@ -38,13 +38,13 @@ On `main`, there is no current work item.
 
 ## Current branch
 
-A branch read from the start of the session does not show which branch is checked out. The user may have switched after the session started. Before you state the current checkout or ask the user to change branches, read the current checkout and use that for the statement and the question. Read what that statement needs, such as the branch name or `git status`.
+A branch read from the start of the session is not a reliable source to know which branch is checked out. The user may have switched after the session started. Before you state the current checkout or ask the user to change branches, read the current checkout and use that for the statement and the question. Read what that statement needs, such as the branch name or `git status`.
 
 A read already made for that statement can be reused until you tell the user or ask. Read the checkout again when you need a newer one, including the check immediately before a checkout in "Update branches".
 
 ## Work item gate
 
-Before changing files in the repository, a branch read from the start of the session does not show that the user is on `main`. Apply "Current branch" before you say so or ask. If the current branch is `main` or its work item is not known, ask the user:
+Before changing files in the repository, a branch read from the start of the session is not a reliable source to know that the user is on `main`. Apply "Current branch" before you say so or ask. If the current branch is `main` or its work item is not known, ask the user:
 
 1. Create a new work item.
 2. Use an existing work item.
