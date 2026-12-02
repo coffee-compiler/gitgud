@@ -38,9 +38,9 @@ On `main`, there is no current work item.
 
 ## Current branch
 
-A branch read from the start of the session does not show which branch is checked out. The user may have switched after the session started. Immediately before you tell the user which branch is checked out, say they are on `main`, or ask them to switch, stay, or rename, read the current branch name and use it for that statement and that question. Reading the name is enough. Do not run `git status` for this.
+A branch read from the start of the session does not show which branch is checked out. The user may have switched after the session started. Before you state the current checkout or ask the user to change branches, read the current checkout and use that for the statement and the question. Read what that statement needs, such as the branch name or `git status`.
 
-If this turn already did that read and has not told the user or asked since, use it. Do not read the branch again until the next time you would state it or ask. The check immediately before a checkout, in "Update branches", still applies. Do not read the branch before a commit, a review, or a GitLab call.
+A read already made for that statement can be reused until you tell the user or ask. Read the checkout again when you need a newer one, including the check immediately before a checkout in "Update branches".
 
 ## Work item gate
 
