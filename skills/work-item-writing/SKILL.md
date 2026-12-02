@@ -63,7 +63,7 @@ Functional Context says why the work item exists: the feature that is needed, or
 
 Technical Context holds technical facts that do not fit Functional Context, or that are the only reason the work item exists. It is the current state of the project and how the code is written or works. Example: a library is outdated and has a security issue.
 
-These sections state what is true. What needs to be done belongs in Task Description, and how a bug behaves belongs in the bug sections.
+These sections state what is true. What needs to be done belongs in Task Description. For a bug, the bug sections take its place.
 
 Do not invent context. When you cannot write at least one context section from what the user told you and what you can see in the project, ask the user.
 
