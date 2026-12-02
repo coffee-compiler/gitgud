@@ -26,7 +26,7 @@ Follow these rules only when the user asks to edit its text, or confirms a sugge
 
 A required section is missing when a section the Description rules below mark as required is absent. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
 
-When a required section is still missing, name it and ask whether to rewrite the work item to these rules. In the question, name each part that would change: the missing sections, the title, and any text that fits no section, such as a decision or a test note, that would move into a comment (see Comments). Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
+When a required section is still missing, name it and ask whether to rewrite the work item to these rules. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment (see Comments). Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
 
 ## Title
 
