@@ -6,7 +6,7 @@ description: >
   Do not rewrite a work item the user did not ask to change.
 ---
 
-# Writing a work item
+# Writing a Work Item
 
 This skill is a manual on how a work item's title and description should be written. It also covers what context can be added as a comment when it does not fit into the work item's title or description. Creating the work item in GitLab is the git-workflow skill.
 
@@ -14,13 +14,13 @@ Keep every part as short as it can be without dropping something that matters. P
 
 Do not invent context, requirements, numbers, steps, or environments. Write only what the user told you or what you can see in the project. Ask the user, or leave the part out.
 
-## When to apply the rules for how work items are written
+## When to Apply the Rules for How Work Items Are Written
 
-### New work item
+### New Work Item
 
 Follow the rules for how work items are written for every **new** work item you write.
 
-### Editing an existing work item
+### Editing an Existing Work Item
 
 Follow these rules only when the user asks to edit its text, or confirms a suggestion to rewrite it. Change only the part they asked for.
 
