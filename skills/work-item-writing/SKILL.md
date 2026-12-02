@@ -68,7 +68,7 @@ Do not invent context. When you cannot write at least one context section from w
 
 ### Task Description
 
-Say what needs to be done, as prose or as a todo list, whichever fits.
+Say what needs to be done, as prose or as a list, whichever fits. Use plain bullets for a list, not checkboxes, because GitLab counts every checkbox in the work item's progress. Only Acceptance Criteria uses checkboxes.
 
 State the goal from the user's point of view, or from the developer's when the work is technical. Leave out the solution.
 
