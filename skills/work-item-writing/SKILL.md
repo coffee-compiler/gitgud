@@ -8,7 +8,7 @@ description: >
 
 # Writing a Work Item
 
-This skill is a manual on how a work item's title and description should be written. It also covers what context can be added as a comment when it does not fit into the work item's title or description, when to split a work item, and how to link related work items. Creating the work item in GitLab is the git-workflow skill.
+This skill is a manual on how a work item's title and description should be written. It also covers what context can be added as a comment when it does not fit into the work item's title or description, when to split a work item, and how to link related work items.
 
 Keep every part as short as it can be without dropping something that matters. Prefer wording that stays true when the implementation changes, unless a specific detail is the requirement. State the goal. Finding the solution is part of doing the work item.
 

@@ -24,7 +24,7 @@ When the GitLab tools are missing, or the session or a GitLab call says the GitL
 2. Finish the login in the browser.
 3. Tools that were unavailable when the session started may only appear after reconnecting in that session or starting a new one.
 
-Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give its title and description, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
+Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, follow the work-item-writing skill and give the title, description, and comment ready to paste, and name the links for the user to add. When the user confirmed a split, do this for every resulting work item. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
 
 ## Current work item
 
@@ -58,9 +58,13 @@ If the message already chooses one of these, or already gives a work item number
 
 ## New work item
 
-Base the title on the task the user already stated. Ask what the task is only when it is unclear. Keep the title short: summarize what the task is about instead of listing every detail, and put the details in the description.
+Follow the work-item-writing skill for the title, the description, the comment, the links, and a split. Ask what the task is only when it is unclear.
 
-Create a work item in the GitLab project the current repository belongs to. No labels. No assignee. Stop after creating the work item. Do not fetch, create a branch, or check out a branch. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
+If that skill calls for a split, name the work items and ask the user before creating any of them.
+
+Create each work item in the GitLab project the current repository belongs to. No labels. No assignee. Then add its comment when that skill produced one, and add the links when it named any. Create one work item unless the user confirms the split. When they do, create each resulting work item that way and link those work items to each other. The comment, the links, and those work items are part of creating the work item.
+
+Stop once that is done. Do not fetch, create a branch, or check out a branch. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
 ## Existing work item
 
@@ -68,9 +72,11 @@ If the work item number is missing, ask for it. If that work item does not exist
 
 If it exists, read the description, comments, and related merge requests before changing files in the repository. Get the branch ready only when this turn will change those files, using the "Work item on a differently named branch" and "Update branches" sections.
 
+If the user confirms a split of this work item, follow the work-item-writing skill for the part it keeps, update that work item, and add its comment when that skill produced one. Create each new part as in the "New work item" section, including its comment, and link the resulting work items to each other. Finish that before any branch step in this turn.
+
 ## When a branch is required
 
-Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops after that update. It does not fetch, create a branch, or check out.
+Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops once the work item is created or updated, including its comment, its links, and any work items from a confirmed split. It does not fetch, create a branch, or check out.
 
 ## Commits
 
