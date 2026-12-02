@@ -129,5 +129,6 @@ A comment is only for context that fits none of the sections above. It is not pa
 
 - A decision the user made, or that you made with the user, and why, from the state of the project. Call it a decision only after the user confirmed it. Until then, write it as a recommendation.
 - A specific test that can show the work item is done.
+- Open questions the user cannot answer yet, as a list.
 
 Skip the comment when you have nothing that belongs there. When GitLab is not authorized, give this comment text with the title and description for the user to paste.
