@@ -36,9 +36,15 @@ The work item of the current branch is known when one of these applies, checked 
 
 On `main`, there is no current work item.
 
+## Current branch
+
+A branch read from the start of the session does not show which branch is checked out. The user may have switched after the session started. Immediately before you tell the user which branch is checked out, say they are on `main`, or ask them to switch, stay, or rename, read the current branch name and use it for that statement and that question. Reading the name is enough. Do not run `git status` for this.
+
+If this turn already did that read and has not told the user or asked since, use it. Do not read the branch again until the next time you would state it or ask. The check immediately before a checkout, in "Update branches", still applies. Do not read the branch before a commit, a review, or a GitLab call.
+
 ## Work item gate
 
-Before changing files in the repository, if the current branch is `main` or its work item is not known, ask the user:
+Before changing files in the repository, a branch read from the start of the session does not show that the user is on `main`. Apply "Current branch" before you say so or ask. If the current branch is `main` or its work item is not known, ask the user:
 
 1. Create a new work item.
 2. Use an existing work item.
@@ -77,6 +83,8 @@ Never commit on `main`. If the user asks to commit there, do not commit. Say why
 `<number>-<slug>`. Lowercase the work item title, turn every run of non-letters and non-digits into one hyphen, and strip hyphens from both ends. Example: `Add lightbox.` is `42-add-lightbox`.
 
 ## Work item on a differently named branch
+
+Apply "Current branch" before naming the current branch or asking the user to stay or rename.
 
 When the user chooses an existing work item while the current branch is not `main` and its name gives no work item (see rule 1 in the "Current work item" section): if the current branch's work item (see the "Current work item" section) is already this number, stay on it without asking. Otherwise, first look locally and on `origin` for a branch whose name starts with `<number>-`. If one exists, name it and the current branch and stop. Otherwise, ask whether to:
 
@@ -123,7 +131,7 @@ Do this only when this turn will change files in the repository. Before fast-for
 
 If the current branch was kept for this work item (the user chose to stay, or it already belongs to it), that is the branch. Otherwise, look locally and on `origin` for a branch whose name starts with `<number>-`. The same name on both sides is one branch. If one name exists, that is the branch. If two different names match, stop and name them. If none exists, the branch name is `<number>-<slug>` from the work item title. Do not invent a second slug. Do not check out or create it in this step.
 
-If `HEAD` is already that branch, stay. Fetch and fast-forward only that branch. Do not check out `main`. You may pull `main` using `git pull --ff-only` if it is the current branch. When `main` is not the current branch, update it with a fetch refspec and do not check it out.
+Before you say which branch is checked out or ask the user to switch, apply "Current branch". If `HEAD` is already that branch, stay. Fetch and fast-forward only that branch. Do not check out `main`. You may pull `main` using `git pull --ff-only` if it is the current branch. When `main` is not the current branch, update it with a fetch refspec and do not check it out.
 
 If `HEAD` is a different branch, tell the user which branch is checked out. After the user says it is okay, and after the question from the "Uncommitted changes" section is resolved, check `HEAD` is still the branch you named, then check out or create: if that branch already exists, check it out; if it does not exist and `HEAD` is `main`, fast-forward `main` and create the branch from it; if it does not exist and `HEAD` is not `main`, ask whether to create it from `main` or from the current branch, and recommend `main`. If they choose `main`, and `HEAD` is still the branch you named, fast-forward `main`, then create the branch from it. If they choose the current branch, and `HEAD` is still the branch you named, create it from that branch. If creation loses a race because the name just appeared, use the existing branch.
 
