@@ -50,7 +50,7 @@ Which sections are required:
 
 A required section is missing when that section is absent. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
 
-When a required section is still missing, name it and ask whether to rewrite the work item. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
+When a required section is missing in an existing work item, name it and ask whether to rewrite the work item. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
 
 ### Functional Context and Technical Context
 
