@@ -28,8 +28,6 @@ When a required section is still missing, name it and ask whether to rewrite the
 
 While implementing a work item, do not suggest a rewrite, and change its text only when the user asks for it.
 
-Do not invent context. When you cannot write at least one context section from what the user told you and what you can see in the project, ask the user.
-
 ## Title
 
 About five words, and never more than ten. Summarize what needs to be done. The detail belongs in the description.
@@ -57,6 +55,8 @@ Functional Context says why the work item exists: the feature that is needed, or
 Technical Context holds technical facts that do not fit Functional Context, or that are the only reason the work item exists. It is the current state of the project and how the code is written or works. Example: a library is outdated and has a security issue.
 
 These sections state what is true. What needs to be done belongs in Task Description.
+
+Do not invent context. When you cannot write at least one context section from what the user told you and what you can see in the project, ask the user.
 
 ### Task Description
 
@@ -88,6 +88,5 @@ A comment is only for context that fits none of the sections above. It is not pa
 
 - A decision the user made, or that you made with the user, and why, from the state of the project. Call it a decision only after the user confirmed it. Until then, write it as a recommendation.
 - A specific test that can show the work item is done.
-- Other context that fits no section.
 
 Skip the comment when you have nothing that belongs there. When GitLab is not authorized, give this comment text with the title and description for the user to paste.
