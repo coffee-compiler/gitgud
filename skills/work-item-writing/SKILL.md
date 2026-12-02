@@ -2,29 +2,31 @@
 name: work-item-writing
 description: >
   Write the title and description of a GitLab work item.
-  Use when creating a new work item, or when the user asks to edit an existing work item's text.
+  Use when writing a new work item, or when the user asks to edit an existing work item's text.
   Do not rewrite a work item the user did not ask to change.
 ---
 
 # Writing a work item
 
-This skill is how to write a work item's title and description. A comment in this skill is only a confirmed decision or a specific test that fits none of the description sections. Creating the work item in GitLab is the git-workflow skill.
+This skill is how to write a work item's title and description. It also covers the comments described under Comments. Creating the work item in GitLab is the git-workflow skill.
 
 Keep every part as short as it can be without dropping something that matters. Prefer wording that stays true when the implementation changes, unless a specific detail is the requirement. State the goal. Finding the solution is part of doing the work item.
 
 ## When to apply the rules for how work items are written
 
-Follow the rules for how work items are written for every **new** work item you create.
+### New work item
 
-## Editing an existing work item
+Follow the rules for how work items are written for every **new** work item you write.
+
+### Editing an existing work item
 
 Follow these rules only when the user asks to edit its text, or confirms a suggestion to rewrite it. Change the part they asked for.
 
-When a required section is still missing, name it and ask whether to rewrite the work item to these rules. Wait before changing anything they did not ask to change. After they confirm, rewrite the title and the description. Move text that fits no section, such as a decision, a test note, or other context, into a comment (see Comments). Delete nothing unless the user agrees.
+A required section is missing when the description has no Functional Context and no Technical Context, or it has no Task Description, or it has no Acceptance Criteria. Judge that by the content, not by the heading text. A heading spelled differently, such as `Acceptance criteria`, or `Description` for the task, still counts as that section.
+
+When a required section is still missing, name it and ask whether to rewrite the work item to these rules. Wait for the answer before changing anything they did not ask to change. After they confirm, rewrite the title and the description. Move text that fits no section, such as a decision, a test note, or other context, into a comment (see Comments). Delete nothing unless the user agrees.
 
 While implementing a work item, do not suggest a rewrite, and change its text only when the user asks for it.
-
-A required section is missing when the description has no Functional Context and no Technical Context, or it has no Task Description, or it has no Acceptance Criteria. Judge that by the content, not by the heading text. A heading spelled differently, such as `Acceptance criteria`, or `Description` for the task, still counts as that section.
 
 Do not invent context. When you cannot write at least one context section from what the user told you and what you can see in the project, ask the user.
 
@@ -82,9 +84,10 @@ Leave out a point that another section already makes. When a sentence in the Tas
 
 ## Comments
 
-A comment is only for context that fits none of the sections above. It is not part of the description. That context is:
+A comment is only for context that fits none of the sections above. It is not part of the description. That context includes:
 
-- A decision the user made, or that you made with the user, and why, from the state of the project. Call it a decision only after the user confirmed it. Until then it is a recommendation.
-- Tests that can show the work item is done, when you have specific ones.
+- A decision the user made, or that you made with the user, and why, from the state of the project. Call it a decision only after the user confirmed it. Until then, write it as a recommendation.
+- A specific test that can show the work item is done.
+- Other context that fits no section.
 
 Skip the comment when you have nothing that belongs there. When GitLab is not authorized, give this comment text with the title and description for the user to paste.
