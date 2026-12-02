@@ -119,6 +119,10 @@ You can leave out a criterion that another criterion already implies.
 
 Leave out a point that another section already makes. When a sentence in the Task Description is really a check for done, keep it in the Acceptance Criteria and drop it from the Task Description.
 
+## Splitting a Work Item
+
+When a work item has more than one goal that could be delivered and checked on its own, or more than 8 acceptance criteria, name the work items you would split it into and ask the user. Write one work item unless they confirm the split.
+
 ## Comments
 
 A comment is only for context that fits none of the sections above. It is not part of the description. That context includes:
