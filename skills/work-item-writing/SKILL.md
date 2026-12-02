@@ -53,7 +53,7 @@ For a bug, replace `## Task Description` with these headings, in this order:
 ## Actual Behavior
 ```
 
-At least one of Functional Context and Technical Context is required. Leave the other out when it has nothing of its own to say. Task Description is required. For a bug, Actual Behavior is required instead. Add Steps to Reproduce, Environment, and Expected Behavior only when they say something that is not obvious. When Actual Behavior is the only bug section, name it `## Bug Description`. Out of Scope is optional: add it when something a reader could expect to be included is not part of the work item, and leave it out otherwise. Acceptance Criteria is required and always last.
+At least one of Functional Context and Technical Context is required. Leave the other out when it has nothing of its own to say. Task Description is required. For a bug, Actual Behavior is required instead. Add Steps to Reproduce, Environment, and Expected Behavior only when they say something that is not obvious. Leave out Expected Behavior when it is only a check for done. When Actual Behavior is the only bug section, name it `## Bug Description`. Out of Scope is optional: add it when something a reader could expect to be included is not part of the work item, and leave it out otherwise. Acceptance Criteria is required and always last.
 
 ### Functional Context and Technical Context
 
@@ -117,7 +117,7 @@ Leave out checks that every work item needs anyway, such as tests passing, a cod
 
 You can leave out a criterion that another criterion already implies.
 
-Leave out a point that another section already makes. When a sentence in the Task Description is really a check for done, keep it in the Acceptance Criteria and drop it from the Task Description.
+Leave out a point that another section already makes. When a sentence in the Task Description, or in a bug's Expected Behavior, is really a check for done, keep it in the Acceptance Criteria and drop it from that section.
 
 ## Splitting a Work Item
 
