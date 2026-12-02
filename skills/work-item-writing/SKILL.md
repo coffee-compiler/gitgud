@@ -5,6 +5,7 @@ description: >
   Use when writing a new work item, when the user asks to edit an existing work item's text,
   or when the user confirms a suggestion to rewrite one.
   While implementing a work item, do not suggest a rewrite, and change its text only when the user asks for it.
+  Do not rewrite a work item the user did not ask to change.
 ---
 
 # Writing a work item
@@ -23,7 +24,7 @@ When the user asks to edit the text, change the part they asked for and follow t
 
 While implementing a work item, do not suggest a rewrite, and change its text only when the user asks for it.
 
-A required section is missing when the description has neither Functional Context nor Technical Context, or it has no Task description, or it has no Acceptance Criteria.
+A required section is missing when the description has no functional context and no technical context, or it has no task, or it has no acceptance criteria. Judge that by the content, not by the heading text. A heading spelled differently, such as `Acceptance criteria`, or `Description` for the task, still counts as that section.
 
 Do not invent context. When you cannot write at least one context section from what the user told you and what you can see in the project, ask the user.
 
