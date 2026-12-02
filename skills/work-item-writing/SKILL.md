@@ -135,4 +135,4 @@ Skip the comment when you have nothing that belongs there. When GitLab is not au
 
 ## Linked Work Items
 
-When the user or the conversation already names a work item that is related to this one, link the two in GitLab as related. When one must be done before the other, link them as blocking instead. Do not search for related or blocking work items, and do not repeat the links in the description. When GitLab is not authorized, name the links for the user to add.
+When the user or the conversation already names a work item that is related to this one, link the two in GitLab as related. When one must be done before the other, link the one that comes first as blocking the other instead. Do not search for related or blocking work items, and do not repeat the links in the description. When GitLab is not authorized, name the links for the user to add.
