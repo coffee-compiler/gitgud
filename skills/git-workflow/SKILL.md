@@ -83,7 +83,7 @@ Do not rewrite a work item the user did not ask to change. Edit its text only wh
 
 A required section is missing when a section the work-item-writing skill marks as required is absent. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
 
-When a required section is still missing, name it and ask whether to rewrite the work item to those rules. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
+When a required section is still missing, name it and ask whether to rewrite the work item following the work-item-writing skill. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
 
 ## New work item
 
@@ -101,7 +101,7 @@ If it exists, read the description, comments, and related merge requests before 
 
 To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab and add its comment (see the "Comment" section).
 
-When it has not been started, follow the "Splitting a work item" section before any branch step in this turn. If the user confirms the split, update the part this work item keeps, add its comment (see the "Comment" section), and create each other part in the GitLab project with no labels and no assignee, then its comment and its links (see the "Links" section).
+When it has not been started, follow the "Splitting a work item" section before any branch step in this turn. If the user confirms the split, update the part this work item keeps, add its comment (see the "Comment" section), and create each other part as in the "New work item" section.
 
 Get the branch ready only when this turn will change files in the repository, and only after that, using the "Work item on a differently named branch" and "Update branches" sections.
 
