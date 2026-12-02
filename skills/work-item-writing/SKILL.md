@@ -4,7 +4,7 @@ description: >
   Write the title, description, and comments of a GitLab work item.
   Use when writing a new work item, when the user asks to edit an existing work item's text,
   or when the user confirms a suggestion to rewrite one.
-  Do not use while implementing a work item. Do not rewrite a work item the user did not ask to change.
+  While implementing a work item, do not suggest a rewrite, and change its text only when the user asks for it.
 ---
 
 # Writing a work item
@@ -19,9 +19,9 @@ Follow them for every new work item.
 
 For a work item that already exists, follow them only when the user asks to edit its text, or confirms a suggestion to rewrite it.
 
-When the user asks to edit the text, change the part they asked for and follow these rules in that change. When a required section is still missing, name it and ask whether to rewrite the work item to these rules. Wait for the answer before changing anything they did not ask to change. After they confirm, rewrite the title and the description to these rules.
+When the user asks to edit the text, change the part they asked for and follow these rules in that change. When a required section is still missing, name it and ask whether to rewrite the work item to these rules. Wait for the answer before changing anything they did not ask to change. After they confirm, rewrite the title and the description to these rules. Move text that fits no section, such as decisions, test notes, and other context, into a comment (see "Comments"). Delete nothing unless the user agrees.
 
-While implementing a work item, do not suggest a rewrite and do not change its title, description, or comments.
+While implementing a work item, do not suggest a rewrite, and change its text only when the user asks for it.
 
 A required section is missing when the description has neither Functional Context nor Technical Context, or it has no Task description, or it has no Acceptance Criteria.
 
@@ -33,7 +33,17 @@ About five words, and never more than ten. Summarize what needs to be done. The 
 
 ## Description
 
-Write the description in markdown. Use these headings, in this order. Leave a heading out when that section is omitted. Acceptance Criteria is always last.
+Write the description in markdown. Use these exact headings, in this order:
+
+```
+## Functional Context
+## Technical Context
+## Task description
+## Out of scope
+## Acceptance Criteria
+```
+
+Leave out `## Functional Context` or `## Technical Context` when you do not need that one. Leave out `## Out of scope` when nothing is excluded. `## Acceptance Criteria` stays, and it stays last.
 
 ### Functional Context and Technical Context
 
@@ -41,7 +51,7 @@ At least one of these two sections is required. Include the other when it has so
 
 `Functional Context` says why the work item exists: the feature that is needed, or the bug that occurred. It stays free of technicalities.
 
-`Technical Context` says a technical fact that does not belong in Functional Context, or the only reason the work item exists. It is the current state of the project and how the code is written or works. Example: a library is outdated and has a security issue.
+`Technical Context` holds technical facts that do not fit Functional Context, or that are the only reason the work item exists. It is the current state of the project and how the code is written or works. Example: a library is outdated and has a security issue.
 
 These sections state what is true. What needs to be done belongs in Task description.
 
@@ -59,7 +69,7 @@ Good: When a user opens an album, the images appear almost immediately. Make thi
 
 ### Out of scope
 
-Optional. Add it when something is not part of the work item.
+Optional. Add it when something a reader could expect to be included is not part of the work item.
 
 One exclusion is plain text of one or two sentences. Several exclusions are a bullet each, one or two sentences per bullet.
 
