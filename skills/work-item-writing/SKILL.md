@@ -8,7 +8,7 @@ description: >
 
 # Writing a work item
 
-This skill is how to write a work item's title and description. It also covers the comments described under Comments. Creating the work item in GitLab is the git-workflow skill.
+This skill is a manual on how a work item's title and description should be written. It also covers what context can be added as a comment when it does not fit into the work item's title or description. Creating the work item in GitLab is the git-workflow skill.
 
 Keep every part as short as it can be without dropping something that matters. Prefer wording that stays true when the implementation changes, unless a specific detail is the requirement. State the goal. Finding the solution is part of doing the work item.
 
@@ -22,7 +22,7 @@ Follow the rules for how work items are written for every **new** work item you 
 
 Follow these rules only when the user asks to edit its text, or confirms a suggestion to rewrite it. Change the part they asked for.
 
-A required section is missing when the description has no Functional Context and no Technical Context, or it has no Task Description, or it has no Acceptance Criteria. Judge that by the content, not by the heading text. A heading spelled differently, such as `Acceptance criteria`, or `Description` for the task, still counts as that section.
+A required section is missing when the description has no account of why the work item exists, or no statement of what needs to be done, or no checklist for when it is done. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
 
 When a required section is still missing, name it and ask whether to rewrite the work item to these rules. Wait for the answer before changing anything they did not ask to change. After they confirm, rewrite the title and the description. Move text that fits no section, such as a decision, a test note, or other context, into a comment (see Comments). Delete nothing unless the user agrees.
 
@@ -78,7 +78,7 @@ One exclusion is plain text of one or two sentences. Several exclusions are a bu
 
 A checklist, one `- [ ]` item per criterion. Each criterion is at most one or two sentences.
 
-Write each one so a developer and a non-technical customer can both check it. Make it no more technical than Functional Context, and less technical than Technical Context and the Task Description.
+Write each one so a developer can check it, and a non-technical customer can check it when the work is not purely technical. Use no more technical detail than the check needs.
 
 Leave out a point that another section already makes. When a sentence in the Task Description is really a check for done, keep it in the Acceptance Criteria and drop it from the Task Description.
 
