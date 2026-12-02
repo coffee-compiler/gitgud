@@ -125,7 +125,7 @@ When a work item has more than one goal that could be delivered and checked on i
 
 ## Comments
 
-A comment is only for context that fits none of the sections above. It is not part of the description. That context includes:
+A comment is only for context that fits neither the title nor the description. That context includes:
 
 - A decision the user made, or that you made with the user, and why, from the state of the project. Call it a decision only after the user confirmed it. Until then, write it as a recommendation.
 - A specific test that can show the work item is done.
