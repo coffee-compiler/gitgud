@@ -20,7 +20,7 @@ Follow the rules for how work items are written for every **new** work item you 
 
 ### Editing an existing work item
 
-Follow these rules only when the user asks to edit its text, or confirms a suggestion to rewrite it. Change the part they asked for.
+Follow these rules only when the user asks to edit its text, or confirms a suggestion to rewrite it. Change only the part they asked for.
 
 A required section is missing when a section the Description rules below mark as required is absent. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
 
