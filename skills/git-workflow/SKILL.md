@@ -24,7 +24,7 @@ When the GitLab tools are missing, or the session or a GitLab call says the GitL
 2. Finish the login in the browser.
 3. Tools that were unavailable when the session started may only appear after reconnecting in that session or starting a new one.
 
-Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give the title, description, and comment ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
+Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give the title, description, and anything you would comment additionally, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
 
 ## Current work item
 
@@ -60,15 +60,11 @@ If the message already chooses one of these, or already gives a work item number
 
 Do not rewrite a work item the user did not ask to change. Edit its text only when the user asks, or confirms a suggestion to rewrite it. Change only the part they asked for. Write the new text of the parts being changed.
 
-A required section of the description is missing when that section is absent. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
-
-When a required section is still missing, name it and ask whether to rewrite the work item. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
-
 ## New work item
 
-Write the title, description, and comment before creating anything in GitLab. Ask what the task is only when it is unclear.
+Write the title, description, and anything you would comment additionally before creating anything in GitLab. Ask what the task is only when it is unclear.
 
-Create the work item in the GitLab project the current repository belongs to. No labels. No assignee. Then post its comment, if one was written.
+Create the work item in the GitLab project the current repository belongs to. No labels. No assignee. Then post anything you would comment additionally, if there is any.
 
 Stop once that is done. Do not fetch, create a branch, or check out a branch in this turn. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
@@ -78,13 +74,13 @@ If the work item number is missing, ask for it. If that work item does not exist
 
 If it exists, read the description, comments, and related merge requests before changing files in the repository.
 
-To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab and post its comment, if one was written.
+To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab and post anything you would comment additionally, if there is any.
 
 Get the branch ready only when this turn will change files in the repository, and only after that, using the "Work item on a differently named branch" and "Update branches" sections.
 
 ## When a branch is required
 
-Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops once the work item is created or updated, including its comment. It does not fetch, create a branch, or check out.
+Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops once the work item is created or updated. It does not fetch, create a branch, or check out.
 
 ## Commits
 
