@@ -44,26 +44,27 @@ Write the description in markdown. Use these headings, in this order:
 ## Acceptance Criteria
 ```
 
-For a bug, replace `## Task Description` with these headings, in this order:
+For a bug, replace `## Task Description` with `## Bug Description` and fill it with these subheadings, in this order:
 
 ```
-## Steps to Reproduce
-## Environment
-## Expected Behavior
-## Actual Behavior
+## Bug Description
+### Steps to Reproduce
+### Environment
+### Expected Behavior
+### Actual Behavior
 ```
 
-At least one of Functional Context and Technical Context is required. Leave the other out when it has nothing of its own to say. Task Description is required. For a bug, Actual Behavior is required instead. Add Steps to Reproduce, Environment, and Expected Behavior only when they say something that is not obvious. Leave out Expected Behavior when it is only a check for done. When Actual Behavior is the only bug section, name it `## Bug Description`. Out of Scope is optional: add it when something a reader could expect to be included is not part of the work item, and leave it out otherwise. Acceptance Criteria is required and always last.
+At least one of Functional Context and Technical Context is required. Leave the other out when it has nothing of its own to say. Task Description is required. For a bug, Bug Description is required instead. In it, Actual Behavior is required. Add Steps to Reproduce, Environment, and Expected Behavior only when they say something that is not obvious. Leave out Expected Behavior when it is only a check for done. When Actual Behavior is the only part, leave out its subheading and write it directly under `## Bug Description`. Out of Scope is optional: add it when something a reader could expect to be included is not part of the work item, and leave it out otherwise. Acceptance Criteria is required and always last.
 
 ### Functional Context and Technical Context
 
 Each section is one to five sentences.
 
-Functional Context says why the work item exists: the feature that is needed, or the bug that occurred. For a bug, say why it matters, such as its impact, and leave the behavior to the bug sections. Name the users it affects only when that adds something, for example when only some users are affected. It stays free of technicalities.
+Functional Context says why the work item exists: the feature that is needed, or the bug that occurred. For a bug, say why it matters, such as its impact, and leave the behavior to the Bug Description. Name the users it affects only when that adds something, for example when only some users are affected. It stays free of technicalities.
 
 Technical Context holds technical facts that do not fit Functional Context, or that are the only reason the work item exists. It is the current state of the project and how the code is written or works. Example: a library is outdated and has a security issue.
 
-These sections state what is true. What needs to be done belongs in Task Description. For a bug, the bug sections take its place.
+These sections state what is true. What needs to be done belongs in Task Description. For a bug, Bug Description takes its place.
 
 Do not invent context. When you cannot write at least one context section from what the user told you and what you can see in the project, ask the user.
 
@@ -79,20 +80,21 @@ Bad: In album.ts lines 234-345 there is a function called layoutAlbums. It fades
 
 Good: When a user opens an album, the images appear almost immediately. Make this smoother.
 
-### Bug Sections
+### Bug Description
 
-For a bug, a task description would only say "fix the bug", so the bug sections take its place. Actual Behavior says what happens. Expected Behavior says what should happen instead. Steps to Reproduce says how to make the bug happen. Environment says where it happens, such as the version, browser, or device, when that matters.
+For a bug, a task description would only say "fix the bug", so Bug Description takes its place. Actual Behavior says what happens. Expected Behavior says what should happen instead. Steps to Reproduce says how to make the bug happen. Environment says where it happens, such as the version, browser, or device, when that matters.
 
-Do not invent steps or an environment. When you do not know them, leave the section out.
+Do not invent steps or an environment. When you do not know them, leave that subheading out.
 
 Bad:
 
 ```
-## Steps to Reproduce
+## Bug Description
+### Steps to Reproduce
 Click the Fullscreen Button in the Gallery.
-## Expected Behavior
+### Expected Behavior
 Clicking the Fullscreen Button enables fullscreen.
-## Actual Behavior
+### Actual Behavior
 When I click the Fullscreen Button, nothing happens.
 ```
 
@@ -117,7 +119,7 @@ Leave out checks that every work item needs anyway, such as tests passing, a cod
 
 You can leave out a criterion that another criterion already implies.
 
-Leave out a point that another section already makes. When a sentence in the Task Description, or in a bug's Expected Behavior, is really a check for done, keep it in the Acceptance Criteria and drop it from that section.
+Leave out a point that another section already makes. When a sentence in the Task Description, or in a bug's Expected Behavior, is really a check for done, keep it in the Acceptance Criteria and drop it from there.
 
 ## Splitting a Work Item
 
