@@ -38,7 +38,7 @@ On `main`, there is no current work item.
 
 ## Current branch
 
-A branch read from the start of the session is not a reliable source to know which branch is checked out. The user may have switched after the session started. Before you state the current checkout or ask the user to change branches, read the current checkout and use that for the statement and the question.
+A branch read from the start of the session is not a reliable source to know which branch is checked out. The current branch may have changed after the session started. Before you state the current checkout or ask the user to change branches, read the current checkout and use that for the statement and the question.
 
 A read already made for that statement can be reused until you tell the user or ask. Read the checkout again when you need a newer one, including the check immediately before a checkout in "Update branches".
 
