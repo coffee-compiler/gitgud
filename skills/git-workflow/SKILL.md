@@ -58,7 +58,7 @@ If the message already chooses one of these, or already gives a work item number
 
 ## Editing an existing work item
 
-Do not rewrite a work item the user did not ask to change. Edit its text only when the user asks, or confirms a suggestion to rewrite it. Change only the part they asked for. Write the new text of the parts being changed.
+Do not rewrite a work item the user did not ask to change. Rewrite its text only when the user asks, or confirms a suggestion to rewrite it, and change only the parts they asked for.
 
 ## New work item
 
