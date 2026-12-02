@@ -132,3 +132,7 @@ A comment is only for context that fits none of the sections above. It is not pa
 - Open questions the user cannot answer yet, as a list.
 
 Skip the comment when you have nothing that belongs there. When GitLab is not authorized, give this comment text with the title and description for the user to paste.
+
+## Linked Work Items
+
+When the user or the conversation already names a work item that is related to this one, link the two in GitLab as related. When one must be done before the other, link them as blocking instead. Do not search for related or blocking work items, and do not repeat the links in the description. When GitLab is not authorized, name the links for the user to add.
