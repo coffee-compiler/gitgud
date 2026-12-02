@@ -58,7 +58,7 @@ At least one of Functional Context and Technical Context is required. Leave the 
 
 Each section is one to five sentences.
 
-Functional Context says why the work item exists: the feature that is needed, or the bug that occurred. For a bug, say why it matters, such as its impact, and leave the behavior to the Bug Description. Name the users it affects only when that adds something, for example when only some users are affected. It stays free of technicalities.
+Functional Context says why the work item exists: the feature that is needed, or the impact of a bug. Leave a bug's behavior to the Bug Description. Name the users it affects only when that adds something, for example when only some users are affected. It stays free of technicalities.
 
 Technical Context holds technical facts that do not fit Functional Context, or that are the only reason the work item exists. It is the current state of the project and how the code is written or works. Example: a library is outdated and has a security issue.
 
