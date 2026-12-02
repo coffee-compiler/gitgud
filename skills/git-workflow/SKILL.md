@@ -2,8 +2,7 @@
 name: git-workflow
 description: >
   Create and update GitLab work items, work-item branches, and merge requests related to a work item
-  in the repository that is used in this project. Follow the work-item-writing skill whenever
-  work item text is written.
+  in the repository that is used in this project.
   Use when starting to plan a work item, starting to modify files in the project, creating
   or updating a branch, opening a merge request or pushing fixes for a review on a merge request.
   Do not use when the current project folder does not contain a git repository that is pushed to GitLab.
@@ -25,7 +24,7 @@ When the GitLab tools are missing, or the session or a GitLab call says the GitL
 2. Finish the login in the browser.
 3. Tools that were unavailable when the session started may only appear after reconnecting in that session or starting a new one.
 
-Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, follow the work-item-writing skill and give the title, description, and comment ready to paste, and name the links for the user to add. When a linked work item has no number yet, name it by its title. When the user confirmed a split, do this for every resulting work item. For a confirmed split of an existing work item, also give the updated title, description, and comment of the work item it keeps, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
+Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, follow the "Work item text" section and give the title, description, and comment ready to paste, and name the links for the user to add. When a linked work item has no number yet, name it by its title. When the user confirmed a split, do this for every resulting work item. For a confirmed split of an existing work item, also give the updated title, description, and comment of the work item it keeps, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
 
 ## Current work item
 
@@ -59,11 +58,11 @@ If the message already chooses one of these, or already gives a work item number
 
 ## Work item text
 
-Whenever a work item's title, description, or comment is written, follow the work-item-writing skill for that text.
+Before writing any title, description, or comment, load the work-item-writing skill and follow it for that text. If you cannot invoke a skill by name, read `../work-item-writing/SKILL.md`. The same relative path works in this repo and in an installed `.agents/skills/`. If neither works, tell the user the skill is missing instead of writing the text.
 
 ## Comment
 
-A comment holds only what the work-item-writing skill allows. Add it when you create or edit the work item. Leave out anything an existing comment already says, and skip the comment when nothing is left. Post the comment on the work item.
+A comment holds only what the work-item-writing skill allows (see the "Work item text" section). Add it when you create or edit the work item. Leave out anything an existing comment already says, and skip the comment when nothing is left. Post the comment on the work item.
 
 ## Links
 
@@ -71,19 +70,19 @@ When the user or the conversation already names a work item that is related to t
 
 ## Splitting a work item
 
-After the work-item-writing skill has written a work item, check whether it holds too much work: more than one goal that could be delivered and checked on its own, or more than 8 acceptance criteria. If it does not, keep that one work item.
+After a work item's text is written as in the "Work item text" section, check whether it holds too much work: more than one goal that could be delivered and checked on its own, or more than 8 acceptance criteria. If it does not, keep that one work item.
 
-If it does, name the work items you would split it into and ask the user. Keep the one work item unless they confirm the split. When they confirm, use the work-item-writing skill again for the text of each resulting work item. Link those work items to each other, as in the "Links" section.
+If it does, name the work items you would split it into and ask the user. Keep the one work item unless they confirm the split. When they confirm, follow the "Work item text" section again for the text of each resulting work item. Link those work items to each other, as in the "Links" section.
 
 The same check applies to an existing work item that has not been started: it has no related merge request, and it is not marked as in progress or assigned in GitLab. When you split it, it keeps one part, and the other parts become new work items.
 
 ## Editing an existing work item
 
-Do not rewrite a work item the user did not ask to change. Edit its text only when the user asks, or confirms a suggestion to rewrite it. Change only the part they asked for. Use the work-item-writing skill for the new text of the parts being changed.
+Do not rewrite a work item the user did not ask to change. Edit its text only when the user asks, or confirms a suggestion to rewrite it. Change only the part they asked for. Follow the "Work item text" section for the new text of the parts being changed.
 
-A required section is missing when a section the work-item-writing skill marks as required is absent. Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
+A required section is missing when a section the work-item-writing skill marks as required is absent (see the "Work item text" section). Judge that by the content, not by the heading text. A heading spelled differently still counts as that section.
 
-When a required section is still missing, name it and ask whether to rewrite the work item following the work-item-writing skill. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
+When a required section is still missing, name it and ask whether to rewrite the work item following the "Work item text" section. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
 
 ## New work item
 
