@@ -58,7 +58,7 @@ Which sections are required:
 
 - Functional Context and Technical Context: at least one is required. Leave the other out when it has nothing of its own to say.
 - Task Description: required. For a bug, Bug Description is required instead.
-- Bug Description: Actual Behavior is required. Add Steps to Reproduce, Environment, and Expected Behavior only when they say something that is not obvious. When Actual Behavior is the only part, leave out its subheading and write it directly under `## Bug Description`.
+- Bug Description: Actual Behavior is required in it.
 - Out of Scope: optional. Add it when something a reader could expect to be included is not part of the work item.
 - Acceptance Criteria: required, and always last.
 
@@ -89,6 +89,8 @@ Good: When a user opens an album, the images appear almost immediately. Make thi
 ### Bug Description
 
 For a bug, a task description would only say "fix the bug", so Bug Description takes its place. Actual Behavior says what happens. Expected Behavior says what should happen instead. Steps to Reproduce says how to make the bug happen. Environment says where it happens, such as the version, browser, or device, when that matters.
+
+Add Steps to Reproduce, Environment, and Expected Behavior only when they say something that is not obvious. When Actual Behavior is the only part, leave out its subheading and write it directly under `## Bug Description`.
 
 Bad:
 
