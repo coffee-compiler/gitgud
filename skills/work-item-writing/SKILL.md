@@ -123,7 +123,9 @@ Leave out a point that another section already makes. When a sentence in the Tas
 
 ## Splitting a Work Item
 
-When a work item has more than one goal that could be delivered and checked on its own, or more than 8 acceptance criteria, name the work items you would split it into and ask the user. Write one work item unless they confirm the split.
+When a work item has more than one goal that could be delivered and checked on its own, or more than 8 acceptance criteria, name the work items you would split it into and ask the user. Write one work item unless they confirm the split. After a split, link the new work items to each other (see Linked Work Items).
+
+This applies to a new work item, and to an existing one that has not been started: it has no related merge request, and it is not marked as in progress or assigned in GitLab.
 
 ## Comments
 
