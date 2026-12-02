@@ -24,7 +24,7 @@ When the GitLab tools are missing, or the session or a GitLab call says the GitL
 2. Finish the login in the browser.
 3. Tools that were unavailable when the session started may only appear after reconnecting in that session or starting a new one.
 
-Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give the title, description, and comment ready to paste, and name the links for the user to add. When a linked work item has no number yet, name it by its title. When the user confirmed a split, do this for every resulting work item. For a confirmed split of an existing work item, also give the updated title, description, and comment of the work item it keeps, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
+Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give the title, description, and comment ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
 
 ## Current work item
 
@@ -56,18 +56,6 @@ If the message already chooses one of these, or already gives a work item number
 - For 2, follow the instructions in the "Existing work item" section. Do not change files in the repository until the branch for that work item is ready (see the "Work item on a differently named branch" and "Update branches" sections).
 - For 3, do the task on the current branch. On `main`, change files but never commit (see the "Commits" section). This choice holds for the current branch for the rest of the conversation, unless the user changes it.
 
-## Links
-
-When the user or the conversation already names a work item that is related to this one, link the two in GitLab. Do not search for related work items. After a confirmed split, link the resulting work items to each other.
-
-## Splitting a work item
-
-After the title, description, and comment are written, check whether the work item holds too much work: more than one goal that could be delivered and checked on its own, or more than 8 acceptance criteria. If it does not, keep that one work item.
-
-If it does, name the work items you would split it into and ask the user. Keep the one work item unless they confirm the split. When they confirm, write the title, description, and comment of each resulting work item again. Link those work items to each other, as in the "Links" section.
-
-The same check applies to an existing work item that has not been started: it has no related merge request, and it is not marked as in progress or assigned in GitLab. When you split it, it keeps one part, and the other parts become new work items.
-
 ## Editing an existing work item
 
 Do not rewrite a work item the user did not ask to change. Edit its text only when the user asks, or confirms a suggestion to rewrite it. Change only the part they asked for. Write the new text of the parts being changed.
@@ -78,9 +66,9 @@ When a required section is still missing, name it and ask whether to rewrite the
 
 ## New work item
 
-Write the title, description, and comment, then follow the "Splitting a work item" section, before creating anything in GitLab. Ask what the task is only when it is unclear.
+Write the title, description, and comment before creating anything in GitLab. Ask what the task is only when it is unclear.
 
-Create the one work item, or each work item of a confirmed split, in the GitLab project the current repository belongs to. No labels. No assignee. Then post its comment, if one was written, and add its links (see the "Links" section). The comment, the links, and every work item from a confirmed split are part of creating the work item.
+Create the work item in the GitLab project the current repository belongs to. No labels. No assignee. Then post its comment, if one was written.
 
 Stop once that is done. Do not fetch, create a branch, or check out a branch in this turn. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
@@ -92,19 +80,17 @@ If it exists, read the description, comments, and related merge requests before 
 
 To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab and post its comment, if one was written.
 
-When it has not been started, follow the "Splitting a work item" section before any branch step in this turn. If the user confirms the split, update the part this work item keeps, post its comment, if one was written, and create each other part as in the "New work item" section.
-
 Get the branch ready only when this turn will change files in the repository, and only after that, using the "Work item on a differently named branch" and "Update branches" sections.
 
 ## When a branch is required
 
-Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops once the work item is created or updated, including its comment, its links, and any work items from a confirmed split. It does not fetch, create a branch, or check out.
+Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops once the work item is created or updated, including its comment. It does not fetch, create a branch, or check out.
 
 ## Commits
 
 When the current work item is known, every new commit message you write mentions `#<n>`. Commits that are moved or cherry-picked keep their messages. Do not put `Closes` in commit messages. If the work item is not known, omit `#<n>`.
 
-Never commit on `main`. If the user asks to commit there, do not commit. Say why, then ask whether to create a new work item or use an existing one. When that produces more than one work item, ask which of them the changes belong to, and use only that one. Get the branch of the work item the changes belong to ready by following the "Update branches" section (this counts as a turn that changes files in the repository) and keep the changes: skip the question from the "Uncommitted changes" section, because the changes belong on that branch. If git refuses because of these files, follow option 2 of the "Uncommitted changes" section. Then commit there.
+Never commit on `main`. If the user asks to commit there, do not commit. Say why, then ask whether to create a new work item or use an existing one. Get the branch of that work item ready by following the "Update branches" section (this counts as a turn that changes files in the repository) and keep the changes: skip the question from the "Uncommitted changes" section, because the changes belong on that branch. If git refuses because of these files, follow option 2 of the "Uncommitted changes" section. Then commit there.
 
 ## Branch name
 
