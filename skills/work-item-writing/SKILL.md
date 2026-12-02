@@ -26,8 +26,6 @@ A required section is missing when a section the Description rules below mark as
 
 When a required section is still missing, name it and ask whether to rewrite the work item to these rules. Wait for the answer before changing anything they did not ask to change. After they confirm, rewrite the title and the description. Move text that fits no section, such as a decision, a test note, or other context, into a comment (see Comments). Delete nothing unless the user agrees.
 
-While implementing a work item, do not suggest a rewrite, and change its text only when the user asks for it.
-
 ## Title
 
 About five words, and never more than ten. Summarize what needs to be done. The detail belongs in the description.
@@ -133,7 +131,7 @@ A comment is only for context that fits none of the sections above. It is not pa
 - A specific test that can show the work item is done.
 - Open questions the user cannot answer yet, as a list.
 
-Skip the comment when you have nothing that belongs there. When GitLab is not authorized, give this comment text with the title and description for the user to paste.
+Add the comment when you create or edit the work item. Skip it when you have nothing that belongs there. When GitLab is not authorized, give this comment text with the title and description for the user to paste.
 
 ## Linked Work Items
 
