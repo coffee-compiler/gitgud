@@ -28,7 +28,7 @@ When a required section is still missing, name it and ask whether to rewrite the
 
 ## Title
 
-About five words, and never more than ten. Summarize what needs to be done. The detail belongs in the description.
+About five words, and never more than ten. Summarize what needs to be done. For a bug, name what goes wrong instead, for example "Fullscreen button does nothing". The detail belongs in the description.
 
 ## Description
 
@@ -42,7 +42,7 @@ Write the description in markdown. Use these headings, in this order:
 ## Acceptance Criteria
 ```
 
-For a bug, replace `## Task Description` with `## Bug Description` and fill it with these subheadings, in this order:
+A bug is existing behavior that does not work as intended. For a bug, replace `## Task Description` with `## Bug Description` and fill it with these subheadings, in this order:
 
 ```
 ## Bug Description
