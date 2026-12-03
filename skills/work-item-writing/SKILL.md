@@ -8,7 +8,7 @@ description: >
 
 # Writing a Work Item
 
-This skill is a manual for writing a work item's title, description, and comment. These rules apply to all work item text you write.
+This skill is a manual for writing a work item's title and description, and a comment with additional information that did not fit into the title and description of that work item. These rules apply to all work item text you write.
 
 Keep every part as short as it can be without dropping something that matters. Prefer wording that stays true when the implementation changes, unless a specific detail is the requirement. State the goal. Finding the solution is part of doing the work item.
 
