@@ -15,4 +15,4 @@ When the GitLab tools are missing, or the session or a GitLab call says the GitL
 
 Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give everything creating it would add, ready to paste.
 
-While GitLab is unavailable, change files in the repository only if the user chooses to continue without a work item. On `main`, that choice allows changing files but never committing.
+While GitLab is unavailable, if the current branch is `main` or its work item is not known, change files in the repository only if the user chooses to continue without a work item. On `main`, that choice allows changing files but never committing.

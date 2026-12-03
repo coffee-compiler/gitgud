@@ -17,6 +17,7 @@ Creating or editing a work item means writing its title and description and, if 
 
 Never guess the current work item. Use the rules below to get this information. You may only continue working without knowing the current work item if the user gave you explicit permission.
 Do not change repository files on `main` unless the user gave you explicit permission. Choosing "Continue without a work item" below counts as that permission.
+On every branch, do not revert paths this agent did not edit, unless the user confirmed discarding them.
 
 ## Current work item
 

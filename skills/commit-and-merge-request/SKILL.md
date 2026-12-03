@@ -9,7 +9,7 @@ description: >
 
 # Commit and merge request
 
-Never guess the work item. It is known from the digits that start the branch name (if that work item exists in GitLab), otherwise from the `Closes #<n>` line of an open merge request from this branch (if there are several, ask the user which), otherwise from the user. On `main`, there is none.
+Never guess the work item. It is known from the digits that start the branch name (if that work item exists), otherwise from the `Closes #<n>` line of an open merge request from this branch (if there are several, ask the user which), otherwise from the user. On `main`, there is none.
 
 Read the current checkout before committing or pushing. A branch read at the start of the session may be outdated.
 
@@ -17,9 +17,9 @@ Read the current checkout before committing or pushing. A branch read at the sta
 
 When the current work item is known, every new commit message you write mentions `#<n>`. Commits that are moved or cherry-picked keep their messages. Do not put `Closes` in commit messages. If the work item is not known, omit `#<n>`.
 
-Never commit on `main`. If the user asks to commit there, do not commit. Say why, then ask whether to create a new work item or use an existing one. Once the branch of that work item is ready with the changes on it, commit there.
+Never commit on `main`. If the user asks to commit there, do not commit. Say why, then ask whether to create a new work item or use an existing one. Then get onto that work item's branch, reusing one whose name starts with `<number>-` if it exists and otherwise naming it `<number>-<slug of the title>`, bring the changes along without stashing them, and commit there.
 
-On every branch, do not revert paths this agent did not edit, unless the user confirmed discarding them. If a commit would include other paths, do not commit yet. Name those paths and ask the user which to do: commit only the paths this agent edited, leave everything uncommitted, or include the other paths too.
+On every branch, if a commit would include paths this agent did not edit, do not commit yet. Name those paths and ask the user which to do: commit only the paths this agent edited, leave everything uncommitted, or include the other paths too.
 
 ## Merge request
 

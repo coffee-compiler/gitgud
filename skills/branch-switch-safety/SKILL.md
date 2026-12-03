@@ -4,7 +4,6 @@ description: >
   Protect uncommitted changes and local commits on `main` when branches are switched, created or
   updated. Use before checking out another branch, creating a branch, fast-forwarding or pulling a
   branch, also when that is one step of a larger task, such as committing changes made on `main`.
-  Do not use when the current project folder does not contain a git repository that is pushed to GitLab.
 ---
 
 # Branch switch safety
@@ -22,7 +21,7 @@ Whenever uncommitted changes would be affected by checking out a different branc
 3. Discard the changes and continue
 4. Stop
 
-Exception: when the user asked to commit on `main`, the changes belong on the work item's branch. Keep them without asking. If git refuses because of these files, continue as in 2.
+Exception: for the switch from `main` to the branch that will hold changes the user asked to commit, the changes belong on that branch. Keep them without asking. If git refuses because of these files, continue as in 2.
 
 For 1, stash including untracked files, with a message that names the branch the changes came from: `git stash push -u -m "<branch>"`. Then look up the stash you just created and tell the user its exact reference and how to restore it, for example: "Restore with `git stash pop stash@{0}`; it is listed as `<branch>` in `git stash list`." Mention that the number can change when more stashes are added, so the name in `git stash list` is the reliable way to find it.
 
@@ -32,7 +31,9 @@ For 3, list the changed tracked files and the untracked files in two separate li
 
 ## Local commits on `main`
 
-Before creating a branch from `main` or fast-forwarding `main`, fetch and compare local `main` with `origin/main`. If local `main` has commits that `origin/main` does not have, list them (short hash and subject). Then check whether the branch for this work item (`<name>`; named `<number>-<slug>` from the work item title if new) already exists, locally or on `origin`, and ask the user, wording option 1 to say exactly what will happen:
+This applies when creating a branch `<name>` from `main`, or fast-forwarding `main` on the way to `<name>`. Only updating `main` does not need it. Find out `<name>` first; if it is not settled, ask for it. Skip this when there is no `origin/main`.
+
+Before creating `<name>` from `main` or fast-forwarding `main`, fetch and compare local `main` with `origin/main`. If local `main` has commits that `origin/main` does not have, list them (short hash and subject). Then check whether `<name>` already exists, locally or on `origin`, and ask the user, wording option 1 to say exactly what will happen:
 
 1. a) Branch does not exist yet: "Move the commit(s) to the new branch `<name>`". Create `<name>` from local `main` and check that it contains the commits.
 
