@@ -157,7 +157,3 @@ When the user asks to open a merge request:
 
 - None exists: push and open one.
 - One exists, including when the create races: push and reply with that merge request. Do not open another.
-
-### Automatically review merge requests
-
-Follow the `automatic-review` skill when you create a merge request, when you push because the user asked, and when the user asks to review or re-review the merge request. That skill says when a review is required and how to write and post it.

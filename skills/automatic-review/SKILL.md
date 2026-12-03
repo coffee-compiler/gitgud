@@ -4,7 +4,7 @@ description: >
   Use this skill whenever an automatic review is posted on a merge request,
   including when a merge request is created, when commits are pushed to one,
   and when the user asks to review or re-review it. Also when another skill
-  such as git-workflow reaches those points.
+  reaches those points.
 ---
 
 # Automatic review
