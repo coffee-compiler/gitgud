@@ -3,7 +3,11 @@
 Agent skills for working with GitLab work items, branches and merge requests. This repo is where
 they are developed.
 
-- `skills/git-workflow/`: the workflow skill (Claude Code, Cursor and other agents)
+- `skills/gitlab-access/`: what to do when GitLab is not authorized
+- `skills/work-item/`: finding, creating and editing work items, and the gate before changing files
+- `skills/work-item-branch/`: finding, naming, creating and updating the branch of a work item
+- `skills/branch-switch-safety/`: protecting uncommitted changes and local commits on `main`
+- `skills/commit-and-merge-request/`: commit messages, pushing and opening merge requests
 - `skills/automatic-review/`: how to write and post an automatic review on a merge request
 - `skills/work-item-writing/`: how to write a work item's title, description, and additional comments
 
@@ -14,9 +18,14 @@ they are developed.
 Install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add compiledcoffee-dev/gitgud --skill git-workflow --skill automatic-review --skill work-item-writing --copy
+npx skills add compiledcoffee-dev/gitgud --skill gitlab-access --skill work-item --skill work-item-branch \
+  --skill branch-switch-safety --skill commit-and-merge-request --skill automatic-review \
+  --skill work-item-writing --copy
 ```
 
 It copies the skills from `main` into the project's `.agents/skills/` and records the commit in
 `skills-lock.json`. Commit them with `skills-lock.json`, so the skills also work in cloud sessions.
 `npx skills update` moves them to the newest commit on `main`.
+
+The former `git-workflow` skill was split into the first five skills above. If a project still has it, remove
+it there, including its entry in `skills-lock.json`, and run the install command again.
