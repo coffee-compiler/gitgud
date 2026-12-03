@@ -4,6 +4,7 @@ Agent skills for working with GitLab work items, branches and merge requests. Th
 they are developed.
 
 - `skills/git-workflow/`: the workflow skill (Claude Code, Cursor and other agents)
+- `skills/automatic-review/`: how to write and post an automatic review on a merge request
 - `skills/work-item-writing/`: how to write a work item's title, description, and additional comments
 
 `main` is the released version. Only push finished changes there.
@@ -13,7 +14,7 @@ they are developed.
 Install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add compiledcoffee-dev/gitgud --skill git-workflow --skill work-item-writing --copy
+npx skills add compiledcoffee-dev/gitgud --skill git-workflow --skill automatic-review --skill work-item-writing --copy
 ```
 
 It copies the skills from `main` into the project's `.agents/skills/` and records the commit in
