@@ -60,6 +60,8 @@ If the message already chooses one of these, or already gives a work item number
 
 Do not rewrite a work item the user did not ask to change. Rewrite its text only when the user asks, or confirms a suggestion to rewrite it, and change only the parts they asked for.
 
+When a required section is missing in an existing work item, name it and ask whether to rewrite the work item. In the question, name each part that would change, such as the missing sections, the title, or text that fits no section and would move into a comment. Wait for the answer before changing anything they did not ask to change. After they confirm, change only the parts they confirmed. Delete nothing unless the user agrees.
+
 ## New work item
 
 Write the title and description, and anything you want to add as a comment, before creating anything in GitLab. Ask what the task is only when it is unclear.
