@@ -4,7 +4,7 @@ Agent skills for working with GitLab work items, branches and merge requests. Th
 they are developed.
 
 - `skills/git-workflow/`: the workflow skill (Claude Code, Cursor and other agents)
-- `skills/work-item-writing/`: how to write a work item's title, description, and comment
+- `skills/work-item-writing/`: how to write a work item's title, description, and additional comments
 
 `main` is the released version. Only push finished changes there.
 
