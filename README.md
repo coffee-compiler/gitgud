@@ -18,7 +18,7 @@ they are developed.
 Install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add compiledcoffee-dev/gitgud --skill gitlab-access --skill work-item --skill work-item-branch \
+npx skills add coffee-compiler/gitgud --skill gitlab-access --skill work-item --skill work-item-branch \
   --skill branch-switch-safety --skill commit-and-merge-request --skill automatic-review \
   --skill work-item-writing --copy
 ```
