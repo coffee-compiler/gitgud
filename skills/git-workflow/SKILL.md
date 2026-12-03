@@ -62,7 +62,7 @@ Do not rewrite a work item the user did not ask to change. Rewrite its text only
 
 ## New work item
 
-Write the title and description, and anything you want to add as a comment, before creating anything in GitLab. Ask what the task is only when it is unclear.
+Write the title and description before creating anything in GitLab. Ask what the task is only when it is unclear.
 
 Create the work item in the GitLab project the current repository belongs to. No labels. No assignee. Then post as a comment anything you want to add to the work item that does not fit into the title or description, if there is anything.
 
@@ -74,7 +74,7 @@ If the work item number is missing, ask for it. If that work item does not exist
 
 If it exists, read the description, comments, and related merge requests before changing files in the repository.
 
-To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab. Then post as a comment anything you want to add to the work item that does not fit into the title or description, if there is anything.
+To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab and post a comment as in the "New work item" section, if there is anything to add.
 
 Get the branch ready only when this turn will change files in the repository, and only after that, using the "Work item on a differently named branch" and "Update branches" sections.
 
