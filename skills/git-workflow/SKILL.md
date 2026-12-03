@@ -13,6 +13,8 @@ description: >
 The current project in GitLab is the one the project folder is pushed to.
 Use the GitLab tools already available.
 
+Creating or editing a work item means writing its title and description and, if there is anything to add that does not fit there, posting it as a comment on the work item.
+
 Never guess the current work item. Use the rules below to get this information. You may only continue working without knowing the current work item if the user gave you explicit permission.
 Do not change repository files on `main` unless the user gave you explicit permission. Choosing "Continue without a work item" in the "Work item gate" section counts as that permission.
 
@@ -24,7 +26,7 @@ When the GitLab tools are missing, or the session or a GitLab call says the GitL
 2. Finish the login in the browser.
 3. Tools that were unavailable when the session started may only appear after reconnecting in that session or starting a new one.
 
-Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give its title and description, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
+Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give everything creating it would add, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
 
 ## Current work item
 
@@ -56,27 +58,37 @@ If the message already chooses one of these, or already gives a work item number
 - For 2, follow the instructions in the "Existing work item" section. Do not change files in the repository until the branch for that work item is ready (see the "Work item on a differently named branch" and "Update branches" sections).
 - For 3, do the task on the current branch. On `main`, change files but never commit (see the "Commits" section). This choice holds for the current branch for the rest of the conversation, unless the user changes it.
 
+## Editing an existing work item
+
+Do not rewrite a work item the user did not ask to change. Rewrite its text only when the user asks, or confirms a suggestion to rewrite it, and change only the parts they asked for.
+
 ## New work item
 
-Base the title on the task the user already stated. Ask what the task is only when it is unclear. Keep the title short: summarize what the task is about instead of listing every detail, and put the details in the description.
+Ask what the task is only when it is unclear.
 
-Create a work item in the GitLab project the current repository belongs to. No labels. No assignee. Stop after creating the work item. Do not fetch, create a branch, or check out a branch. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
+Create the work item in the GitLab project the current repository belongs to. No labels. No assignee.
+
+Stop once that is done. Do not fetch, create a branch, or check out a branch in this turn. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
 ## Existing work item
 
 If the work item number is missing, ask for it. If that work item does not exist, say so and ask the user whether to create a new one or stop. Do not invent a number.
 
-If it exists, read the description, comments, and related merge requests before changing files in the repository. Get the branch ready only when this turn will change those files, using the "Work item on a differently named branch" and "Update branches" sections.
+If it exists, read the description, comments, and related merge requests before changing files in the repository.
+
+To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab.
+
+Get the branch ready only when this turn will change files in the repository, and only after that, using the "Work item on a differently named branch" and "Update branches" sections.
 
 ## When a branch is required
 
-Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops after that update. It does not fetch, create a branch, or check out.
+Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops once the work item is created or updated. It does not fetch, create a branch, or check out.
 
 ## Commits
 
 When the current work item is known, every new commit message you write mentions `#<n>`. Commits that are moved or cherry-picked keep their messages. Do not put `Closes` in commit messages. If the work item is not known, omit `#<n>`.
 
-Never commit on `main`. If the user asks to commit there, do not commit. Say why, then ask whether to create a new work item or use an existing one. Get its branch ready by following the "Update branches" section (this counts as a turn that changes files in the repository) and keep the changes: skip the question from the "Uncommitted changes" section, because the changes belong on that branch. If git refuses because of these files, follow option 2 of the "Uncommitted changes" section. Then commit there.
+Never commit on `main`. If the user asks to commit there, do not commit. Say why, then ask whether to create a new work item or use an existing one. Get the branch of that work item ready by following the "Update branches" section (this counts as a turn that changes files in the repository) and keep the changes: skip the question from the "Uncommitted changes" section, because the changes belong on that branch. If git refuses because of these files, follow option 2 of the "Uncommitted changes" section. Then commit there.
 
 ## Branch name
 
