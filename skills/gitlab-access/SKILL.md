@@ -1,8 +1,9 @@
 ---
 name: gitlab-access
 description: >
-  What to do when GitLab cannot be reached. Use when the GitLab tools are missing,
-  or the session or a GitLab call says the GitLab server needs authentication.
+  What to do when GitLab cannot be reached. Use when a step needs GitLab and the GitLab tools are
+  missing, or the session or a GitLab call says the GitLab server needs authentication.
+  Do not use when the current project folder does not contain a git repository that is pushed to GitLab.
 ---
 
 # GitLab access
