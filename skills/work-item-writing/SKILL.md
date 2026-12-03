@@ -28,7 +28,7 @@ The title summarizes what needs to be done. Aim for 3–5 words, and never use m
 
 ## Description
 
-Write the description in markdown. Do not repeat links to other work items in the description. Use these headings, in this order:
+Write the description in markdown. Use these headings, in this order:
 
 ```
 ## Functional Context
