@@ -13,6 +13,8 @@ description: >
 The current project in GitLab is the one the project folder is pushed to.
 Use the GitLab tools already available.
 
+Creating or editing a work item means writing its title and description and, if there is anything to add that does not fit there, posting it as a comment on the work item.
+
 Never guess the current work item. Use the rules below to get this information. You may only continue working without knowing the current work item if the user gave you explicit permission.
 Do not change repository files on `main` unless the user gave you explicit permission. Choosing "Continue without a work item" in the "Work item gate" section counts as that permission.
 
@@ -24,7 +26,7 @@ When the GitLab tools are missing, or the session or a GitLab call says the GitL
 2. Finish the login in the browser.
 3. Tools that were unavailable when the session started may only appear after reconnecting in that session or starting a new one.
 
-Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give the title, description, and anything you would add as a comment, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
+Then say what you would have done in GitLab, so the user can retry or do it by hand. For a new work item, give everything creating it would add, ready to paste. The "Work item gate" still applies: while GitLab is unavailable, only "Continue without a work item" lets you change files.
 
 ## Current work item
 
@@ -62,9 +64,9 @@ Do not rewrite a work item the user did not ask to change. Rewrite its text only
 
 ## New work item
 
-Write the title and description before creating anything in GitLab. Ask what the task is only when it is unclear.
+Ask what the task is only when it is unclear.
 
-Create the work item in the GitLab project the current repository belongs to. No labels. No assignee. Then post as a comment anything you want to add to the work item that does not fit into the title or description, if there is anything.
+Create the work item in the GitLab project the current repository belongs to. No labels. No assignee.
 
 Stop once that is done. Do not fetch, create a branch, or check out a branch in this turn. Exception: when this was reached because the user asked to commit on `main` (see the "Commits" section), continue as described there.
 
@@ -74,7 +76,7 @@ If the work item number is missing, ask for it. If that work item does not exist
 
 If it exists, read the description, comments, and related merge requests before changing files in the repository.
 
-To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab and post a comment as in the "New work item" section, if there is anything to add.
+To change its text, follow the "Editing an existing work item" section, then update the work item in GitLab.
 
 Get the branch ready only when this turn will change files in the repository, and only after that, using the "Work item on a differently named branch" and "Update branches" sections.
 
