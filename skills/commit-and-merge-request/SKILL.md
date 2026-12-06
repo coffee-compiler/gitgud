@@ -9,7 +9,7 @@ description: >
 
 # Commit and merge request
 
-Never guess the work item. It is known from the digits that start the branch name (if that work item exists), otherwise from the `Closes #<n>` line of an open merge request from this branch (if there are several, ask the user which), otherwise from the user. On `main`, there is none.
+Never guess the work item.
 
 Read the current checkout before committing or pushing. A branch read at the start of the session may be outdated.
 

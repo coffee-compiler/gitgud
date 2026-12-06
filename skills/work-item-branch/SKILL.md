@@ -10,7 +10,7 @@ description: >
 
 # Work item branch
 
-Never guess the work item. It is known from the digits that start the branch name (if that work item exists), otherwise from the `Closes #<n>` line of an open merge request from this branch (if there are several, ask the user which), otherwise from the user. On `main`, there is none. If it is not known, ask for it before getting a branch ready.
+Never guess the work item. If it is not known, ask for it before getting a branch ready.
 
 Do not change repository files on `main` unless the user gave you explicit permission, such as choosing to continue without a work item.
 
@@ -42,7 +42,7 @@ When the user chooses an existing work item while the current branch is not `mai
 
 ## Update branches
 
-Do this only when this turn will change files in the repository. Before fast-forwarding `main` or creating a branch from it, fetch and check whether local `main` has commits that `origin/main` does not have. If it does and what happens to them is not decided yet, list them and ask the user first. Never reset `main` while it is checked out. If they stay on `main`, do not fast-forward it and create the branch from `origin/main`. When a fast-forward of the work-item branch fails because the histories have split, stop and say that branch has diverged. Do not rebase, merge, or force-push to make that update succeed.
+Do this only when this turn will change files in the repository. Before fast-forwarding `main` or creating a branch from it, fetch. When a fast-forward of the work-item branch fails because the histories have split, stop and say that branch has diverged. Do not rebase, merge, or force-push to make that update succeed.
 
 If the current branch was kept for this work item (the user chose to stay, or it already belongs to it), that is the branch. Otherwise, look locally and on `origin` for a branch whose name starts with `<number>-`. The same name on both sides is one branch. If one name exists, that is the branch. If two different names match, stop and name them. If none exists, the branch name is `<number>-<slug>` from the work item title. Do not invent a second slug. Do not check out or create it in this step.
 
