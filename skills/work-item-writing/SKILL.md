@@ -5,9 +5,9 @@ description: >
   given to the user to paste instead of being created in the tracker. Works for
   GitLab work items and GitHub issues. Check an existing
   work item for missing required sections. Use whenever you do any of this, also when another skill or workflow creates or edits the work item.
-  Also use when the user asks for a task, ticket, issue, bug report, bug ticket,
-  user story, feature request, or backlog item to be written, drafted, filed,
-  created, improved, or reworded, even if they do not say "work item".
+  Also use when the user asks for a ticket, issue, bug report, bug ticket, user
+  story, feature request, backlog item, or a task for the tracker to be written,
+  drafted, filed, created, improved, or reworded, even if they do not say "work item".
 ---
 
 # Writing a Work Item
@@ -22,12 +22,11 @@ Do not invent context, requirements, numbers, steps, or environments. Write only
 
 ## Tracker
 
-Find the tracker from the user's words, the repository's remote, or the tools you have. When it is unclear, ask. The structure and the rules below are the same in both. Only a few details differ:
+When another skill creates or edits the work item, use that skill's tracker. Otherwise find it from the user's words, the repository's remote, or the tools you have. When it is unclear, ask, but only when the answer changes what you write. The structure and the rules below are the same in both. Only a few details differ:
 
-- Write markdown. Both trackers count checkboxes as progress. Use `- [ ]` only in Acceptance Criteria, and plain bullets elsewhere.
-- Set a work item type or issue type (for example Bug), or a bug label, only when the user asks for it or the project already does so. Add no labels, assignee, or other fields on your own.
-- If the project has an issue template (`.github/ISSUE_TEMPLATE/` or `.gitlab/issue_templates/`), use its structure and apply the writing rules inside it. Ask the user when the template and these rules conflict.
-- Issue references keep the tracker's syntax (`#12` in GitLab and GitHub). Do not use `#` in front of anything that is not a reference.
+- Use the tracker's default type when creating a work item. Set another work item type or issue type (for example Bug or Task), or a bug label, only when the user asks for it or the project already does so. Add no labels, assignee, or other fields on your own.
+- Write a reference to another item the way the tracker shows it. In GitLab, `#12` is an issue or task, `&12` an epic, and `!12` a merge request. In GitHub, `#12` is an issue or pull request. For an item in another project, put its path in front (`group/project#12` in GitLab, `owner/repo#12` in GitHub).
+- Do not put `#`, `&`, or `!` in front of a number or ID that is not such a reference, for example a step number or a version.
 
 ## Existing Work Items
 
