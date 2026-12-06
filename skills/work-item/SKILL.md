@@ -11,7 +11,6 @@ description: >
 # Work item
 
 The current project in GitLab is the one the project folder is pushed to.
-Use the GitLab tools already available.
 
 Creating or editing a work item means writing its title and description and, if there is anything to add that does not fit there, posting it as a comment on the work item.
 

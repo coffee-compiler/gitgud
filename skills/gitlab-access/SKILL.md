@@ -8,7 +8,7 @@ description: >
 
 # GitLab access
 
-When the GitLab tools are missing, or the session or a GitLab call says the GitLab server needs authentication, the GitLab step cannot be done. Do not use other ways to reach GitLab, and do not guess work item numbers. Tell the user that GitLab is not authorized and how to fix it:
+When the GitLab tools are missing, or the session or a GitLab call says the GitLab server needs authentication, nothing can be read from or written to GitLab. Do not use other ways to reach GitLab, and do not guess work item numbers. Tell the user that GitLab is not authorized and how to fix it:
 
 1. Open the MCP server settings of the agent they use and authenticate or reconnect the GitLab server. Name the command or settings page for that agent if you know it.
 2. Finish the login in the browser.
