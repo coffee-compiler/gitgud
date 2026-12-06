@@ -5,6 +5,9 @@ description: >
   given to the user to paste instead of being created in the tracker. Works for
   GitLab work items and GitHub issues. Check an existing
   work item for missing required sections. Use whenever you do any of this, also when another skill or workflow creates or edits the work item.
+  Also use when the user asks for a task, ticket, issue, bug report, bug ticket,
+  user story, feature request, or backlog item to be written, drafted, filed,
+  created, improved, or reworded, even if they do not say "work item".
 ---
 
 # Writing a Work Item
