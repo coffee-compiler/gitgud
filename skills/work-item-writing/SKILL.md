@@ -26,6 +26,7 @@ Find the tracker from the user's words, the repository's remote, or the tools yo
 
 - Write markdown. Both trackers count checkboxes as progress. Use `- [ ]` only in Acceptance Criteria, and plain bullets elsewhere.
 - Set a work item type or issue type (for example Bug), or a bug label, only when the user asks for it or the project already does so. Add no labels, assignee, or other fields on your own.
+- If the project has an issue template (`.github/ISSUE_TEMPLATE/` or `.gitlab/issue_templates/`), use its structure and apply the writing rules inside it. Ask the user when the template and these rules conflict.
 - Issue references keep the tracker's syntax (`#12` in GitLab and GitHub). Do not use `#` in front of anything that is not a reference.
 
 ## Existing Work Items
