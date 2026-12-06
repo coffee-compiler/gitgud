@@ -2,7 +2,8 @@
 name: work-item-writing
 description: >
   Write or rewrite a work item's title, description, or comment, including text
-  given to the user to paste instead of being created in GitLab. Check an existing
+  given to the user to paste instead of being created in the tracker. Works for
+  GitLab work items and GitHub issues. Check an existing
   work item for missing required sections. Use whenever you do any of this, also when another skill or workflow creates or edits the work item.
 ---
 
@@ -10,9 +11,19 @@ description: >
 
 This skill is a manual for writing a work item's title and description, and a comment with additional information that did not fit into the title and description of that work item. These rules apply to all work item text you write.
 
+"Work item" means a GitLab work item (of any type, such as an issue or task) or a GitHub issue. Follow the "Tracker" section for the differences.
+
 Keep every part as short as it can be without dropping something that matters. Prefer wording that stays true when the implementation changes, unless a specific detail is the requirement. State the goal. Finding the solution is part of doing the work item.
 
 Do not invent context, requirements, numbers, steps, or environments. Write only what the user told you or what you can see in the project. Ask the user, or leave the part out.
+
+## Tracker
+
+Find the tracker from the user's words, the repository's remote, or the tools you have. When it is unclear, ask. The structure and the rules below are the same in both. Only a few details differ:
+
+- Write markdown. Both trackers count checkboxes as progress. Use `- [ ]` only in Acceptance Criteria, and plain bullets elsewhere.
+- Set a work item type or issue type (for example Bug), or a bug label, only when the user asks for it or the project already does so. Add no labels, assignee, or other fields on your own.
+- Issue references keep the tracker's syntax (`#12` in GitLab and GitHub). Do not use `#` in front of anything that is not a reference.
 
 ## Existing Work Items
 
@@ -70,7 +81,7 @@ When you cannot write at least one context section, ask the user.
 
 ### Task Description
 
-Say what needs to be done, as prose or as a list, whichever fits. Use plain bullets for a list, not checkboxes, because GitLab counts every checkbox in the work item's progress. Only Acceptance Criteria uses checkboxes.
+Say what needs to be done, as prose or as a list, whichever fits. Use plain bullets for a list, not checkboxes, because the tracker counts every checkbox in the work item's progress. Only Acceptance Criteria uses checkboxes.
 
 State the goal from the user's point of view, or from the developer's when the work is technical. Leave out the solution.
 
