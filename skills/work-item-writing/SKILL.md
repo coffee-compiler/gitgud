@@ -26,7 +26,7 @@ When another skill creates or edits the work item, use that skill's tracker. Oth
 
 - Use the tracker's default type when creating a work item. Set another work item type or issue type (for example Bug or Task), or a bug label, only when the user asks for it or the project already gives work items of this kind that type or label, for example bugs labeled `bug`. Add no labels, assignee, or other fields on your own.
 - Write a reference to another item the way the tracker shows it. In GitLab, `#12` is any work item except an epic, `&12` an epic, and `!12` a merge request. In GitHub, issues and pull requests share one number sequence, so `#12` is always one item, but the reference does not show which kind. When the kind matters, write "issue #12" or "pull request #12". If neither the user nor the context has already told you the kind, check it in the tracker. If you cannot check, write only `#12`. For an item in another project, put its path in front (`group/project#12` in GitLab, `owner/repo#12` in GitHub). A GitLab epic belongs to a group, so put the group path in front instead (`group&12`).
-- Do not put `#`, `&`, or `!` in front of a number or ID that is not such a reference, for example a step number or a version.
+- In work item text, do not put `#`, `&`, or `!` in front of a number or ID that is not such a reference, for example a step number or a version.
 
 ## Existing Work Items
 
