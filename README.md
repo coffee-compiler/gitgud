@@ -1,7 +1,7 @@
 # gitgud
 
-Agent skills for working with GitLab work items, branches and merge requests. This repo is where
-they are developed.
+Agent skills for working with work items, branches and merge requests in GitLab. `work-item-writing`
+also covers GitHub issues. This repo is where they are developed.
 
 - `skills/gitlab-access/`: what to do when GitLab is not authorized
 - `skills/work-item/`: finding, creating and editing work items, and the gate before changing files
@@ -9,7 +9,7 @@ they are developed.
 - `skills/branch-switch-safety/`: protecting uncommitted changes and local commits on `main`
 - `skills/commit-and-merge-request/`: commit messages, pushing and opening merge requests
 - `skills/automatic-review/`: how to write and post an automatic review on a merge request
-- `skills/work-item-writing/`: how to write a work item's title, description, and additional comments
+- `skills/work-item-writing/`: how to write the title, description, and additional comments of a GitLab work item or GitHub issue
 
 `main` is the released version. Only push finished changes there.
 

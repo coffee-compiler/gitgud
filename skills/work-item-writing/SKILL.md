@@ -2,17 +2,31 @@
 name: work-item-writing
 description: >
   Write or rewrite a work item's title, description, or comment, including text
-  given to the user to paste instead of being created in GitLab. Check an existing
+  given to the user to paste instead of being created in the tracker. Works for
+  GitLab work items and GitHub issues. Check an existing
   work item for missing required sections. Use whenever you do any of this, also when another skill or workflow creates or edits the work item.
+  Also use when the user asks for a ticket, issue, bug report, user story,
+  feature request, backlog item, or a task for the tracker to be written,
+  drafted, filed, created, improved, or reworded, even if they do not say "work item".
 ---
 
 # Writing a Work Item
 
 This skill is a manual for writing a work item's title and description, and a comment with additional information that did not fit into the title and description of that work item. These rules apply to all work item text you write.
 
+"Work item" means a GitLab work item (of any type, such as an issue or task) or a GitHub issue. Follow the "Tracker" section for the differences.
+
 Keep every part as short as it can be without dropping something that matters. Prefer wording that stays true when the implementation changes, unless a specific detail is the requirement. State the goal. Finding the solution is part of doing the work item.
 
 Do not invent context, requirements, numbers, steps, or environments. Write only what the user told you or what you can see in the project. Ask the user, or leave the part out.
+
+## Tracker
+
+When another skill creates or edits the work item, use that skill's tracker. Otherwise find it from the user's words, the repository's remote, or the tools you have. When it is unclear, ask. Skip the question only when you give the user text to paste and the answer would not change it. The structure and the rules below are the same in both. A few rules depend on the tracker:
+
+- Use the tracker's default type when creating a work item. Set another work item type or issue type (for example Bug or Task), or a bug label, only when the user asks for it or the project already gives work items of this kind that type or label, for example bugs labeled `bug`. Add no labels, assignee, or other fields on your own.
+- Write a reference to another item the way the tracker shows it. In GitLab, `#12` is any work item except an epic, `&12` an epic, and `!12` a merge request. In GitHub, issues and pull requests share one number sequence, so `#12` is always one item, but the reference does not show which kind. When the kind matters, write "issue #12" or "pull request #12". If neither the user nor the context has already told you the kind, check it in the tracker. If you cannot check, write only `#12`. For an item in another project, put its path in front (`group/project#12` in GitLab, `owner/repo#12` in GitHub). A GitLab epic belongs to a group, so put the group path in front instead (`group&12`).
+- In work item text, do not put `#`, `&`, or `!` in front of a number or ID that is not such a reference, for example a step number or a version.
 
 ## Existing Work Items
 
@@ -70,7 +84,7 @@ When you cannot write at least one context section, ask the user.
 
 ### Task Description
 
-Say what needs to be done, as prose or as a list, whichever fits. Use plain bullets for a list, not checkboxes, because GitLab counts every checkbox in the work item's progress. Only Acceptance Criteria uses checkboxes.
+Say what needs to be done, as prose or as a list, whichever fits. Use plain bullets for a list, not checkboxes, because the tracker counts every checkbox in the work item's progress. Only Acceptance Criteria uses checkboxes.
 
 State the goal from the user's point of view, or from the developer's when the work is technical. Leave out the solution.
 
