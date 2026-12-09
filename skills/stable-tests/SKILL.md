@@ -45,6 +45,9 @@ test does not check must never make it fail.
   can make a broken app look fine in one browser.
 - Run a new or changed test in every browser the project tests. A pass in one browser says
   nothing about the others.
+
+## Independent tests
+
 - Keep tests independent: each one sets up its own state, and the order of tests does not matter.
 - Every test must be able to run in parallel with every other test, so the suite can use all
   cores instead of running one test after another. Tests and test packages share no files,
@@ -59,8 +62,10 @@ test does not check must never make it fail.
 - A test for a bug fix must fail without the fix. Revert the fix, watch it fail, restore it.
 - A test is likely to flake when it measures time with the clock, reads a value once, drags with
   the pointer, uses keyboard focus or touch. When such a test is new or changed, run it many times
-  in a row in every browser, as often as the project asks, otherwise 10 times, for example
-  `npx playwright test <file> -g "<name>" --repeat-each=10 --retries=0`.
+  in a row, as often as the project asks, otherwise 10 times. Run a browser test in every
+  browser: `npx playwright test <file> -g "<name>" --repeat-each=10 --retries=0`. Run a vitest
+  test in a shell loop that stops at the first failure:
+  `for i in $(seq 10); do npx vitest run <file> -t "<name>" || break; done`.
 - Name that command and its result in the pull request.
 - Write the complete output of every test run to a log file outside the test output folder, then
   read the result and any failure from that file: `<command> > <log> 2>&1; tail -5 <log>`. Never
@@ -68,16 +73,17 @@ test does not check must never make it fail.
   may not come back, and Playwright clears `test-results/` on the next run.
 - Keep a trace of every failure (`trace: 'retain-on-failure'`), so a rare failure in CI can still
   be looked at.
-- Avoid time limits measured with the clock: they fail when the machine is busy, as CI runners
-  often are. If one is the point of the test, make the code fast enough with room to spare, or
-  count the work instead of the time. Do not make the measurement easier with a warm-up or by
+- Avoid speed checks, assertions that something took less than a given time on the clock: they
+  fail when the machine is busy, as CI runners often are. If one is the point of the test, make
+  the code fast enough with room to spare, or count the work instead of the time. Do not make the measurement easier with a warm-up or by
   running the test first or alone; that measures a case users never get.
 
 ## Fix a flaky test
 
 1. Reproduce it in the browser where it failed, with a trace of every run:
    `npx playwright test <file> -g "<name>" --project=<browser> --repeat-each=20 --retries=0 --trace=on`.
-   Keep the full log, as above, and the traces; the next run deletes them.
+   For a vitest test, use the shell loop above with 20 runs. Keep the full log, as above, and the
+   traces; the next run deletes them.
 2. Find the cause: which state did the test assume before it was there? Compare a passing and a
    failing trace. Prove the cause before you name it, for example log the focused element or the
    value right before the failing step. Do not guess an explanation that fits.
@@ -85,5 +91,5 @@ test does not check must never make it fail.
 4. Prove it with the same command, now with no failures.
 
 A flaky test is a bug. Do not rerun it in the hope it passes, and never make it pass by testing
-less or by hiding the failure: no retries, longer timeouts, weaker assertions, `force: true`,
-`try`/`catch` around an assertion, or skipping the test.
+less or by hiding the failure: no retries, a longer time limit to cover the failure, weaker
+assertions, `force: true`, `try`/`catch` around an assertion, or skipping the test.
