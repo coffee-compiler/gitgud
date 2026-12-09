@@ -18,13 +18,15 @@ A test that fails at random blocks everyone and teaches people to ignore red. Wr
 - Use assertions that retry until they pass or their time limit runs out: `await expect(locator).toHaveText(...)`, `toBeVisible`, `toBeFocused`, `toHaveAttribute`, `toHaveCount`.
 - For a value that is not on a locator, such as one from `page.evaluate`, a request or a store, use `await expect.poll(() => read()).toBe(...)`. In vitest, use `vi.waitFor`.
 - Every wait has a time limit, so a broken test fails instead of hanging. Keep the project's default limits; out of the box they are 5 seconds for Playwright assertions and `expect.poll`, and 1 second for `vi.waitFor`. The limit is how long the state may take to arrive, not a pause: a passing wait ends as soon as the state is there. Raise a limit only for a step that is slow by design, such as a real build or a large upload, and say why in a comment.
-- Never read a value once right after an action and then assert it, as in `expect(await locator.textContent()).toBe(...)`. The action may not be done yet.
+- Never read a value once right after an action and then assert it, as in `expect(await locator.textContent()).toBe(...)`. The action may not be done yet. This holds for every read, not only text: layout (`boundingBox()`), attributes (`getAttribute()`), input values (`inputValue()`, `isChecked()`), counts (`count()`), and values from the page (`evaluate()`), a request or a store. Use the matching retrying assertion (`toHaveAttribute`, `toHaveValue`, `toBeChecked`, `toHaveCount`), or wrap the read in `expect.poll`.
+- To check that something did not happen, such as no request sent or a value left unchanged, first wait with a retrying assertion for a sign that the action was handled: a later state change, a response, or a marker the action sets when it is done. Only then read the unchanged value. Polling or retrying a value that must stay the same proves nothing, because it passes at the first read, before the action could have changed it. If the app shows no sign that the action was handled, do something after it that does show one and that the app handles in order, then wait for that. Such a check must fail when you break the code it guards; try it.
 - For a list, assert each item with a retrying assertion. Waiting for the first item and then reading all of them at once misses items that are still loading.
 - When the app needs a frame to settle, for example a selection the browser reports one frame later, wait for that frame on purpose (`requestAnimationFrame`) and say why in a comment.
 
 ## Focus and browsers
 
 - Before pressing keys, assert where they will go: `await expect(target).toBeFocused()`.
+- Never call `.focus()` on an element just before asserting that the same element is focused. The check then always passes and hides an app that fails to move focus. Reach the focus the way a user does, by a click, a key or the app's own action, and assert that. Setting focus by hand is fine only where it stands in for a keyboard user moving focus, such as tabbing to a field, and then the test does not use that focus as proof that the app set it.
 - Do not trust what one browser does by default. Whether a click focuses a button differs between browsers and platforms; WebKit (Safari) never does. A browser's own undo or scrolling can make a broken app look fine in one browser.
 - Run a new or changed test in every browser the project tests. A pass in one browser says nothing about the others.
 
@@ -42,6 +44,7 @@ A test that fails at random blocks everyone and teaches people to ignore red. Wr
 - Name that command and its result in the pull request.
 - Write the complete output of every test run to a log file outside the test output folder, then read the result and any failure from that file: `<command> > <log> 2>&1; tail -5 <log>`. Never pipe it straight through `grep` or `tail`, and never rerun only to see an error. A rare failure may not come back, and Playwright clears `test-results/` on the next run.
 - Keep a trace of every failure (`trace: 'retain-on-failure'`), so a rare failure in CI can still be looked at.
+- Prove an explanation before you write it into a test comment, a doc, a commit message or a pull request, whether you are fixing a flaky test or writing a new one. Show it with a log, a trace or a change that makes the behavior come and go, for example log the focused element or the value right before the step. If you cannot prove it, describe only what the test checks and leave the cause out, or call it unproven.
 - Avoid speed checks, assertions that something took less than a given time on the clock: they fail when the machine is busy, as CI runners often are. If one is the point of the test, make the code fast enough with room to spare, or count the work instead of the time. Do not make the measurement easier with a warm-up or by running the test first or alone; that measures a case users never get.
 
 ## Fix a flaky test
