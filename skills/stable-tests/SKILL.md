@@ -1,24 +1,35 @@
 ---
 name: stable-tests
 description: >
-  Write tests that pass every time, and fix tests that fail only sometimes (flaky tests). Use when
-  writing, changing or reviewing a Playwright browser test or a vitest test, and when a test fails
-  in one run but not in another, in one browser but not in another, or only in CI.
+  Write tests that fail only when the behavior they test is broken, never because of machine load,
+  timing, other tests or anything else unrelated, and fix tests that fail only sometimes (flaky
+  tests). Use when writing, changing or reviewing a Playwright browser test or a vitest test, and
+  when a test fails in one run but not in another, in one browser but not in another, or only in
+  CI.
 ---
 
 # Stable tests
 
 A test that fails at random blocks everyone and teaches people to ignore red. Write each test so it
-can only fail when the code is wrong.
+fails only when the behavior it tests is broken, whether the cause is in code, configuration, data
+or anywhere else. Machine load, timing, the order or number of tests running, and other things the
+test does not check must never make it fail.
 
 ## Wait for a state, never for a time
 
 - No `sleep`, `setTimeout` or `page.waitForTimeout` to let the page catch up. Wait for the state
   you need instead.
-- Use assertions that retry until they pass: `await expect(locator).toHaveText(...)`,
-  `toBeVisible`, `toBeFocused`, `toHaveAttribute`, `toHaveCount`.
+- Use assertions that retry until they pass or their time limit runs out:
+  `await expect(locator).toHaveText(...)`, `toBeVisible`, `toBeFocused`, `toHaveAttribute`,
+  `toHaveCount`.
 - For a value that is not on a locator, such as one from `page.evaluate`, a request or a store,
   use `await expect.poll(() => read()).toBe(...)`. In vitest, use `vi.waitFor`.
+- Every wait has a time limit, so a broken test fails instead of hanging. Keep the project's
+  default limits; out of the box they are 5 seconds for Playwright assertions and `expect.poll`,
+  and 1 second for `vi.waitFor`. The limit is
+  how long the state may take to arrive, not a pause: a passing wait ends as soon as the state is
+  there. Raise a limit only for a step that is slow by design, such as a real build or a large
+  upload, and say why in a comment.
 - Never read a value once right after an action and then assert it, as in
   `expect(await locator.textContent()).toBe(...)`. The action may not be done yet.
 - For a list, assert each item with a retrying assertion. Waiting for the first item and then
@@ -35,7 +46,10 @@ can only fail when the code is wrong.
 - Run a new or changed test in every browser the project tests. A pass in one browser says
   nothing about the others.
 - Keep tests independent: each one sets up its own state, and the order of tests does not matter.
-  Tests and test packages that run in parallel share no files, folders, caches or ports.
+- Every test must be able to run in parallel with every other test, so the suite can use all
+  cores instead of running one test after another. Tests and test packages share no files,
+  folders, caches, ports or records: each one makes its own, with a unique name. Do not make a
+  test run alone or in a fixed order (`mode: 'serial'`, one worker) to get it to pass.
 - A test that waits on requests or loading can pass against a dev server or mocks and fail
   against the built app, whose timing differs. Run such a test against the built app too, when
   the project can serve one.
@@ -44,8 +58,8 @@ can only fail when the code is wrong.
 
 - A test for a bug fix must fail without the fix. Revert the fix, watch it fail, restore it.
 - A test is likely to flake when it measures time with the clock, reads a value once, drags with
-  the pointer, uses keyboard focus or touch. Run such a test many times in a row in every browser,
-  as often as the project asks, otherwise 10 times, for example
+  the pointer, uses keyboard focus or touch. When such a test is new or changed, run it many times
+  in a row in every browser, as often as the project asks, otherwise 10 times, for example
   `npx playwright test <file> -g "<name>" --repeat-each=10 --retries=0`.
 - Name that command and its result in the pull request.
 - Write the complete output of every test run to a log file outside the test output folder, then
