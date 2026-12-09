@@ -12,17 +12,23 @@ description: >
 
 A test that fails at random blocks everyone and teaches people to ignore red. Write each test so it fails only when the behavior it tests is broken, whether the cause is in code, configuration, data or anywhere else. Machine load, timing, the order or number of tests running, and other things the test does not check must never make it fail.
 
-This page says what to do and why. For the matching assertions, settings and commands, read [references/playwright.md](references/playwright.md) when you write or run a Playwright test, and [references/vitest.md](references/vitest.md) for a vitest test.
+This page says what to do and why. For the matching assertions, settings and commands, read [references/playwright.md](references/playwright.md) when you write or run a Playwright test, and [references/vitest.md](references/vitest.md) for a vitest test, including vitest's browser mode.
 
 ## Wait for a state, never for a time
 
 - Never pause for a fixed time to let the page catch up. Wait for the state you need instead.
+- Await every assertion and every step that returns a promise. A check that is not awaited may never run, pass without checking anything, or fail later inside another test. When an assertion sits in a callback that might never be called, make the test fail if fewer assertions ran than expected. If the project lints, turn on the rule that reports promises nobody awaits.
 - Use assertions that retry until the state is there or their time limit runs out. For a value that no such assertion covers, poll a function that reads it until it has the expected value.
 - Every wait has a time limit, so a broken test fails instead of hanging. Keep the project's default limits. The limit is how long the state may take to arrive, not a pause: a passing wait ends as soon as the state is there. Raise a limit only for a step that is slow by design, such as a real build or a large upload, and say why in a comment.
 - Never read a value once right after an action and then assert it; the action may not be done yet. This holds for every value, not only text: position and size, attributes, input values, checked state, how many elements match, values computed in the page, and values from a request or a store. Use a retrying assertion or poll the read. A read right after an awaited call that finishes all its work before it returns needs no retry. A value that must stay unchanged or 0 follows the next point.
 - To check that something did not happen, such as no request sent, first wait for a sign that the action was handled, then read the unchanged value. Polling an unchanged value proves nothing: it passes at the first read, before the action could change it. Prefer a sign a user can see or a response; add a marker to the app only if the project already uses them. Without any sign, do a later action the app handles in order and that shows one, and wait for that. When the action works after a delay, such as a debounce, take control of the clock before the action and move it past the delay before you read. The check must fail when you break the code it guards; try it.
 - For a list, assert each item with a retrying assertion. Waiting for the first item and then reading all of them at once misses items that are still loading.
 - When the app needs a frame to settle, for example a selection the browser reports one frame later, wait for the next frame on purpose and say why in a comment.
+
+## Find elements the way a user does
+
+- Find elements by what a user sees and uses: their role and accessible name, their label or their text, and a test id only where none of these fits. Long chains of CSS classes or the page structure break when unrelated markup changes, so the test fails although the behavior still works.
+- Each lookup must match exactly one element. If it matches several, narrow it by what sets the element apart. Picking the first, last or nth match hides the ambiguity, and the test acts on whichever element comes first today.
 
 ## Focus and browsers
 
@@ -34,6 +40,9 @@ This page says what to do and why. For the matching assertions, settings and com
 ## Independent tests
 
 - Keep tests independent: each one sets up its own state, and the order of tests does not matter.
+- Undo everything a test changes outside itself before the next test starts: replaced or spied functions, stubbed globals and environment values, a faked clock or date. Prefer the project setting that restores these after every test over cleanup written by hand. To find tests that depend on order, run the suite in a shuffled order with a fixed seed, so a failing order can be run again.
+- Do not let the test depend on the machine it runs on. Set the date and time, the time zone, the locale and any random values the code uses to fixed values in the test or the test setup, instead of the machine's. A test that passes in one time zone or on one day can fail on a CI runner or after midnight.
+- Do not depend on services outside the project, such as third-party sites and APIs. Answer their requests with fixed responses in the test, so an outage, a rate limit or a change on their side cannot fail it. Test the project's own handling of those responses, including errors.
 - Every test must be able to run in parallel with every other test, so the suite can use all cores instead of running one test after another. Tests and test packages share no files, folders, caches, ports or records: each one makes its own, with a unique name. Do not make a test run alone or in a fixed order to get it to pass.
 - The only exception is a resource that cannot be made once per test, such as one real device, a third-party account with a rate limit, or a setting of the whole machine. Then put only the tests that use it in their own group that runs one test at a time, with a comment naming the resource. Running one file in order is not enough: another file with the same resource still runs at the same time. The rest of the suite stays parallel. Flakiness is never such a reason.
 - A test that waits on requests or loading can pass against a dev server or mocks and fail against the built app, whose timing differs. Run such a test against the built app too, when the project can serve one.

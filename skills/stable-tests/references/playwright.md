@@ -15,6 +15,8 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 - Any other value, such as one from `page.evaluate`, `boundingBox()`, a request or a store: `await expect.poll(() => read()).toBe(...)`.
 - One-time reads to avoid right after an action: `textContent()`, `innerText()`, `getAttribute()`, `inputValue()`, `isChecked()`, `isVisible()`, `count()`, `boundingBox()`, `evaluate()`.
 - Default time limit: 5 seconds for assertions and `expect.poll`.
+- `expect(async () => { ... }).toPass()` retries a whole block, but its default time limit is 0, not the assertion limit: always pass `{ timeout }`.
+- Await every `expect(...)` on a locator, every `expect.poll` and every action. Lint with `@typescript-eslint/no-floating-promises` and run `tsc --noEmit` in CI to catch a missing `await`.
 - Wait for the next frame: `await page.evaluate(() => new Promise(requestAnimationFrame))`.
 
 ## Checks that something did not happen
@@ -22,10 +24,23 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 - Wait for a response: `page.waitForResponse(...)`, or count requests with `page.on('request', ...)` and read the count only after the sign.
 - Control the clock: call `page.clock.install()` before the action that starts the timer. Then move it past the delay with `page.clock.runFor(ms)`, which fires every timer on the way. `fastForward(ms)` fires each due timer at most once.
 
+## Find elements
+
+- In this order: `getByRole(role, { name })`, `getByLabel`, `getByPlaceholder`, `getByText`, `getByTestId`. Avoid long CSS or XPath chains.
+- Locators are strict: an action on a locator that matches several elements throws. Narrow it with `filter({ hasText })`, `filter({ has })` or by chaining from a parent, not with `first()`, `last()` or `nth()`.
+
 ## Focus
 
 - Check focus with `await expect(target).toBeFocused()`, then press keys with `page.keyboard.press(...)` or `page.keyboard.type(...)`.
 - `locator.press()`, `locator.fill()`, `locator.pressSequentially()` and `locator.focus()` all focus the element first.
+
+## Independent tests
+
+- Each test gets a fresh browser context, so cookies and storage do not carry over. Do not keep state in module-level variables between tests.
+- Unique names for records and files: `test.info().testId`, `test.info().parallelIndex`, `test.info().outputPath(...)`.
+- Log in once in a setup project and reuse the saved storage state only if tests do not change the account on the server. If they do, give each worker its own account. Keep the saved state out of git.
+- Fixed machine values: `use: { timezoneId: 'UTC', locale: 'en-US' }` in the config; `page.clock.setFixedTime(...)` or `page.clock.install({ time })` for the date; replace `Math.random` with `page.addInitScript(...)` when the code uses it.
+- Outside services: `page.route('<url pattern>', route => route.fulfill({ status, json }))`, set before the page makes the request. Use `route.abort()` or an error status to test failure handling.
 
 ## One-at-a-time group
 

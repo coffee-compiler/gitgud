@@ -7,6 +7,20 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 - Never use a `setTimeout` promise to wait.
 - Poll a value until it is right: `await vi.waitFor(() => expect(read()).toBe(...))`. The default time limit is 1 second, checked every 50 ms.
 - A plain `expect(read())` is fine right after `await` on a call that finishes all its work before it returns.
+- Await every `expect(...).resolves`, `expect(...).rejects` and `expect.poll`. When assertions sit in a callback, start the test with `expect.assertions(n)` or `expect.hasAssertions()`. Lint with `@typescript-eslint/no-floating-promises` to catch a missing `await`.
+
+## Browser mode
+
+- The waiting rules apply as in Playwright. Use the retrying `await expect.element(locator).toBeVisible()` (or `toHaveTextContent`, `toHaveValue` and so on), not `expect(element)` on a value read once.
+- Find elements with `page.getByRole`, `getByLabelText`, `getByText`, `getByTestId` from `vitest/browser` (older versions: `@vitest/browser/context`), and act with its `userEvent`, which drives the real browser.
+
+## Independent tests
+
+- Restore after every test with config: `restoreMocks: true`, `unstubGlobals: true`, `unstubEnvs: true`. Use `vi.stubGlobal` and `vi.stubEnv` instead of assigning globals or `process.env` directly. Call `vi.useRealTimers()` in `afterEach` when a test fakes timers or the date.
+- `restoreMocks` restores spies after each test, so do not share a spy between tests that run with `test.concurrent`.
+- Find order dependence: `npx vitest run --sequence.shuffle --sequence.seed=<n>`; rerun a failing seed to reproduce it.
+- Fixed machine values: `vi.setSystemTime(...)` with fake timers for the date; set the time zone with `TZ=UTC` in the command or script that starts vitest, because setting it inside a test or setup file does not reach every worker; stub `Math.random` with `vi.spyOn(Math, 'random')`.
+- Outside services: replace the module that calls them with `vi.mock(...)`, or answer `fetch` with `vi.stubGlobal('fetch', ...)` or the request mocking library the project already uses.
 
 ## Checks that something did not happen
 
