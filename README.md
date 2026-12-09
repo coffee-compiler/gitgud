@@ -8,8 +8,8 @@ also covers GitHub issues. This repo is where they are developed.
 - `skills/work-item-branch/`: finding, naming, creating and updating the branch of a work item
 - `skills/branch-switch-safety/`: protecting uncommitted changes and local commits on `main`
 - `skills/commit-and-merge-request/`: commit messages, pushing and opening merge requests
-- `skills/automatic-review/`: when to post an automatic review on a merge request, and which type
-- `skills/quick-look-review/`: a quick look at the changes of a merge request, posted as an AI Code Review
+- `skills/automatic-review/`: when to post a quick read-only review on a merge request automatically, and which type
+- `skills/quick-look-review/`: how to write and post a quick read-only review of a merge request's changes
 - `skills/work-item-writing/`: how to write the title, description, and additional comments of a GitLab work item or GitHub issue
 
 `main` is the released version. Only push finished changes there.
