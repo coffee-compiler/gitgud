@@ -22,13 +22,13 @@ This page says what to do and why. For the matching assertions, settings and com
 - Every wait has a time limit, so a broken test fails instead of hanging. Keep the project's default limits. The limit is how long the state may take to arrive, not a pause: a passing wait ends as soon as the state is there. Raise a limit only for a step that is slow by design, such as a real build or a large upload, and say why in a comment.
 - Never read a value once right after an action and then assert it; the action may not be done yet. This holds for every value, not only text: position and size, attributes, input values, checked state, how many elements match, values computed in the page, and values from a request or a store. Use a retrying assertion or poll the read. A read right after an awaited call that finishes all its work before it returns needs no retry. A value that must stay unchanged or 0 follows the next point.
 - To check that something did not happen, such as no request sent, first wait for a sign that the action was handled, then read the unchanged value. Polling an unchanged value proves nothing: it passes at the first read, before the action could change it. Prefer a sign a user can see or a response; add a marker to the app only if the project already uses them. Without any sign, do a later action the app handles in order and that shows one, and wait for that. When the action works after a delay, such as a debounce, take control of the clock before the action and move it past the delay before you read. The check must fail when you break the code it guards; try it.
-- For a list, assert each item with a retrying assertion. Waiting for the first item and then reading all of them at once misses items that are still loading.
+- For a list, assert all items with one retrying assertion, such as the texts of all items in order or how many there are. Waiting for the first item and then reading all of them at once misses items that are still loading.
 - When the app needs a frame to settle, for example a selection the browser reports one frame later, wait for the next frame on purpose and say why in a comment.
 
 ## Find elements the way a user does
 
 - Find elements by what a user sees and uses: their role and accessible name, their label or their text, and a test id only where none of these fits. Long chains of CSS classes or the page structure break when unrelated markup changes, so the test fails although the behavior still works.
-- Each lookup must match exactly one element. If it matches several, narrow it by what sets the element apart. Picking the first, last or nth match hides the ambiguity, and the test acts on whichever element comes first today.
+- A lookup for one element, to act on it or check it, must match exactly that one. If it matches several, narrow it by what sets the element apart. Picking the first, last or nth match hides the ambiguity, and the test acts on whichever element comes first today. A lookup for a list matches all its items and is checked as a whole, as above.
 
 ## Focus and browsers
 

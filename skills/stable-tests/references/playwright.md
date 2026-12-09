@@ -12,6 +12,7 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
   - attribute: `toHaveAttribute`, `toHaveClass`
   - input value: `toHaveValue`; checkbox: `toBeChecked`
   - number of matches: `toHaveCount`
+  - all items of a list, in order: `toHaveText([...])` on the locator that matches every item
 - Any other value, such as one from `page.evaluate`, `boundingBox()`, a request or a store: `await expect.poll(() => read()).toBe(...)`.
 - One-time reads to avoid right after an action: `textContent()`, `innerText()`, `getAttribute()`, `inputValue()`, `isChecked()`, `isVisible()`, `count()`, `boundingBox()`, `evaluate()`.
 - Default time limit: 5 seconds for assertions and `expect.poll`.
@@ -21,13 +22,14 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 
 ## Checks that something did not happen
 
-- Wait for a response: `page.waitForResponse(...)`, or count requests with `page.on('request', ...)` and read the count only after the sign.
+- Wait for a response: start the wait before the action, or a fast response is missed and the wait runs out: `const response = page.waitForResponse('<url pattern>'); await button.click(); await response;`. The same goes for `page.waitForRequest`.
+- Or count requests with `page.on('request', ...)`, set up before the action, and read the count only after the sign.
 - Control the clock: call `page.clock.install()` before the action that starts the timer. Then move it past the delay with `page.clock.runFor(ms)`, which fires every timer on the way. `fastForward(ms)` fires each due timer at most once.
 
 ## Find elements
 
 - In this order: `getByRole(role, { name })`, `getByLabel`, `getByPlaceholder`, `getByText`, `getByTestId`. Avoid long CSS or XPath chains.
-- Locators are strict: an action on a locator that matches several elements throws. Narrow it with `filter({ hasText })`, `filter({ has })` or by chaining from a parent, not with `first()`, `last()` or `nth()`.
+- Locators are strict: an action or a single-element assertion on a locator that matches several elements throws. Narrow it with `filter({ hasText })`, `filter({ has })` or by chaining from a parent, not with `first()`, `last()` or `nth()`. A list is checked as a whole with `toHaveText([...])` or `toHaveCount`.
 
 ## Focus
 
@@ -37,9 +39,10 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 ## Independent tests
 
 - Each test gets a fresh browser context, so cookies and storage do not carry over. Do not keep state in module-level variables between tests.
-- Unique names for records and files: `test.info().testId`, `test.info().parallelIndex`, `test.info().outputPath(...)`.
+- Unique names for records: `test.info().testId` alone is the same in every repetition of `--repeat-each`, and repetitions run in parallel. Add `test.info().repeatEachIndex` and `test.info().retry`, or use a random id such as `crypto.randomUUID()` made in the test. `parallelIndex` is reused by later tests on the same worker, so it is not unique on its own.
+- Unique files: `test.info().outputPath(...)`, which is separate for every repetition and retry.
 - Log in once in a setup project and reuse the saved storage state only if tests do not change the account on the server. If they do, give each worker its own account. Keep the saved state out of git.
-- Fixed machine values: `use: { timezoneId: 'UTC', locale: 'en-US' }` in the config; `page.clock.setFixedTime(...)` or `page.clock.install({ time })` for the date; replace `Math.random` with `page.addInitScript(...)` when the code uses it.
+- Fixed machine values: `use: { timezoneId: 'UTC', locale: 'en-US' }` in the config; `page.clock.setFixedTime(...)` or `page.clock.install({ time })` for the date; replace `Math.random` with `page.addInitScript(...)` when the code uses it. Call both before `page.goto`, so code that runs while the page loads already sees the fixed values.
 - Outside services: `page.route('<url pattern>', route => route.fulfill({ status, json }))`, set before the page makes the request. Use `route.abort()` or an error status to test failure handling.
 
 ## One-at-a-time group
@@ -56,4 +59,4 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 
 ## Do not hide a failure
 
-No `retries` in the config or on the command line to make a test pass, no larger `timeout` to cover a failure, no `force: true`, no `try`/`catch` around `expect`, no `test.skip` or `test.fixme`.
+No `retries` in the config or on the command line to make a test pass, no larger `timeout` to cover a failure, no `force: true`, no `try`/`catch` around `expect`, no `test.skip` or `test.fixme` to get past a failure. A conditional skip with a reason is fine where the behavior does not exist, such as a feature one browser does not support: `test.skip(browserName === 'webkit', '<reason>')`.
