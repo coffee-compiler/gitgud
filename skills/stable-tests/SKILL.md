@@ -28,11 +28,14 @@ can only fail when the code is wrong.
 
 - Before pressing keys, assert where they will go: `await expect(target).toBeFocused()`.
 - Do not trust what one browser does by default. Whether a click focuses a button differs
-  between browsers and platforms; WebKit (Safari) never does. A browser's own undo or scrolling can make a broken app look
-  fine in one browser.
+  between browsers and platforms; WebKit (Safari) never does. A browser's own undo or scrolling
+  can make a broken app look fine in one browser.
 - Run a new or changed test in every browser the project tests. A pass in one browser says
   nothing about the others.
 - Keep tests independent: each one sets up its own state, and the order of tests does not matter.
+- A test that waits on requests or loading can pass against a dev server or mocks and fail
+  against the built app, whose timing differs. Run such a test against the built app too, when
+  the project can serve one.
 
 ## Prove it is stable
 
@@ -42,18 +45,22 @@ can only fail when the code is wrong.
   as often as the project asks, otherwise 10 times, for example
   `npx playwright test <file> -g "<name>" --repeat-each=10 --retries=0`.
 - Name that command and its result in the pull request.
+- Keep a trace of every failure (`trace: 'retain-on-failure'`), so a rare failure in CI can still
+  be looked at.
 - Avoid time limits measured with the clock. If one is the point of the test, make the bound
   generous and repeat the test as above.
 
 ## Fix a flaky test
 
-1. Reproduce it in the browser where it failed:
-   `npx playwright test <file> -g "<name>" --project=<browser> --repeat-each=20 --retries=0`. Keep the full log
-   and the trace; the next run deletes them.
+1. Reproduce it in the browser where it failed, with a trace of every run:
+   `npx playwright test <file> -g "<name>" --project=<browser> --repeat-each=20 --retries=0 --trace=on`.
+   Keep the full log and the traces; the next run deletes them.
 2. Find the cause: which state did the test assume before it was there? Compare a passing and a
-   failing trace.
+   failing trace. Prove the cause before you name it, for example log the focused element or the
+   value right before the failing step. Do not guess an explanation that fits.
 3. Fix that cause, in the test or in the app. A flaky test often shows a real bug.
 4. Prove it with the same command, now with no failures.
 
-Never make a test pass by testing less or by hiding the failure: no retries, longer timeouts,
-weaker assertions, `force: true`, `try`/`catch` around an assertion, or skipping the test.
+A flaky test is a bug. Never rerun it until it is green, and never make it pass by testing less
+or by hiding the failure: no retries, longer timeouts, weaker assertions, `force: true`,
+`try`/`catch` around an assertion, or skipping the test.
