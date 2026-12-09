@@ -26,10 +26,9 @@ test does not check must never make it fail.
   use `await expect.poll(() => read()).toBe(...)`. In vitest, use `vi.waitFor`.
 - Every wait has a time limit, so a broken test fails instead of hanging. Keep the project's
   default limits; out of the box they are 5 seconds for Playwright assertions and `expect.poll`,
-  and 1 second for `vi.waitFor`. The limit is
-  how long the state may take to arrive, not a pause: a passing wait ends as soon as the state is
-  there. Raise a limit only for a step that is slow by design, such as a real build or a large
-  upload, and say why in a comment.
+  and 1 second for `vi.waitFor`. The limit is how long the state may take to arrive, not a pause:
+  a passing wait ends as soon as the state is there. Raise a limit only for a step that is slow by
+  design, such as a real build or a large upload, and say why in a comment.
 - Never read a value once right after an action and then assert it, as in
   `expect(await locator.textContent()).toBe(...)`. The action may not be done yet.
 - For a list, assert each item with a retrying assertion. Waiting for the first item and then
