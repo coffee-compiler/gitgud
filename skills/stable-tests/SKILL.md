@@ -1,0 +1,58 @@
+---
+name: stable-tests
+description: >
+  Write tests that pass every time, and fix tests that fail only sometimes (flaky tests). Use when
+  writing, changing or reviewing a Playwright browser test or a vitest test, and when a test fails
+  in one run but not in another, in one browser but not in another, or only in CI.
+---
+
+# Stable tests
+
+A test that fails at random blocks everyone and teaches people to ignore red. Write each test so it
+can only fail when the code is wrong.
+
+## Wait for a state, never for a time
+
+- No `sleep`, `setTimeout` or `page.waitForTimeout` to let the page catch up. Wait for the state
+  you need instead.
+- Use assertions that retry until they pass: `await expect(locator).toHaveText(...)`,
+  `toBeVisible`, `toBeFocused`, `toHaveAttribute`, `toHaveCount`.
+- For a value that is not on a locator, such as one from `page.evaluate`, a request or a store,
+  use `await expect.poll(() => read()).toBe(...)`. In vitest, use `vi.waitFor`.
+- Never read a value once right after an action and then assert it, as in
+  `expect(await locator.textContent()).toBe(...)`. The action may not be done yet.
+- When the app needs a frame to settle, for example a selection the browser reports one frame
+  later, wait for that frame on purpose (`requestAnimationFrame`) and say why in a comment.
+
+## Focus and browsers
+
+- Before pressing keys, assert where they will go: `await expect(target).toBeFocused()`.
+- Do not trust what one browser does by default. Clicking a button focuses it in Chromium and
+  Firefox but not in WebKit (Safari). A browser's own undo or scrolling can make a broken app look
+  fine in one browser.
+- Run a new or changed test in every browser the project tests. A pass in one browser says
+  nothing about the others.
+- Keep tests independent: each one sets up its own state, and the order of tests does not matter.
+
+## Prove it is stable
+
+- A test for a bug fix must fail without the fix. Revert the fix, watch it fail, restore it.
+- A test is likely to flake when it measures time with the clock, reads a value once, drags with
+  the pointer, uses keyboard focus or touch. Run such a test many times in a row in every browser,
+  as often as the project asks, otherwise 10 times, for example
+  `npx playwright test <file> -g "<name>" --repeat-each=10 --retries=0`.
+- Name that command and its result in the pull request.
+- Avoid time limits measured with the clock. If one is the point of the test, make the bound
+  generous and repeat the test as above.
+
+## Fix a flaky test
+
+1. Reproduce it: `--repeat-each=20 --retries=0`, in the browser where it failed. Keep the full log
+   and the trace; the next run deletes them.
+2. Find the cause: which state did the test assume before it was there? Compare a passing and a
+   failing trace.
+3. Fix that cause, in the test or in the app. A flaky test often shows a real bug.
+4. Prove it with the same command, now with no failures.
+
+Never make a test pass by testing less or by hiding the failure: no retries, longer timeouts,
+weaker assertions, `force: true`, `try`/`catch` around an assertion, or skipping the test.
