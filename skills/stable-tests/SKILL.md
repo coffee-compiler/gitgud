@@ -61,6 +61,6 @@ can only fail when the code is wrong.
 3. Fix that cause, in the test or in the app. A flaky test often shows a real bug.
 4. Prove it with the same command, now with no failures.
 
-A flaky test is a bug. Never rerun it until it is green, and never make it pass by testing less
-or by hiding the failure: no retries, longer timeouts, weaker assertions, `force: true`,
+A flaky test is a bug. Do not rerun it in the hope it passes, and never make it pass by testing
+less or by hiding the failure: no retries, longer timeouts, weaker assertions, `force: true`,
 `try`/`catch` around an assertion, or skipping the test.
