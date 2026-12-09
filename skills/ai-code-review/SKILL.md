@@ -1,12 +1,13 @@
 ---
-name: merge-request-review
+name: ai-code-review
 description: >
-  How to write an AI Code Review on a merge request: the two review types, the shared style,
-  finding IDs, and checking the draft before posting. Use whenever a review is written or posted
-  on a merge request, whether the user asks for it or another skill posts it automatically.
+  How to write and post an AI Code Review on a merge request: the review types
+  AI Code Review - MR and AI Code Review - CHANGES, their shared style, finding IDs, and checking
+  the draft before posting. Use whenever a review is written or posted on a merge request,
+  whether the user asks for it or a rule says to post one.
 ---
 
-# Merge request review
+# AI Code Review
 
 There are two review types:
 

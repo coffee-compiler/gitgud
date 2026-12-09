@@ -8,9 +8,7 @@ description: >
 
 # Automatic review
 
-The review types, and how to write and post them, are in the `merge-request-review` skill. Follow it for every review posted here.
-
-When to post which review as a comment on the merge request:
+When to write and post which AI Code Review as a comment on the merge request:
 
 - Creating a merge request: post an **AI Code Review - MR**.
 - Pushing to an existing merge request because the user explicitly asked for the push: post an **AI Code Review - CHANGES**, unless the push only changes documentation, comments, or formatting. Agent instruction files, such as skills and Cursor rules, are not documentation for this purpose. If you skip it, say so in your reply. Pushes the user did not explicitly ask for get no review.

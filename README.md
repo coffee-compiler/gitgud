@@ -9,7 +9,7 @@ they are developed.
 - `skills/branch-switch-safety/`: protecting uncommitted changes and local commits on `main`
 - `skills/commit-and-merge-request/`: commit messages, pushing and opening merge requests
 - `skills/automatic-review/`: when to post an automatic review on a merge request, and which type
-- `skills/merge-request-review/`: the review types and how to write and post a review on a merge request
+- `skills/ai-code-review/`: the AI Code Review types and how to write and post one on a merge request
 - `skills/work-item-writing/`: how to write a work item's title, description, and additional comments
 
 `main` is the released version. Only push finished changes there.
@@ -21,7 +21,7 @@ Install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 ```sh
 npx skills add coffee-compiler/gitgud --skill gitlab-access --skill work-item --skill work-item-branch \
   --skill branch-switch-safety --skill commit-and-merge-request --skill automatic-review \
-  --skill merge-request-review --skill work-item-writing --copy
+  --skill ai-code-review --skill work-item-writing --copy
 ```
 
 It copies the skills from `main` into the project's `.agents/skills/` and records the commit in
