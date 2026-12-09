@@ -21,6 +21,8 @@ can only fail when the code is wrong.
   use `await expect.poll(() => read()).toBe(...)`. In vitest, use `vi.waitFor`.
 - Never read a value once right after an action and then assert it, as in
   `expect(await locator.textContent()).toBe(...)`. The action may not be done yet.
+- For a list, assert each item with a retrying assertion. Waiting for the first item and then
+  reading all of them at once misses items that are still loading.
 - When the app needs a frame to settle, for example a selection the browser reports one frame
   later, wait for that frame on purpose (`requestAnimationFrame`) and say why in a comment.
 
@@ -33,6 +35,7 @@ can only fail when the code is wrong.
 - Run a new or changed test in every browser the project tests. A pass in one browser says
   nothing about the others.
 - Keep tests independent: each one sets up its own state, and the order of tests does not matter.
+  Tests and test packages that run in parallel share no files, folders, caches or ports.
 - A test that waits on requests or loading can pass against a dev server or mocks and fail
   against the built app, whose timing differs. Run such a test against the built app too, when
   the project can serve one.
@@ -51,8 +54,10 @@ can only fail when the code is wrong.
   may not come back, and Playwright clears `test-results/` on the next run.
 - Keep a trace of every failure (`trace: 'retain-on-failure'`), so a rare failure in CI can still
   be looked at.
-- Avoid time limits measured with the clock. If one is the point of the test, make the bound
-  generous and repeat the test as above.
+- Avoid time limits measured with the clock: they fail when the machine is busy, as CI runners
+  often are. If one is the point of the test, make the code fast enough with room to spare, or
+  count the work instead of the time. Do not make the measurement easier with a warm-up or by
+  running the test first or alone; that measures a case users never get.
 
 ## Fix a flaky test
 
