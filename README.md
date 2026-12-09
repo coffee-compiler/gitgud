@@ -1,8 +1,9 @@
 # gitgud
 
 Agent skills for working with work items, branches and merge requests in GitLab, and for writing
-stable tests. `work-item-writing` also covers GitHub issues, and `automatic-review` and
-`quick-read-only-review` also cover GitHub pull requests. This repo is where they are developed.
+stable tests. `work-item-writing` also covers GitHub issues, `automatic-review` also covers GitHub
+pull requests, and `quick-read-only-review` works with or without a pushed repository. This repo is
+where they are developed.
 
 - `skills/gitlab-access/`: what to do when GitLab is not authorized
 - `skills/work-item/`: finding, creating and editing work items, and the gate before changing files
@@ -10,7 +11,7 @@ stable tests. `work-item-writing` also covers GitHub issues, and `automatic-revi
 - `skills/branch-switch-safety/`: protecting uncommitted changes and local commits on `main`
 - `skills/commit-and-merge-request/`: commit messages, pushing and opening merge requests
 - `skills/automatic-review/`: posting a quick read-only review automatically when an agent creates or pushes to a merge request or pull request
-- `skills/quick-read-only-review/`: how a quick read-only review of a GitLab merge request or GitHub pull request is done and how its results are formatted
+- `skills/quick-read-only-review/`: how a quick read-only review of code changes is done and how its results are formatted, locally or on a branch pushed to GitHub or GitLab
 - `skills/work-item-writing/`: how to write the title, description, and additional comments of a GitLab work item or GitHub issue
 - `skills/stable-tests/`: writing Playwright and vitest tests that do not flake, and fixing those that do
 
