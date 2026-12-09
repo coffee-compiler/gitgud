@@ -52,6 +52,10 @@ test does not check must never make it fail.
   cores instead of running one test after another. Tests and test packages share no files,
   folders, caches, ports or records: each one makes its own, with a unique name. Do not make a
   test run alone or in a fixed order (`mode: 'serial'`, one worker) to get it to pass.
+- The only exception is a resource that cannot be made once per test, such as one real device, a
+  third-party account with a rate limit, or a setting of the whole machine. Then only the tests
+  that use it run one after another, in their own group, and a comment names the resource. The
+  rest of the suite stays parallel. Flakiness is never such a reason.
 - A test that waits on requests or loading can pass against a dev server or mocks and fail
   against the built app, whose timing differs. Run such a test against the built app too, when
   the project can serve one.
