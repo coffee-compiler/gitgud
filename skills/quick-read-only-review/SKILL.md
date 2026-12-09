@@ -14,7 +14,7 @@ A quick read-only review is a quick look at code changes: the code is read, noth
 
 ## Types
 
-1. **AI Quick Review - BRANCH**: all changes on the branch being worked on, compared to its base. On the default branch itself, the changes are the unpushed commits and uncommitted changes.
+1. **AI Quick Review - BRANCH**: all changes on the branch being worked on, compared to its base. On the default branch itself, the changes are the commits and uncommitted changes made in this agent session.
 2. **AI Quick Review - CHANGES**: all changes on the branch being worked on since the last review. If there is no earlier review, give an **AI Quick Review - BRANCH** instead.
 
 A review the user asks for is an **AI Quick Review - BRANCH**, unless they ask about the newest changes only.
@@ -32,10 +32,9 @@ The mode decides what the review reads, which earlier reviews count, and what it
 - **Pushed**: the branch being worked on is pushed to GitHub or GitLab.
   - Before a review the user asks for, check whether uncommitted changes or unpushed commits exist. If they do, ask the user whether to commit and push them first, and do so if they say yes. If they say no, give the review in local mode.
   - The review reads only the pushed commits. Compare the branch to the target branch of its merge request or pull request, or without one, to the default branch, unless the user or the context names another one.
-  - Earlier reviews are all reviews of the branch, whether given in the chat or posted as a comment on its merge request or pull request, including older ones titled **AI Code Review**.
+  - Earlier reviews are all reviews of the branch, whether given in the chat or posted as a comment on its merge request or pull request, if one exists.
   - A CHANGES review starts from the commit the last review names. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its target branch at that commit and now, so changes that came only from the target branch are left out. If the last review names no commit, or that commit cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
   - The review is given in the chat, unless another rule says to post it.
-  - A new finding ID is always higher than every ID already posted on the merge request or pull request, so posted findings only count up.
   - The line under the heading is `Quick read-only review: the code was read, nothing was run or tested. Reviewed up to <commit>.`, with the short hash of the newest reviewed commit.
 
 ## Format and style
@@ -44,7 +43,7 @@ Start the review with the type as a level-two heading, for example `## AI Quick 
 
 Read the changes and the surrounding logic those changes can affect. For the code you read: review the code in a way that does not involve manual testing. Then list your findings. Each finding is at most two sentences. If there are none, say no issue was found. Anything hard to verify without further testing goes in a second list, **Potential findings**. Each potential finding ends with the testing it needs, for example `(needs: request graphs under real traffic)`. If the answer is reading code or configuration in the repository, read it first, then list the item as a finding or drop it.
 
-Every finding and every potential finding gets a numeric ID so it can be easily identified. Findings and potential findings share one ID sequence per branch, starting at 1. Before writing the findings, check earlier reviews for findings. If a finding or potential finding is already present in an older review, reuse that ID, also when a potential finding is now confirmed; otherwise use the next unused number. Write each item as a bullet with a bold number, for example `- **4:** text`, so the markdown never renumbers it. Do not use `#` in front of the ID, as GitLab and GitHub turn it into a link to a work item, issue or pull request.
+Every finding and every potential finding gets a numeric ID so it can be easily identified. Findings and potential findings share one ID sequence per branch, starting at 1. Before writing the findings, check earlier reviews for findings. If a finding or potential finding is already present in an older review, reuse that ID, also when a potential finding is now confirmed. Otherwise give it a new ID that is higher than every ID in earlier reviews, so IDs only count up. This holds in both modes, and whether or not the branch has a merge request or pull request. Write each item as a bullet with a bold number, for example `- **4:** text`, so the markdown never renumbers it. Do not use `#` in front of the ID, as GitLab and GitHub turn it into a link to a work item, issue or pull request.
 
 For any review but the first of the branch, also estimate whether previous findings are fixed now. Once a review states a finding as fixed, do not mention it again unless a later change re-introduces the issue. Exception: a re-review, meaning any review the user asks for when an earlier review exists, always ends with a **Previous findings** section that briefly summarizes the state of every earlier finding: still open, fixed, or left unchanged on purpose. Say so if there are none. A finding is fixed only when the reviewed code fixes it, and left unchanged on purpose only when the user decided so; otherwise it is still open.
 
