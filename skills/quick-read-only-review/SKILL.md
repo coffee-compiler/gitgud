@@ -5,21 +5,21 @@ description: >
   its results are formatted. Use when the user asks for a quick read-only review of a merge
   request or pull request, or a similar review,
   such as a quick review or a read-only review of its changes, and whenever another rule says to
-  post a quick read-only review. Covers the types AI Quick Review - MR and AI Quick Review - CHANGES.
+  post a quick read-only review. Covers the types AI Quick Review - BRANCH and AI Quick Review - CHANGES.
 ---
 
 # Quick read-only review
 
 A quick read-only review is a quick look at the code changes of a merge request: the code is read, nothing is run or tested manually. Everything here about a merge request applies the same to a GitHub pull request. There are two types:
 
-1. **AI Quick Review - MR**: review of all pushed commits on the merge request's branch compared to its target branch.
+1. **AI Quick Review - BRANCH**: review of all pushed commits on the merge request's branch compared to its target branch.
 2. **AI Quick Review - CHANGES**: review of the changes on the merge request's branch since the last review.
 
 Earlier reviews are all reviews of the merge request, whether posted as a comment on it, including older ones titled **AI Code Review**, or given in the chat.
 
-A review the user asks for is an **AI Quick Review - MR**, unless they ask about the newest changes only. Before it, check whether uncommitted changes or unpushed commits exist. If they do, ask the user whether to commit and push them first, and do so if they say yes.
+A review the user asks for is an **AI Quick Review - BRANCH**, unless they ask about the newest changes only. Before it, check whether uncommitted changes or unpushed commits exist. If they do, ask the user whether to commit and push them first, and do so if they say yes.
 
-Start the review with the type as a level-two heading, for example `## AI Quick Review - MR`, followed by this line: `Quick read-only review: the code was read, nothing was run or tested.`
+Start the review with the type as a level-two heading, for example `## AI Quick Review - BRANCH`, followed by this line: `Quick read-only review: the code was read, nothing was run or tested.`
 
 Both types share the same style:
 Read the changes and the surrounding logic those changes can affect. For the code you read: review the code in a way that does not involve manual testing. Then list your findings. Each finding is at most two sentences. If there are none, say no issue was found. Anything hard to verify without further testing goes in a second list, **Potential findings**. Each potential finding ends with the testing it needs, for example `(needs: request graphs under real traffic)`. If the answer is reading code or configuration in the repository, read it first, then list the item as a finding or drop it. Every finding and every potential finding gets a numeric ID so it can be easily identified. Findings and potential findings share one ID sequence per merge request, starting at 1. Before writing the findings, check earlier reviews for findings. If a finding or potential finding is already present in an older review, reuse that ID, also when a potential finding is now confirmed; otherwise use the next unused number. A new ID is always higher than every ID already posted on the merge request, so posted findings only count up. Write each item as a bullet with a bold number, for example `- **4:** text`, so the markdown never renumbers it. Do not use `#` in front of the ID, as GitLab and GitHub turn it into a link to a work item, issue or pull request.

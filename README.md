@@ -8,7 +8,7 @@ stable tests. `work-item-writing` also covers GitHub issues. This repo is where 
 - `skills/work-item-branch/`: finding, naming, creating and updating the branch of a work item
 - `skills/branch-switch-safety/`: protecting uncommitted changes and local commits on `main`
 - `skills/commit-and-merge-request/`: commit messages, pushing and opening merge requests
-- `skills/automatic-review/`: posting a quick read-only review automatically when an agent creates or pushes to a merge request
+- `skills/automatic-review/`: posting a quick read-only review automatically when an agent creates or pushes to a merge request or pull request
 - `skills/quick-read-only-review/`: how a quick read-only review of a GitLab merge request or GitHub pull request is done and how its results are formatted
 - `skills/work-item-writing/`: how to write the title, description, and additional comments of a GitLab work item or GitHub issue
 - `skills/stable-tests/`: writing Playwright and vitest tests that do not flake, and fixing those that do
