@@ -45,6 +45,10 @@ can only fail when the code is wrong.
   as often as the project asks, otherwise 10 times, for example
   `npx playwright test <file> -g "<name>" --repeat-each=10 --retries=0`.
 - Name that command and its result in the pull request.
+- Write the complete output of every test run to a log file outside the test output folder, then
+  read the result and any failure from that file: `<command> > <log> 2>&1; tail -5 <log>`. Never
+  pipe it straight through `grep` or `tail`, and never rerun only to see an error. A rare failure
+  may not come back, and Playwright clears `test-results/` on the next run.
 - Keep a trace of every failure (`trace: 'retain-on-failure'`), so a rare failure in CI can still
   be looked at.
 - Avoid time limits measured with the clock. If one is the point of the test, make the bound
@@ -54,7 +58,7 @@ can only fail when the code is wrong.
 
 1. Reproduce it in the browser where it failed, with a trace of every run:
    `npx playwright test <file> -g "<name>" --project=<browser> --repeat-each=20 --retries=0 --trace=on`.
-   Keep the full log and the traces; the next run deletes them.
+   Keep the full log, as above, and the traces; the next run deletes them.
 2. Find the cause: which state did the test assume before it was there? Compare a passing and a
    failing trace. Prove the cause before you name it, for example log the focused element or the
    value right before the failing step. Do not guess an explanation that fits.
