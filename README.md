@@ -2,7 +2,7 @@
 
 Agent skills for working with work items, branches and merge requests in GitLab, and for writing
 stable tests. `work-item-writing` also covers GitHub issues, `automatic-review` also covers GitHub
-pull requests, and `quick-read-only-review` works with or without a pushed repository. This repo is
+pull requests, and `quick-read-only-review` works on a local or a pushed repository. This repo is
 where they are developed.
 
 - `skills/gitlab-access/`: what to do when GitLab is not authorized
