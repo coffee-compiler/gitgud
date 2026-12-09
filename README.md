@@ -1,8 +1,8 @@
 # gitgud
 
 Agent skills for working with work items, branches and merge requests in GitLab, and for writing
-stable tests. `work-item-writing` also covers GitHub issues, and
-`automatic-review` and `quick-read-only-review` also cover GitHub pull requests. This repo is where they are developed.
+stable tests. `work-item-writing` also covers GitHub issues, and `automatic-review` and
+`quick-read-only-review` also cover GitHub pull requests. This repo is where they are developed.
 
 - `skills/gitlab-access/`: what to do when GitLab is not authorized
 - `skills/work-item/`: finding, creating and editing work items, and the gate before changing files
