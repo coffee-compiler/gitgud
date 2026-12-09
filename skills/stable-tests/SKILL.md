@@ -27,8 +27,8 @@ can only fail when the code is wrong.
 ## Focus and browsers
 
 - Before pressing keys, assert where they will go: `await expect(target).toBeFocused()`.
-- Do not trust what one browser does by default. Clicking a button focuses it in Chromium and
-  Firefox but not in WebKit (Safari). A browser's own undo or scrolling can make a broken app look
+- Do not trust what one browser does by default. Whether a click focuses a button differs
+  between browsers and platforms; WebKit (Safari) never does. A browser's own undo or scrolling can make a broken app look
   fine in one browser.
 - Run a new or changed test in every browser the project tests. A pass in one browser says
   nothing about the others.
@@ -47,7 +47,8 @@ can only fail when the code is wrong.
 
 ## Fix a flaky test
 
-1. Reproduce it: `--repeat-each=20 --retries=0`, in the browser where it failed. Keep the full log
+1. Reproduce it in the browser where it failed:
+   `npx playwright test <file> -g "<name>" --project=<browser> --repeat-each=20 --retries=0`. Keep the full log
    and the trace; the next run deletes them.
 2. Find the cause: which state did the test assume before it was there? Compare a passing and a
    failing trace.
