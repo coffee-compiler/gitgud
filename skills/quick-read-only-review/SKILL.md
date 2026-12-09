@@ -1,5 +1,5 @@
 ---
-name: quick-look-review
+name: quick-read-only-review
 description: >
   How to write and post a quick read-only review of a merge request's changes: the types
   AI Quick Review - MR and AI Quick Review - CHANGES, their shared style, finding IDs, and checking
@@ -7,7 +7,7 @@ description: >
   whether the user asks for a review or another rule says to post one.
 ---
 
-# Quick look review
+# Quick read-only review
 
 A quick read-only review is a quick look at the code changes of a merge request: the code is read, nothing is run or tested manually. There are two types:
 
