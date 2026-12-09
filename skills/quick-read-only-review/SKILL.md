@@ -14,7 +14,7 @@ A quick read-only review is a quick look at code changes: the code is read, noth
 
 ## Types
 
-1. **AI Quick Review - BRANCH**: all changes on the branch being worked on, compared to its base. On the default branch itself, the changes are the commits and uncommitted changes made in this agent session.
+1. **AI Quick Review - BRANCH**: all changes on the branch being worked on, compared to its base. On the default branch itself, the changes are the commits and uncommitted changes made in this agent session. If this session made none, ask the user which changes to review.
 2. **AI Quick Review - CHANGES**: all changes on the branch being worked on since the last review. If there is no earlier review, give an **AI Quick Review - BRANCH** instead.
 
 A review the user asks for is an **AI Quick Review - BRANCH**, unless they ask about the newest changes only.
@@ -30,10 +30,10 @@ The mode decides what the review reads, which earlier reviews count, and what it
   - The review is given in the chat.
   - The line under the heading is `Quick read-only review of the local code: it was read, nothing was run or tested.`
 - **Pushed**: the branch being worked on is pushed to GitHub or GitLab.
-  - Before a review the user asks for, check whether uncommitted changes or unpushed commits exist. If they do, ask the user whether to commit and push them first, and do so if they say yes. If they say no, give the review in local mode.
-  - The review reads only the pushed commits. Compare the branch to the target branch of its merge request or pull request, or without one, to the default branch, unless the user or the context names another one.
+  - Before a review the user asks for, check whether uncommitted changes or unpushed commits exist. If they do, ask the user whether to commit and push them first, and do so if they say yes. If they say no, give the review in local mode. Never offer to push to the default branch: on it, give the review in local mode instead.
+  - The review reads only the pushed commits. The base is the target branch of its merge request or pull request, or without one, the default branch, unless the user or the context names another one.
   - Earlier reviews are all reviews of the branch, whether given in the chat or posted as a comment on its merge request or pull request, if one exists.
-  - A CHANGES review starts from the commit the last review names. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its target branch at that commit and now, so changes that came only from the target branch are left out. If the last review names no commit, or that commit cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
+  - A CHANGES review starts from the commit the last review names. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its base at that commit and now, so changes that came only from the base are left out. If the last review names no commit, or that commit cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
   - The review is given in the chat, unless another rule says to post it.
   - The line under the heading is `Quick read-only review: the code was read, nothing was run or tested. Reviewed up to <commit>.`, with the short hash of the newest reviewed commit.
 
