@@ -13,7 +13,7 @@ description: >
 A quick read-only review is a quick look at the code changes of a merge request: the code is read, nothing is run or tested manually. Everything here about a merge request applies the same to a GitHub pull request. There are two types:
 
 1. **AI Quick Review - BRANCH**: review of all pushed commits on the merge request's branch compared to its target branch.
-2. **AI Quick Review - CHANGES**: review of the changes on the merge request's branch since the last review.
+2. **AI Quick Review - CHANGES**: review of the changes on the merge request's branch since the last review. If the merge request has no earlier review, give an **AI Quick Review - BRANCH** instead. If the commit the last review saw is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its target branch then and now, so changes that came only from the target branch are left out.
 
 Earlier reviews are all reviews of the merge request, whether posted as a comment on it, including older ones titled **AI Code Review**, or given in the chat.
 
