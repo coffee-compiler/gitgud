@@ -1,9 +1,10 @@
 ---
 name: automatic-review
 description: >
-  Decides when a quick read-only review is posted automatically on a merge request and which type,
-  including when a merge request is created, when commits are pushed to one, and when the user asks
-  to review or re-review it. Also when another skill reaches those points.
+  Use this skill whenever an automatic review is posted on a merge request,
+  including when a merge request is created, when commits are pushed to one,
+  and when the user asks to review or re-review it. Also when another skill
+  reaches those points.
 ---
 
 # Automatic review
