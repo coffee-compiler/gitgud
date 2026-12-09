@@ -75,8 +75,9 @@ test does not check must never make it fail.
   be looked at.
 - Avoid speed checks, assertions that something took less than a given time on the clock: they
   fail when the machine is busy, as CI runners often are. If one is the point of the test, make
-  the code fast enough with room to spare, or count the work instead of the time. Do not make the measurement easier with a warm-up or by
-  running the test first or alone; that measures a case users never get.
+  the code fast enough with room to spare, or count the work instead of the time. Do not make the
+  measurement easier with a warm-up or by running the test first or alone; that measures a case
+  users never get.
 
 ## Fix a flaky test
 
