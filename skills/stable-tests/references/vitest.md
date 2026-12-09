@@ -1,0 +1,28 @@
+# vitest details for stable tests
+
+The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only names the vitest tools that carry them out, in the same order.
+
+## Wait for a state
+
+- Never use a `setTimeout` promise to wait.
+- Poll a value until it is right: `await vi.waitFor(() => expect(read()).toBe(...))`. The default time limit is 1 second, checked every 50 ms.
+- A plain `expect(read())` is fine right after `await` on a call that finishes all its work before it returns.
+
+## Checks that something did not happen
+
+- Control the clock: call `vi.useFakeTimers()` before the action that starts the timer. Then move it past the delay with `vi.advanceTimersByTime(ms)`, or `await vi.advanceTimersByTimeAsync(ms)` when the timer callbacks await promises. Restore with `vi.useRealTimers()`.
+- While fake timers are on, `vi.waitFor` moves the clock forward on every check. Do not use it to poll a value that must stay unchanged.
+
+## One-at-a-time group
+
+- Give the tests their own project in `test.projects` with `fileParallelism: false`, so that project runs its files with one worker while the other projects stay parallel.
+
+## Repeat runs and logs
+
+- Repeat a test with retries off: `npx vitest run <file> -t "<name>" --repeats=9 --retry=0 > <log> 2>&1; tail -5 <log>`. `--repeats=9` runs each test 10 times in all, and the run fails if any run failed.
+- To start a fresh process each time, use a loop that fails at the first failed run: `sh -c 'for i in $(seq 10); do npx vitest run <file> -t "<name>" || { echo "failed on run $i"; exit 1; }; done' > <log> 2>&1; tail -5 <log>`.
+- `-t "<name>"` takes a regular expression; escape characters such as `( ) + ? .` in the name.
+
+## Do not hide a failure
+
+No `retry` in the config, on the command line or on the test to make it pass, no larger `testTimeout` to cover a failure, no `try`/`catch` around `expect`, no `.skip` or `.todo`.
