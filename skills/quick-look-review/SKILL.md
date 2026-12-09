@@ -1,13 +1,13 @@
 ---
-name: ai-code-review
+name: quick-look-review
 description: >
-  How to write and post an AI Code Review on a merge request: the review types
+  How to write and post an AI Code Review, a quick look at the changes of a merge request: the review types
   AI Code Review - MR and AI Code Review - CHANGES, their shared style, finding IDs, and checking
   the draft before posting. Use whenever a review is written or posted on a merge request,
   whether the user asks for it or a rule says to post one.
 ---
 
-# AI Code Review
+# Quick look review
 
 There are two review types:
 
