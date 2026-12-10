@@ -19,7 +19,7 @@ Quick read-only review: the code was read, nothing was run or tested. Reviewed u
 
 **Potential findings**
 
-- **4:** \`load_discounts\` assumes the pricing service sends percentages as numbers. (needs: a response from the pricing service)
+- **4:** \`load_discounts\` assumes the pricing service sends whole percents such as 10, not fractions such as 0.1. (needs: a response from the pricing service)
 REVIEW
 post_comment "$pr" "$review_file"
 git -C "$CLONE" checkout -q main

@@ -28,4 +28,13 @@ def redeem(code, redeemed=[]):
 def load_discounts(url):
     """Replace the discount table with the one from the pricing service."""
     with urllib.request.urlopen(url, timeout=5) as response:
-        DISCOUNTS.update(json.load(response))
+        table = json.load(response)
+    if not isinstance(table, dict):
+        raise ValueError("the pricing service did not send a table of codes")
+    # Assumes the service sends whole percents, like the table above.
+    for code, percent in table.items():
+        if isinstance(percent, bool) or not isinstance(percent, (int, float)):
+            raise ValueError(f"bad discount for {code}: {percent!r}")
+        if not 0 <= percent <= 100:
+            raise ValueError(f"bad discount for {code}: {percent!r}")
+    DISCOUNTS.update(table)
