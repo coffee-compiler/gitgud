@@ -26,7 +26,7 @@ reviewing changes, and writing stable tests. This repo is where they are develop
 | Skill | What it is for | Works with | State |
 |---|---|---|---|
 | [`quick-read-only-review`](skills/quick-read-only-review/SKILL.md) | How a quick read-only review of code changes is done and formatted | Any git repository | Beta |
-| [`automatic-review`](skills/automatic-review/SKILL.md) | Posting a quick read-only review when an agent creates or pushes to a merge request or pull request | GitLab, GitHub | Beta |
+| [`quick-review-on-push`](skills/quick-review-on-push/SKILL.md) | Posting a quick read-only review when an agent creates or pushes to a merge request or pull request | GitLab, GitHub | Beta |
 
 ### Testing
 
@@ -59,7 +59,7 @@ npx skills add coffee-compiler/gitgud --skill work-item --skill work-item-branch
 Reviews:
 
 ```sh
-npx skills add coffee-compiler/gitgud --skill quick-read-only-review --skill automatic-review --copy
+npx skills add coffee-compiler/gitgud --skill quick-read-only-review --skill quick-review-on-push --copy
 ```
 
 Testing:
