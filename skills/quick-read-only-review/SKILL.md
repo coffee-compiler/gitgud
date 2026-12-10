@@ -3,9 +3,11 @@ name: quick-read-only-review
 description: >
   How a quick read-only review of code changes is done and how its results are formatted, whether
   the changes are local or pushed to GitHub or GitLab, and whether or not a merge request or pull
-  request exists. Use when the user asks for a quick read-only review or a similar review, such as
-  a quick review or a read-only review of the changes, and whenever another rule says to post a
-  quick read-only review. Covers the types AI Quick Review - BRANCH and AI Quick Review - CHANGES.
+  request exists. Use when the user asks for a quick read-only review, a quick review or a
+  read-only review of the changes; when the user asks for a re-review, such as "re review" or
+  "review again", and the last review of the branch in this session was a quick read-only review;
+  and whenever another rule says to post a quick read-only review. Covers the types AI Quick
+  Review - BRANCH and AI Quick Review - CHANGES.
 ---
 
 # Quick read-only review
@@ -21,6 +23,8 @@ If no review target can be determined, for example on the default branch when th
 
 A review the user asks for is an **AI Quick Review - BRANCH**, unless they ask about the newest changes only.
 
+A re-review request, such as "re review" or "review again", uses this skill only when the last review of the branch in this agent session was a quick read-only review. Otherwise this skill does not apply to it. The re-review is given where that last review was: in the chat, or posted on the merge request or pull request as the quick-review-posting skill says.
+
 ## Modes
 
 The mode decides what the review reads, which earlier reviews count, and what it compares against.
@@ -32,7 +36,7 @@ The mode decides what the review reads, which earlier reviews count, and what it
   - The review is given in the chat.
   - The line under the heading is `Quick read-only review of the local code: it was read, nothing was run or tested.`
 - **Pushed**: the branch being worked on is pushed to GitHub or GitLab.
-  - Before a review the user asks for, check whether uncommitted changes or unpushed commits exist. Never commit or push for a review. If they exist, say so, review the pushed commits as usual, and then give a second review of only the local changes in local mode: the unpushed commits and uncommitted changes, compared to the pushed branch. It uses the same type heading, followed by the local-mode line. If the pushed commits hold no changes against the base, give only the local review. On a re-review, the **Previous findings** section comes once, at the end of the last review. A review another rule says to post gets no such second review.
+  - Before a review the user asks for, check whether uncommitted changes or unpushed commits exist. Never commit or push for a review. If they exist, say so, review the pushed commits as usual, and then give a second review of only the local changes in local mode: the unpushed commits and uncommitted changes, compared to the pushed branch. It uses the same type heading, followed by the local-mode line. If the pushed commits hold no changes against the base, give only the local review. On a re-review, the **Previous findings** section comes once, at the end of the last review. A review another rule says to post gets no such second review, except a re-review the user asked for: its local review is given in the chat.
   - The review reads only the pushed commits. The base is the target branch of its merge request or pull request, or without one, the default branch, unless the user or the context names another one.
   - Earlier reviews are the reviews of pushed commits, given in the chat or posted as a comment on the branch's merge request or pull request, if one exists. Local reviews are ignored here, except that their finding IDs are reused and never given again.
   - A CHANGES review starts from the commit the last earlier review names. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its base at that commit and now, so changes that came only from the base are left out. If there is no earlier review, or its commit cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
