@@ -12,7 +12,7 @@ description: >
 
 # Quick read-only review
 
-A quick read-only review is a quick look at code changes: the code is read, nothing is run or tested manually.
+A quick read-only review is a quick look at code changes: the code is read, nothing is run or tested manually. In this skill, a review is a quick read-only review.
 
 ## Types
 
@@ -23,21 +23,21 @@ If no review target can be determined, for example on the default branch when th
 
 A review the user asks for is an **AI Quick Review - BRANCH**, unless they ask about the newest changes only.
 
-A re-review request, such as "re review" or "review again", uses this skill only when the last review of the branch in this agent session was a quick read-only review. Otherwise this skill does not apply to it. The re-review is given where that last review was: in the chat, or posted on the merge request or pull request as the quick-review-posting skill says.
+A re-review request, such as "re review" or "review again", uses this skill only when the last review of any kind of the branch in this agent session was a quick read-only review. Otherwise this skill does not apply to it. The re-review is given where that last review was: in the chat, or posted on the merge request or pull request.
 
 ## What a review reads
 
-Each review is given in one place: in the chat, or posted as a comment on the branch's merge request or pull request. It is given in the chat unless another rule says to post it. Never commit or push for a review.
+Each review is given in one place: in the chat, or posted as a comment on the branch's merge request or pull request. It is given in the chat unless another rule says to post it.
 
 - A review in the chat reads the code as it is in the checkout, including unpushed commits and uncommitted changes.
-- A posted review reads only the pushed commits. If there are unpushed commits or uncommitted changes, say in the chat that they were not reviewed.
+- A posted review reads only the pushed commits; never commit or push for it. If there are unpushed commits or uncommitted changes, say in the chat that they were not reviewed.
 
 The base is the target branch of the branch's merge request or pull request, or without one, the default branch, unless the user or the context names another one.
 
 Earlier reviews are all reviews of the branch, given in the chat in this agent session or posted as a comment on its merge request or pull request. They give the finding IDs and the previous findings. In a posted review, only posted reviews count for **Previous findings**: which findings it covers, and whether a finding was already stated as fixed. Findings of chat reviews go into a posted review this way:
 
 - When the pushed code still has the issue, report it again like a new finding, with its ID.
-- When its issue was fixed before the code was pushed, list it once by ID only, without description, in a line before **Previous findings**, for example `Fixed locally: 7, 12 and 14.`
+- When its issue was fixed before the code was pushed, list it once by ID only, without description, at the end of **Previous findings**, for example `Fixed locally: 7, 12 and 14.`
 
 A CHANGES review starts from the commit the last earlier review was reviewed up to. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its base at that commit and now, so changes that came only from the base are left out. If there is no such commit, or it cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
 
@@ -47,7 +47,7 @@ Start the review with the type as a level-two heading, for example `## AI Quick 
 
 Read the changes and the surrounding logic those changes can affect. For the code you read: review the code in a way that does not involve manual testing. Then list your findings. Each finding is at most two sentences. If there are none, say no issue was found. Anything hard to verify without further testing goes in a second list, **Potential findings**. Each potential finding ends with the testing it needs, for example `(needs: request graphs under real traffic)`. If the answer is reading code or configuration in the repository, read it first, then list the item as a finding or drop it.
 
-Every finding and every potential finding gets a numeric ID so it can be easily identified. Findings and potential findings share one ID sequence per branch, starting at 1. Before writing the findings, check earlier reviews for findings. If a finding or potential finding is already present in an older review, reuse that ID, also when a potential finding is now confirmed. Otherwise give it a new ID that is higher than every ID in earlier reviews, so IDs only count up. Write each item as a bullet with a bold number, for example `- **4:** text`, so the markdown never renumbers it. Do not use `#` in front of the ID, as GitLab and GitHub turn it into a link to a work item, issue or pull request.
+Every finding and every potential finding gets a numeric ID so it can be easily identified. Findings and potential findings share one ID sequence per branch, starting at 1. Before writing the findings, check earlier reviews for findings. If a finding or potential finding is already present in an older review, reuse that ID, also when a potential finding is now confirmed. Otherwise give it a new ID that is higher than every ID in earlier reviews, so IDs only count up. Write each item as a bullet with a bold number, for example `- **4:** text`, so the markdown never renumbers it. Do not write `#` in front of an ID: GitLab and GitHub turn it into a link.
 
 Every review but the first of the branch ends with a **Previous findings** section with the state of each earlier finding that no earlier review stated as fixed: still open, fixed, or left unchanged on purpose. Say so if there are none. A finding is fixed only when the reviewed code fixes it, and left unchanged on purpose only when the user decided so; otherwise it is still open.
 
