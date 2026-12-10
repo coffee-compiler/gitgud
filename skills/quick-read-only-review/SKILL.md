@@ -34,7 +34,10 @@ Each review is given in one place: in the chat, or posted as a comment on the br
 
 The base is the target branch of the branch's merge request or pull request, or without one, the default branch, unless the user or the context names another one.
 
-Earlier reviews are all reviews of the branch, given in the chat in this agent session or posted as a comment on its merge request or pull request. They give the finding IDs and the previous findings. In a posted review, **Previous findings** covers only findings of posted reviews; a finding of a chat review that the pushed code still has is reported again like a new one, with its ID.
+Earlier reviews are all reviews of the branch, given in the chat in this agent session or posted as a comment on its merge request or pull request. They give the finding IDs and the previous findings. In a posted review, only posted reviews count for **Previous findings**: which findings it covers, and whether a finding was already stated as fixed. Findings of chat reviews go into a posted review this way:
+
+- When the pushed code still has the issue, report it again like a new finding, with its ID.
+- When its issue was fixed before the code was pushed, list it once by ID only, without description, in a line before **Previous findings**, for example `Fixed locally: 7, 12 and 14.`
 
 A CHANGES review starts from the commit the last earlier review was reviewed up to. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its base at that commit and now, so changes that came only from the base are left out. If there is no such commit, or it cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
 
