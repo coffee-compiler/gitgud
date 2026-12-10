@@ -25,7 +25,7 @@ reviewing changes, and writing stable tests. This repo is where they are develop
 
 | Skill | What it is for | Works with | State |
 |---|---|---|---|
-| [`quick-read-only-review`](skills/quick-read-only-review/SKILL.md) | How a quick read-only review of code changes is done and formatted | Local git repositories, GitLab, GitHub | Beta |
+| [`quick-read-only-review`](skills/quick-read-only-review/SKILL.md) | How a quick read-only review of code changes is done and formatted | Any git repository | Beta |
 | [`automatic-review`](skills/automatic-review/SKILL.md) | Posting a quick read-only review when an agent creates or pushes to a merge request or pull request | GitLab, GitHub | Beta |
 
 ### Testing
