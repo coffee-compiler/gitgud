@@ -90,6 +90,14 @@ The CLI copies the skills from `main` into the project's `.agents/skills/` and r
 in `skills-lock.json`. Commit them with `skills-lock.json`, so the skills also work in cloud
 sessions. `npx skills update` moves them to the newest commit on `main`.
 
+`.agents/skills/` keeps the skills in one place that is not tied to a single agent. An agent that
+loads skills from another folder, such as Claude Code from `.claude/skills/`, can use them through
+a symlink, for example:
+
+```sh
+mkdir -p .claude && ln -s ../.agents/skills .claude/skills
+```
+
 ## License
 
 [MIT](LICENSE)
