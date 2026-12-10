@@ -17,7 +17,7 @@ A quick read-only review is a quick look at code changes: the code is read, noth
 ## Types
 
 1. **AI Quick Review - BRANCH**: all changes on the branch being worked on, compared to its base. On the default branch itself, the changes are the commits and uncommitted changes made in this agent session.
-2. **AI Quick Review - CHANGES**: all changes on the branch being worked on since the last review. If there is no earlier review, give an **AI Quick Review - BRANCH** instead.
+2. **AI Quick Review - CHANGES**: all changes on the branch being worked on since the last review; for a posted review, since the last posted review. If there is none, give an **AI Quick Review - BRANCH** instead.
 
 If no review target can be determined, or it holds no changes, for example on the default branch when this session made no changes, or after a push that only rebased the branch or merged its base into it, give no review and post nothing. Say why in the reply, so the user can name what to review.
 
@@ -40,7 +40,7 @@ Earlier reviews are all reviews of the branch, given in the chat in this agent s
 - When the issue was in pushed code and is fixed now, state it as fixed under **Previous findings**, with a short description, since no posted review described it.
 - When the issue was fixed before its code was pushed, list it by ID only, without description, at the end of **Previous findings**, for example `Fixed locally: 7, 12 and 14.`
 
-A CHANGES review covers how the branch's changes against its base changed since the commit that the last earlier review, or for a posted CHANGES review the last posted review, was reviewed up to. Compare the branch's changes against its base at that commit and now, so changes that came only from the base, for example through a merge or rebase, are left out. If there is no such commit, or it cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
+A CHANGES review starts from the review named under Types. It covers how the branch's changes against its base changed since the commit that review was reviewed up to. Compare the branch's changes against its base at that commit and now, so changes that came only from the base, for example through a merge or rebase, are left out. If there is no such commit, or it cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
 
 ## Format and style
 
