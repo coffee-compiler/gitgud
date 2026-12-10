@@ -42,7 +42,11 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 - Unique names for records: `test.info().testId` alone is the same in every repetition of `--repeat-each`, and repetitions run in parallel. Add `test.info().repeatEachIndex` and `test.info().retry`, or use a random id such as `crypto.randomUUID()` made in the test. `parallelIndex` is reused by later tests on the same worker, so it is not unique on its own.
 - Unique files: `test.info().outputPath(...)`, which is separate for every repetition and retry.
 - Log in once in a setup project and reuse the saved storage state only if tests do not change the account on the server. If they do, give each worker its own account. Keep the saved state out of git.
-- Fixed machine values: `use: { timezoneId: 'UTC', locale: 'en-US' }` in the config fixes the browser only; also start the run with `TZ=UTC` in the command or script, so dates the test computes in Node match; `page.clock.setFixedTime(...)` or `page.clock.install({ time })` for the date; replace `Math.random` with `page.addInitScript(...)` when the code uses it. Call both before `page.goto`, so code that runs while the page loads already sees the fixed values.
+- Fixed machine values:
+  - Time zone and locale: `use: { timezoneId: 'UTC', locale: 'en-US' }` in the config fixes the browser only. Also put `process.env.TZ = 'UTC'` at the top of `playwright.config`, which loads before the workers start, so dates the test computes in Node match. This works in every shell; a `TZ=UTC` prefix in the command works only in POSIX shells, not in cmd or PowerShell.
+  - Date: `page.clock.setFixedTime(...)` or `page.clock.install({ time })`.
+  - Random values: replace `Math.random` with `page.addInitScript(...)` when the code uses it.
+  - Call the clock and `addInitScript` before `page.goto`, so code that runs while the page loads already sees the fixed values.
 - Outside services: `page.route('<url pattern>', route => route.fulfill({ status, json }))`, set before the page makes the request. Use `route.abort()` or an error status to test failure handling.
 
 ## One-at-a-time group

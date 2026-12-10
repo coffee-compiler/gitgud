@@ -24,7 +24,7 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 - Restore with config: `restoreMocks: true`, `unstubGlobals: true`, `unstubEnvs: true`. vitest applies them before each test, so every test starts clean. Use `vi.stubGlobal` and `vi.stubEnv` instead of assigning globals or `process.env` directly. Call `vi.useRealTimers()` in `afterEach` when a test fakes timers or the date.
 - Because `restoreMocks` resets spies when the next test starts, do not share a spy between tests that run at the same time with `test.concurrent`.
 - Find order dependence: `npx vitest run --sequence.shuffle --sequence.seed=<n>`; rerun a failing seed to reproduce it.
-- Fixed machine values: `vi.setSystemTime(...)` with fake timers for the date; set the time zone with `TZ=UTC` in the command or script that starts vitest, because setting it inside a test or setup file does not reach every worker; stub `Math.random` with `vi.spyOn(Math, 'random')`.
+- Fixed machine values: `vi.setSystemTime(...)` with fake timers for the date; set the time zone before the workers start, because setting it inside a test or setup file does not reach every worker: `process.env.TZ = 'UTC'` at the top of the vitest config works in every shell, and a `TZ=UTC` prefix in the command works only in POSIX shells, not in cmd or PowerShell; stub `Math.random` with `vi.spyOn(Math, 'random')`.
 - Outside services: replace the module that calls them with `vi.mock(...)`, or answer `fetch` with `vi.stubGlobal('fetch', ...)` or the request mocking library the project already uses.
 
 ## One-at-a-time group
@@ -34,6 +34,7 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 ## Repeat runs and logs
 
 - Repeat a test with retries off: `npx vitest run <file> -t "<name>" --repeats=9 --retry=0 > <log> 2>&1; tail -5 <log>`. `--repeats=9` runs each test 10 times in all, and the run fails if any run failed.
+- Reproduce a flaky test, and later prove the fix with the same command: `npx vitest run <file> -t "<name>" --repeats=19 --retry=0 > <log> 2>&1; tail -5 <log>`, which runs it 20 times.
 - To start a fresh process each time, use a loop that fails at the first failed run: `sh -c 'for i in $(seq 10); do npx vitest run <file> -t "<name>" || { echo "failed on run $i"; exit 1; }; done' > <log> 2>&1; tail -5 <log>`. The whole loop sits in single quotes, so if the test name contains `'`, pass a part of the name without it.
 - `-t "<name>"` takes a regular expression; escape characters such as `( ) + ? .` in the name.
 
