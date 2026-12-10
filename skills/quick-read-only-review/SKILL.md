@@ -19,7 +19,7 @@ A quick read-only review is a quick look at code changes: the code is read, noth
 1. **AI Quick Review - BRANCH**: all changes on the branch being worked on, compared to its base. On the default branch itself, the changes are the commits and uncommitted changes made in this agent session.
 2. **AI Quick Review - CHANGES**: all changes on the branch being worked on since the last review. If there is no earlier review, give an **AI Quick Review - BRANCH** instead.
 
-If no review target can be determined, or it holds no changes, for example on the default branch when this session made no changes, or after a push that only rebased the branch, give no review and post nothing. Say why in the reply, so the user can name what to review.
+If no review target can be determined, or it holds no changes, for example on the default branch when this session made no changes, or after a push that only rebased the branch or merged its base into it, give no review and post nothing. Say why in the reply, so the user can name what to review.
 
 A review the user asks for is an **AI Quick Review - BRANCH**, unless they ask about the newest changes only.
 
@@ -39,7 +39,7 @@ Earlier reviews are all reviews of the branch, given in the chat in this agent s
 - When the pushed code still has the issue, report it again like a new finding, with its ID. If the user decided to leave it unchanged, say so.
 - When its issue was fixed before the code was pushed, list it by ID only, without description, at the end of **Previous findings**, for example `Fixed locally: 7, 12 and 14.`
 
-A CHANGES review starts from the commit that the last earlier review, or for a posted CHANGES review the last posted review, was reviewed up to. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its base at that commit and now, so changes that came only from the base are left out. If there is no such commit, or it cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
+A CHANGES review covers how the branch's changes against its base changed since the commit that the last earlier review, or for a posted CHANGES review the last posted review, was reviewed up to. Compare the branch's changes against its base at that commit and now, so changes that came only from the base, for example through a merge or rebase, are left out. If there is no such commit, or it cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
 
 ## Format and style
 
@@ -49,6 +49,6 @@ Read the changes and the surrounding logic those changes can affect. For the cod
 
 Every finding and every potential finding gets a numeric ID so it can be easily identified. Findings and potential findings share one ID sequence per branch, starting at 1. Before writing the findings, check earlier reviews for findings. If a finding or potential finding is already present in an older review, reuse that ID, also when a potential finding is now confirmed. Otherwise give it a new ID that is higher than every ID in earlier reviews, so IDs only count up. Write each item as a bullet with a bold number, for example `- **4:** text`, so the markdown never renumbers it. Do not write `#` in front of an ID: GitLab and GitHub turn it into a link.
 
-Every review but the first of the branch ends with a **Previous findings** section with the state of each earlier finding or potential finding that is not closed: still open, fixed, left unchanged on purpose, or not an issue. A finding is closed once a review states it as fixed, left unchanged on purpose, or not an issue. Say so if there are none. A finding is fixed only when the reviewed code fixes it, left unchanged on purpose only when the user decided so, and not an issue only when reading the code shows the issue does not exist; otherwise it is still open.
+Every review but the first of the branch ends with a **Previous findings** section with the state of each earlier finding or potential finding that is not closed and not reported again in this review: still open, fixed, left unchanged on purpose, or not an issue. Say so if there are none. A finding is closed once a review states it as fixed, left unchanged on purpose, or not an issue. A finding is fixed only when the reviewed code fixes it, left unchanged on purpose only when the user decided so, and not an issue only when reading the code shows the issue does not exist; otherwise it is still open.
 
 Before giving any review, write its full text as a draft to a temporary file outside the repository. Read the file back, check its claims against the code, and every finding state against the conversation and the commits. Correct it, and if you corrected anything, say in the chat what and why. A new finding that turns out wrong is left out of the review.
