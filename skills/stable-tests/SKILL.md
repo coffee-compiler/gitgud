@@ -12,43 +12,59 @@ description: >
 
 A test that fails at random blocks everyone and teaches people to ignore red. Write each test so it fails only when the behavior it tests is broken, whether the cause is in code, configuration, data or anywhere else. Machine load, timing, the order or number of tests running, and other things the test does not check must never make it fail.
 
+This page says what to do and why. For the matching assertions, settings and commands, read [references/playwright.md](references/playwright.md) when you write or run a Playwright test, and [references/vitest.md](references/vitest.md) for a vitest test, including vitest's browser mode.
+
 ## Wait for a state, never for a time
 
-- No `sleep`, `setTimeout` or `page.waitForTimeout` to let the page catch up. Wait for the state you need instead.
-- Use assertions that retry until they pass or their time limit runs out: `await expect(locator).toHaveText(...)`, `toBeVisible`, `toBeFocused`, `toHaveAttribute`, `toHaveCount`.
-- For a value that is not on a locator, such as one from `page.evaluate`, a request or a store, use `await expect.poll(() => read()).toBe(...)`. In vitest, use `vi.waitFor`.
-- Every wait has a time limit, so a broken test fails instead of hanging. Keep the project's default limits; out of the box they are 5 seconds for Playwright assertions and `expect.poll`, and 1 second for `vi.waitFor`. The limit is how long the state may take to arrive, not a pause: a passing wait ends as soon as the state is there. Raise a limit only for a step that is slow by design, such as a real build or a large upload, and say why in a comment.
-- Never read a value once right after an action and then assert it, as in `expect(await locator.textContent()).toBe(...)`. The action may not be done yet.
-- For a list, assert each item with a retrying assertion. Waiting for the first item and then reading all of them at once misses items that are still loading.
-- When the app needs a frame to settle, for example a selection the browser reports one frame later, wait for that frame on purpose (`requestAnimationFrame`) and say why in a comment.
+- Never pause for a fixed time to let the page catch up. Wait for the state you need instead.
+- Await every assertion and every step that returns a promise. A check that is not awaited may never run, pass without checking anything, or fail later inside another test. When an assertion sits in a callback that might never be called, make the test fail if fewer assertions ran than expected. If the project lints, turn on the rule that reports promises nobody awaits.
+- Use assertions that retry until the state is there or their time limit runs out. For a value that no such assertion covers, poll a function that reads it until it has the expected value.
+- Every wait has a time limit, so a broken test fails instead of hanging. Keep the project's default limits. The limit is how long the state may take to arrive, not a pause: a passing wait ends as soon as the state is there. Raise a limit only for a step that is slow by design, such as a real build or a large upload, and say why in a comment.
+- Never read a value once right after an action and then assert it; the action may not be done yet. This holds for every value, not only text: position and size, attributes, input values, checked state, how many elements match, values computed in the page, and values from a request or a store. Use a retrying assertion or poll the read. A read right after an awaited call that finishes all its work before it returns needs no retry. A value that must stay unchanged or 0 follows the next point.
+- To check that something did not happen, such as no request sent, first wait for a sign that the action was handled, then read the unchanged value. Polling an unchanged value proves nothing: it passes at the first read, before the action could change it. Prefer a sign a user can see or a response; add a marker to the app only if the project already uses them. Without any sign, do a later action the app handles in order and that shows one, and wait for that. When the action works after a delay, such as a debounce, take control of the clock before the action and move it past the delay before you read. The check must fail when you break the code it guards; try it.
+- For a list, assert all items with one retrying assertion, such as the texts of all items in order or how many there are. Waiting for the first item and then reading all of them at once misses items that are still loading.
+- When the app needs a frame to settle, for example a selection the browser reports one frame later, wait for the next frame on purpose and say why in a comment.
+
+## Find elements the way a user does
+
+- Find elements by what a user sees and uses: their role and accessible name, their label or their text, and a test id only where none of these fits. Long chains of CSS classes or the page structure break when unrelated markup changes, so the test fails although the behavior still works.
+- A lookup for one element, to act on it or check it, must match exactly that one. If it matches several, narrow it by what sets the element apart. Picking the first, last or nth match hides the ambiguity, and the test acts on whichever element comes first today. A lookup for a list matches all its items and is checked as a whole, as above.
 
 ## Focus and browsers
 
-- Before pressing keys, assert where they will go: `await expect(target).toBeFocused()`.
+- Before pressing keys, check that the target has focus, then press them on the page. Pressing keys on an element through the test tool focuses it first and hides an app that failed to move focus there.
+- Never set focus by hand just before checking that same focus; the check then always passes. Reach focus the way a user does: a key such as Tab, the app's own action, or a click where every tested browser focuses on click, such as a text field but not a button (see below). Setting focus by hand is fine only as a shortcut for a keyboard user, when the test is not about tab order, and never as proof that the app set it.
 - Do not trust what one browser does by default. Whether a click focuses a button differs between browsers and platforms; WebKit (Safari) never does. A browser's own undo or scrolling can make a broken app look fine in one browser.
 - Run a new or changed test in every browser the project tests. A pass in one browser says nothing about the others.
 
 ## Independent tests
 
 - Keep tests independent: each one sets up its own state, and the order of tests does not matter.
-- Every test must be able to run in parallel with every other test, so the suite can use all cores instead of running one test after another. Tests and test packages share no files, folders, caches, ports or records: each one makes its own, with a unique name. Do not make a test run alone or in a fixed order (`mode: 'serial'`, one worker) to get it to pass.
-- The only exception is a resource that cannot be made once per test, such as one real device, a third-party account with a rate limit, or a setting of the whole machine. Then only the tests that use it run one after another, and a comment names the resource. Put them in their own Playwright project with `workers: 1`, or their own vitest project with `fileParallelism: false`. `mode: 'serial'` is not enough: it orders only the tests of one file, so another file that uses the same resource still runs at the same time. The rest of the suite stays parallel. Flakiness is never such a reason.
+- Undo everything a test changes outside itself before the next test starts: replaced or spied functions, stubbed globals and environment values, a faked clock or date. Prefer the project setting that restores these between tests over cleanup written by hand. To find tests that depend on order, run the suite in a shuffled order with a fixed seed, so a failing order can be run again.
+- Do not let the test depend on the machine it runs on. Set the date and time, the locale and any random values the code uses to fixed values in the test or the test setup, instead of the machine's. Fix the time zone once when the test run starts, before it starts its workers, so it holds for the browser and for the test's own code that computes expected values; a time zone set inside a test may not reach every part. A test that passes in one time zone or on one day can fail on a CI runner or after midnight.
+- Do not depend on services outside the project, such as third-party sites and APIs. Answer their requests with fixed responses in the test, so an outage, a rate limit or a change on their side cannot fail it. Test the project's own handling of those responses, including errors. A test that checks the real service on purpose gets its own group, kept out of the ordinary run so an outage there cannot fail it; it runs one at a time only when it shares an account or a rate limit, as below.
+- Every test must be able to run in parallel with every other test, so the suite can use all cores instead of running one test after another. Tests and test packages share no files, folders, caches, ports or records: each one makes its own, with a unique name. Do not make a test run alone or in a fixed order to get it to pass.
+- The only exception is a resource that cannot be made once per test, such as one real device, a third-party account with a rate limit, or a setting of the whole machine. Then put only the tests that use it in their own group that runs one test at a time, with a comment naming the resource. Running one file in order is not enough: another file with the same resource still runs at the same time. The rest of the suite stays parallel. Flakiness is never such a reason.
 - A test that waits on requests or loading can pass against a dev server or mocks and fail against the built app, whose timing differs. Run such a test against the built app too, when the project can serve one.
 
 ## Prove it is stable
 
 - A test for a bug fix must fail without the fix. Revert the fix, watch it fail, restore it.
-- A test is likely to flake when it measures time with the clock, reads a value once, drags with the pointer, uses keyboard focus or touch. When such a test is new or changed, run it many times in a row, as often as the project asks, otherwise 10 times. Run a browser test in every browser: `npx playwright test <file> -g "<name>" --repeat-each=10 --retries=0`. Run a vitest test in a shell loop that stops at the first failure: `for i in $(seq 10); do npx vitest run <file> -t "<name>" || break; done`.
+- A test is likely to flake when it measures time with the clock, controls the clock, checks that something did not happen, reads a value once after an action that finishes later, drags with the pointer, uses keyboard focus or touch. When such a test is new or changed, run it in every browser with retries off, as often as the project asks, otherwise 10 times, so that any single failed run fails the whole run.
 - Name that command and its result in the pull request.
-- Write the complete output of every test run to a log file outside the test output folder, then read the result and any failure from that file: `<command> > <log> 2>&1; tail -5 <log>`. Never pipe it straight through `grep` or `tail`, and never rerun only to see an error. A rare failure may not come back, and Playwright clears `test-results/` on the next run.
-- Keep a trace of every failure (`trace: 'retain-on-failure'`), so a rare failure in CI can still be looked at.
+- Write the complete output of every test run to a log file outside the test output folder, then read the result and any failure from that file. Never filter the output before it reaches the file, and never rerun only to see an error. A rare failure may not come back, and the test tool may clear its output folder on the next run.
+- Keep a trace of every failure, so a rare failure in CI can still be looked at. Give each run its own output folder, or move the traces you need before the next run.
 - Avoid speed checks, assertions that something took less than a given time on the clock: they fail when the machine is busy, as CI runners often are. If one is the point of the test, make the code fast enough with room to spare, or count the work instead of the time. Do not make the measurement easier with a warm-up or by running the test first or alone; that measures a case users never get.
+
+## Prove an explanation before you write it
+
+Prove an explanation before you write it into a test comment, a doc, a commit message or a pull request, whether you are fixing a flaky test or writing a new one. Show it with a log, a trace or a change that makes the behavior come and go, for example log the focused element or the value right before the step. Do not guess an explanation that fits. If you cannot prove it, describe only what the test checks and leave the cause out, or call it unproven.
 
 ## Fix a flaky test
 
-1. Reproduce it in the browser where it failed, with a trace of every run: `npx playwright test <file> -g "<name>" --project=<browser> --repeat-each=20 --retries=0 --trace=on`. For a vitest test, use the shell loop above with 20 runs. Keep the full log, as above, and the traces; the next run deletes them.
-2. Find the cause: which state did the test assume before it was there? Compare a passing and a failing trace. Prove the cause before you name it, for example log the focused element or the value right before the failing step. Do not guess an explanation that fits.
+1. Reproduce it where it failed, in the same browser, with retries off and a trace of every run, 20 times. Keep the full log and the traces, as above.
+2. Find the cause: which state did the test assume before it was there? Compare a passing and a failing trace. Prove the cause before you name it, as in "Prove an explanation before you write it".
 3. Fix that cause, in the test or in the app. A flaky test often shows a real bug.
 4. Prove it with the same command, now with no failures.
 
-A flaky test is a bug. Do not rerun it in the hope it passes, and never make it pass by testing less or by hiding the failure: no retries, a longer time limit to cover the failure, weaker assertions, `force: true`, `try`/`catch` around an assertion, or skipping the test.
+A flaky test is a bug. Do not rerun it in the hope it passes, and never make it pass by testing less or by hiding the failure: no retries, a longer time limit to cover the failure, weaker assertions, forcing an action past the tool's checks that the element is ready, catching a failed assertion, or skipping the test.
