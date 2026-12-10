@@ -17,6 +17,6 @@ At these points, post a quick read-only review of the given type without waiting
 
 - Creating a merge request or pull request: post an **AI Quick Review - BRANCH**.
 - Pushing to an existing merge request or pull request: post an **AI Quick Review - CHANGES**, unless the push only changes documentation, comments, or formatting. Agent instruction files, such as skills and Cursor rules, are not documentation for this purpose. If you skip it, say so in your reply.
-- The user asks for a re-review, such as "re review" or "review again", and the last review of the branch in this agent session was a quick read-only review posted on its merge request or pull request, whether the user asked for it or it was posted at one of the points above: post an **AI Quick Review - BRANCH**, also when the changes are only documentation.
+- The user asks for a re-review, such as "re review" or "review again", and the last review of the branch in this agent session was a quick read-only review posted on its merge request or pull request: post an **AI Quick Review - BRANCH**, also when the changes are only documentation.
 
 When the user asks to post a quick read-only review, post it. A review that was given in the chat is posted as it is; if it read code that is not pushed, post nothing and say why. Never offer to post a review given in the chat.
