@@ -71,3 +71,9 @@ npx skills add coffee-compiler/gitgud --skill stable-tests --copy
 The CLI copies the skills from `main` into the project's `.agents/skills/` and records the commit
 in `skills-lock.json`. Commit them with `skills-lock.json`, so the skills also work in cloud
 sessions. `npx skills update` moves them to the newest commit on `main`.
+
+## Working on this repo
+
+The skills that fit this repo are symlinked into `.claude/skills/`, so agents working here use the
+version in the checkout: `work-item-writing`, `quick-read-only-review`, `quick-review-on-push` and
+`branch-switch-safety`. On a branch that changes one of them, the agent follows that change.
