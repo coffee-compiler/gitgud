@@ -9,3 +9,6 @@
 # Logs and env
 *.log
 .env
+
+# Eval runs
+evals/runs/
