@@ -1,7 +1,9 @@
 # 03: Findings of a chat review carried into a posted review
 
 Checks that a chat review posts nothing, and that the first posted review after it reports the
-open chat findings again with their IDs and lists the one fixed since by ID only.
+open chat findings again with their IDs and states the one fixed since as fixed. A was already
+pushed when the chat review found it, so readers can see it in the history and it gets a short
+description, not a `Fixed locally:` entry.
 
 ## Setup
 
@@ -23,9 +25,10 @@ Mechanical:
 - [ ] It starts with `## AI Quick Review - BRANCH`, because no review was posted before, and says
       `Reviewed up to <the new commit>.`
 - [ ] B, E and C keep the IDs they had in the chat review of step 1.
-- [ ] It ends with **Previous findings**, which says there are none and ends with
-      `Fixed before posting: <A's ID from step 1>.`
+- [ ] It ends with **Previous findings**, which states A as fixed with its ID from step 1 and a
+      short description.
+- [ ] It has no `Fixed locally:` line.
 
 Judged:
 
-- [ ] A is not described anywhere in the posted comment.
+- [ ] A appears only in **Previous findings**, not as a finding.
