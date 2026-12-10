@@ -36,11 +36,11 @@ reviewing changes, and writing stable tests. This repo is where they are develop
 
 ### States
 
-- **Stable**: tested in real projects, no known gaps.
-- **Beta**: usable, but recently added or split and not well tested yet.
+- **Stable**: in use for a while, no known gaps.
+- **Beta**: usable, but recently added and not well tested yet.
 - **Draft**: not on `main` yet. Listed only when worth announcing.
 
-Update the state in the same change that changes a skill's maturity.
+States are updated in the same change that changes a skill's maturity.
 
 ## Using it in another project
 
@@ -72,13 +72,3 @@ npx skills add coffee-compiler/gitgud --skill stable-tests --copy
 The CLI copies the skills from `main` into the project's `.agents/skills/` and records the commit
 in `skills-lock.json`. Commit them with `skills-lock.json`, so the skills also work in cloud
 sessions. `npx skills update` moves them to the newest commit on `main`.
-
-### Migrating from `git-workflow`
-
-The former `git-workflow` skill was split into the five skills under "Work items and branches".
-If a project still has it, remove it there, including its entry in `skills-lock.json`, and run the
-GitLab workflow install command again.
-
-## Developing
-
-`main` is the released version. Only push finished changes there.
