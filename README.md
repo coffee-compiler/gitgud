@@ -47,7 +47,7 @@ States are updated in the same change that changes a skill's maturity.
 
 All skills need:
 
-- An agent that loads Agent Skills (`SKILL.md` files), such as Claude Code or Cursor.
+- An agent that loads Agent Skills (`SKILL.md` files), such as Claude Code.
 - Node.js, to run the skills CLI with `npx`.
 
 Each group also needs:
