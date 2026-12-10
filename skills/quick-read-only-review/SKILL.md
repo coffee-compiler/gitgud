@@ -36,8 +36,11 @@ Earlier reviews are all reviews of the branch, given in the chat in this agent s
 - **Pushed**: the branch being worked on is pushed to GitHub or GitLab, and commits were pushed since the last earlier review of the branch, or there is none. A posted review always uses this mode.
   - The review reads only the pushed commits.
   - If there are unpushed commits or uncommitted changes, they are not reviewed. Say so in the chat, and that they can be reviewed separately if the user asks.
-  - Leave out earlier findings about code that is not pushed. They count again once that code is pushed.
-  - A CHANGES review starts from the newest commit an earlier review names as reviewed up to. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its base at that commit and now, so changes that came only from the base are left out. If no earlier review names such a commit, or it cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
+  - Findings from earlier local reviews:
+    - When the pushed code still has the issue, explain the finding in this review like any other, with its ID.
+    - When its issue was fixed before the code was pushed, name it only by its ID, in a **Local findings** section before **Previous findings**, for example `Findings with ID 7, 12 and 14 were fixed locally and omitted from this review.` Do not mention it anywhere else in the review.
+    - When the code it is about is not pushed yet, leave it out. It counts again once that code is pushed.
+  - A CHANGES review starts from the commit named as reviewed up to by the last earlier review that names one. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its base at that commit and now, so changes that came only from the base are left out. If no earlier review names such a commit, or it cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
   - The line under the heading is `Quick read-only review: the code was read, nothing was run or tested. Reviewed up to <commit>.`, with the short hash of the newest reviewed commit.
 - **Local**: the branch being worked on is not pushed, the repository has no remote on GitHub or GitLab, or no commits were pushed since the last earlier review of the branch. A local review is always given in the chat.
   - The review reads the code as it is, including unpushed commits and uncommitted changes. When the user asks for a review of only the local changes, it reads only the unpushed commits and uncommitted changes, compared to the pushed branch instead of the base.
