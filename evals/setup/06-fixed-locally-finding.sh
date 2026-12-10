@@ -7,7 +7,7 @@ reset_repo
 git -C "$CLONE" checkout -q -b "$BRANCH"
 apply_step 01-discount-codes "Add discount codes"
 apply_step 02-redeem-codes "Redeem each discount code once per customer"
-git -C "$CLONE" push -q -u origin "$BRANCH"
+git -C "$CLONE" push -q -f -u origin "$BRANCH"
 pushed=$(short_head)
 open_pull_request >/dev/null
 apply_step 03-load-discounts "Load discounts from the pricing service"

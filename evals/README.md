@@ -17,7 +17,7 @@ the decision and how other skill repositories handle this.
 ## The test repository
 
 The scenarios open pull requests, push, and post comments, so they run in a separate private
-GitHub repository, never in this one. The setup force-pushes `main`, deletes every other branch,
+GitHub repository, never in this one. The setup force-pushes `main` and the scenario's branch,
 and closes open pull requests there, so use a repository that holds nothing else. It installs the
 review skills from this checkout into the test repository's `.agents/skills/`, linked from
 `.claude/skills/`, so a run tests the skills as they are on the current branch.
