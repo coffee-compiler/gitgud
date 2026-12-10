@@ -32,13 +32,12 @@ reviewing changes, and writing stable tests. This repo is where they are develop
 
 | Skill | What it is for | Works with | State |
 |---|---|---|---|
-| [`stable-tests`](skills/stable-tests/SKILL.md) | Writing Playwright and vitest tests that do not flake, and fixing those that do | Any repo | Beta |
+| [`stable-tests`](skills/stable-tests/SKILL.md) | Writing tests that do not flake, and fixing those that do | Playwright, vitest | Beta |
 
 ### States
 
 - **Stable**: in use for a while, no known gaps.
 - **Beta**: usable, but recently added and not well tested yet.
-- **Draft**: not on `main` yet. Listed only when worth announcing.
 
 States are updated in the same change that changes a skill's maturity.
 
