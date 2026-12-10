@@ -43,6 +43,24 @@ States are updated in the same change that changes a skill's maturity.
 
 ## Using it in another project
 
+### Prerequisites
+
+All skills need:
+
+- An agent that loads Agent Skills (`SKILL.md` files), such as Claude Code or Cursor.
+- Node.js, to run the skills CLI with `npx`.
+
+Each group also needs:
+
+- **GitLab workflow**: a git repository pushed to GitLab, and a GitLab MCP server connected to the
+  agent with access to that project. `branch-switch-safety` and `work-item-writing` work without
+  GitLab.
+- **Reviews**: a git repository. To post reviews on merge requests or pull requests, the agent needs
+  access to GitLab or GitHub.
+- **Testing**: a project that uses Playwright or vitest.
+
+### Installing
+
 Install the skills with the [skills CLI](https://github.com/vercel-labs/skills). Pick the groups
 that fit the project, or combine their `--skill` options into one command.
 
@@ -71,3 +89,7 @@ npx skills add coffee-compiler/gitgud --skill stable-tests --copy
 The CLI copies the skills from `main` into the project's `.agents/skills/` and records the commit
 in `skills-lock.json`. Commit them with `skills-lock.json`, so the skills also work in cloud
 sessions. `npx skills update` moves them to the newest commit on `main`.
+
+## License
+
+[MIT](LICENSE)
