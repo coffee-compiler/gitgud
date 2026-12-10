@@ -35,8 +35,8 @@ skill works on its own.
 - **Each review is given in one place.** A review in the chat reads the code as it is in the
   checkout. A posted review reads only the pushed commits, so readers of the merge request or pull
   request see a review of the code they can see. Findings from chat reviews reach a posted review
-  once: as a finding if the pushed code still has the issue, or otherwise by ID in a
-  `Fixed before posting:` line.
+  once: as a finding if the pushed code still has the issue, or by ID in a `Fixed before posting:`
+  line once the fix is pushed. Findings about code that is not pushed yet wait until it is.
 - **Only quick reviews count.** Earlier reviews are quick reviews, recognized by their AI Quick
   Review heading. Reviews of other kinds, from people or other tools, do not give IDs or previous
   findings.
