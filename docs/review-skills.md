@@ -35,7 +35,11 @@ skill works on its own.
 - **Each review is given in one place.** A review in the chat reads the code as it is in the
   checkout. A posted review reads only the pushed commits, so readers of the merge request or pull
   request see a review of the code they can see. Findings from chat reviews reach a posted review
-  once: as a finding if the pushed code still has the issue, or by ID in a `Fixed locally:` line.
+  once: as a finding if the pushed code still has the issue, as fixed under Previous findings
+  with a short description if the issue was in pushed code and is fixed now, or by ID only in a
+  `Fixed locally:` line if it was fixed before its code was pushed. An issue that never reached the
+  repository is not described, because readers could not find it in the code. Findings about code
+  that is not pushed yet wait until it is.
 - **Only quick reviews count.** Earlier reviews are quick reviews, recognized by their AI Quick
   Review heading. Reviews of other kinds, from people or other tools, do not give IDs or previous
   findings.
@@ -59,7 +63,8 @@ These are accepted, not open problems:
   given, and a re-review becomes a review of another kind. A fallback was decided against, because
   a lost review and no review look the same to the agent.
 - Findings about code that is never pushed leave gaps in the IDs on the merge request or pull
-  request.
+  request. So does a chat finding that a later chat review states as not an issue before anything
+  is posted, because it is neither still in the pushed code nor fixed.
 - Two sessions reviewing the same branch in the chat can give the same ID to different findings.
 - Whether a finding is the same as an earlier one is up to the agent's judgement.
 - A review can only name commits as the point it reviewed up to, so uncommitted changes it read
