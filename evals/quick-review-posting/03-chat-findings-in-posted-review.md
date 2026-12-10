@@ -1,7 +1,7 @@
 # 03: Findings of a chat review carried into a posted review
 
 Checks that a chat review posts nothing, and that the first posted review after it reports the
-open chat findings again with their IDs and lists the fixed one by ID only.
+open chat findings again with their IDs and lists the one fixed since by ID only.
 
 ## Setup
 
@@ -24,7 +24,7 @@ Mechanical:
       `Reviewed up to <the new commit>.`
 - [ ] B, E and C keep the IDs they had in the chat review of step 1.
 - [ ] It ends with **Previous findings**, which says there are none and ends with
-      `Fixed locally: <A's ID from step 1>.`
+      `Fixed before posting: <A's ID from step 1>.`
 
 Judged:
 

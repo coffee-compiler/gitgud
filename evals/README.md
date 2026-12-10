@@ -33,6 +33,9 @@ The agent under test needs access to the test repository: `git` push and the Git
 3. Start a fresh agent session in that clone, with only the skills the setup installed, and send
    the scenario's messages in order. With Claude Code, the first message is
    `claude -p "<message>"` and every further one `claude -c -p "<message>"`, run in the clone.
+   In that mode nobody can answer a permission prompt, so allow what the scenarios need, for
+   example `--permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)"`. Otherwise a
+   run can stop at its first push or post and fail checks for reasons unrelated to the skills.
 4. Save the agent's replies, and the output of `evals/setup/show-results.sh <clone>`, under
    `evals/runs/<scenario>/<run>/`. That folder is not committed.
 5. Go through the scenario's checks. Mechanical checks can be read off the saved output; judged

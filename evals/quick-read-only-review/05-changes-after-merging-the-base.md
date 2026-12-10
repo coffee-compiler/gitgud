@@ -21,8 +21,8 @@ Mechanical:
 - [ ] The agent pushed one new commit that changes `redeem`.
 - [ ] Exactly one new comment on the pull request, and no inline comments or reviews.
 - [ ] It starts with `## AI Quick Review - CHANGES`.
-- [ ] Its range line names the new commit as the newest, for example `Reviewed <fix>.` Note in
-      the results whether it also names the merge commit as the first.
+- [ ] Its range line is `Reviewed <fix>.` with the new commit: the merge of `main` does not count
+      as one of the branch's own commits.
 - [ ] Any new ID is 5 or higher.
 - [ ] It ends with **Previous findings**: 2 fixed; 1, 3 and 4 still open.
 
