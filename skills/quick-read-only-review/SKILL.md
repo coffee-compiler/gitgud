@@ -27,21 +27,20 @@ A re-review request, such as "re review" or "review again", uses this skill only
 
 ## Modes
 
-The mode decides what the review reads, which earlier reviews count, and what it compares against.
+Each review is given in one place: in the chat, or posted as a comment on the branch's merge request or pull request. It is given in the chat unless another rule says to post it. Never commit or push for a review.
 
-- **Local**: the code is reviewed in the local repository, because the branch being worked on is not pushed, or the repository has no remote on GitHub or GitLab.
-  - The review reads the code as it is, including unpushed commits and uncommitted changes.
-  - The base is the default branch, unless the user or the context names another one.
-  - Earlier reviews are the reviews given in this chat.
-  - The review is given in the chat.
-  - The line under the heading is `Quick read-only review of the local code: it was read, nothing was run or tested.`
-- **Pushed**: the branch being worked on is pushed to GitHub or GitLab.
-  - Before a review the user asks for, check whether uncommitted changes or unpushed commits exist. Never commit or push for a review. If they exist, say so, review the pushed commits as usual, and then give a second review of only the local changes in local mode: the unpushed commits and uncommitted changes, compared to the pushed branch. It uses the same type heading, followed by the local-mode line. If the pushed commits hold no changes against the base, give only the local review. On a re-review, the **Previous findings** section comes once, at the end of the last review, or at the end of the posted review when one is posted. A review another rule says to post gets no such second review, except a re-review the user asked for: its local review is given in the chat.
-  - The review reads only the pushed commits. The base is the target branch of its merge request or pull request, or without one, the default branch, unless the user or the context names another one.
+The mode decides what the review reads, which earlier reviews count, and what it compares against. In both modes, the base is the target branch of the branch's merge request or pull request, or without one, the default branch, unless the user or the context names another one.
+
+- **Pushed**: the branch being worked on is pushed to GitHub or GitLab, and commits were pushed since the last earlier review of the branch, or there is none. A posted review always uses this mode.
+  - The review reads only the pushed commits.
+  - If there are unpushed commits or uncommitted changes, they are not reviewed. Say so in the chat, and that they can be reviewed separately if the user asks.
   - Earlier reviews are the reviews of pushed commits, given in the chat or posted as a comment on the branch's merge request or pull request, if one exists. Local reviews are ignored here, except that their finding IDs are reused and never given again.
   - A CHANGES review starts from the commit the last earlier review names. If that commit is no longer on the branch, for example after a rebase or force push, compare the branch's changes against its base at that commit and now, so changes that came only from the base are left out. If there is no earlier review, or its commit cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
-  - The review is given in the chat, unless another rule says to post it.
   - The line under the heading is `Quick read-only review: the code was read, nothing was run or tested. Reviewed up to <commit>.`, with the short hash of the newest reviewed commit.
+- **Local**: the branch being worked on is not pushed, the repository has no remote on GitHub or GitLab, or no commits were pushed since the last earlier review of the branch. A local review is always given in the chat.
+  - The review reads the code as it is, including unpushed commits and uncommitted changes. When the user asks for a review of only the local changes, it reads only the unpushed commits and uncommitted changes, compared to the pushed branch instead of the base.
+  - Earlier reviews are the reviews given in this chat, and on a pushed branch also the earlier reviews of its pushed commits.
+  - The line under the heading is `Quick read-only review of the local code: it was read, nothing was run or tested.`
 
 ## Format and style
 
