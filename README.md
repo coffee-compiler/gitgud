@@ -45,13 +45,6 @@ States are updated in the same change that changes a skill's maturity.
 
 ### Prerequisites
 
-All skills need:
-
-- An agent that loads Agent Skills (`SKILL.md` files).
-- Node.js, to run the skills CLI with `npx`.
-
-Each group also needs:
-
 - **GitLab workflow**: a git repository pushed to GitLab, and a GitLab MCP server connected to the
   agent with access to that project. `branch-switch-safety` and `work-item-writing` work without
   GitLab.
@@ -61,8 +54,9 @@ Each group also needs:
 
 ### Installing
 
-Install the skills with the [skills CLI](https://github.com/vercel-labs/skills). Pick the groups
-that fit the project, or combine their `--skill` options into one command.
+Install the skills with the [skills CLI](https://github.com/vercel-labs/skills), which needs
+Node.js for `npx`, or copy the skill folders into the project by hand. Pick the groups that fit the
+project, or combine their `--skill` options into one command.
 
 GitLab workflow (work items, branches, commits and merge requests):
 
