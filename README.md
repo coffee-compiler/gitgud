@@ -13,7 +13,7 @@ reviewing changes, and writing stable tests. This repo is where they are develop
 | [`work-item-branch`](skills/work-item-branch/SKILL.md) | Finding, naming, creating and updating the branch of a work item | GitLab | Beta |
 | [`commit-and-merge-request`](skills/commit-and-merge-request/SKILL.md) | Commit messages, pushing and opening merge requests | GitLab | Beta |
 | [`gitlab-access`](skills/gitlab-access/SKILL.md) | What to do when GitLab is not authorized | GitLab | Beta |
-| [`branch-switch-safety`](skills/branch-switch-safety/SKILL.md) | Protecting uncommitted changes and local commits on `main` when branches change | Any git repo | Beta |
+| [`branch-switch-safety`](skills/branch-switch-safety/SKILL.md) | Protecting uncommitted changes and local commits on `main` when branches change | Any git repository | Beta |
 
 ### Writing
 
@@ -25,7 +25,7 @@ reviewing changes, and writing stable tests. This repo is where they are develop
 
 | Skill | What it is for | Works with | State |
 |---|---|---|---|
-| [`quick-read-only-review`](skills/quick-read-only-review/SKILL.md) | How a quick read-only review of code changes is done and formatted | Local, GitLab, GitHub | Beta |
+| [`quick-read-only-review`](skills/quick-read-only-review/SKILL.md) | How a quick read-only review of code changes is done and formatted | Local git repositories, GitLab, GitHub | Beta |
 | [`automatic-review`](skills/automatic-review/SKILL.md) | Posting a quick read-only review when an agent creates or pushes to a merge request or pull request | GitLab, GitHub | Beta |
 
 ### Testing
