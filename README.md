@@ -1,35 +1,73 @@
 # gitgud
 
-Agent skills for working with work items, branches and merge requests in GitLab, and for writing
-stable tests. `work-item-writing` also covers GitHub issues, `automatic-review` also covers GitHub
-pull requests, and `quick-read-only-review` works on a local or a pushed repository. This repo is
-where they are developed.
+Agent skills for day-to-day development work: tracking work items, branches and commits,
+reviewing changes, and writing stable tests. This repo is where they are developed.
 
-- `skills/gitlab-access/`: what to do when GitLab is not authorized
-- `skills/work-item/`: finding, creating and editing work items, and the gate before changing files
-- `skills/work-item-branch/`: finding, naming, creating and updating the branch of a work item
-- `skills/branch-switch-safety/`: protecting uncommitted changes and local commits on `main`
-- `skills/commit-and-merge-request/`: commit messages, pushing and opening merge requests
-- `skills/automatic-review/`: posting a quick read-only review automatically when an agent creates or pushes to a merge request or pull request
-- `skills/quick-read-only-review/`: how a quick read-only review of code changes is done and how its results are formatted, locally or on a branch pushed to GitHub or GitLab
-- `skills/work-item-writing/`: how to write the title, description, and additional comments of a GitLab work item or GitHub issue
-- `skills/stable-tests/`: writing Playwright and vitest tests that do not flake, and fixing those that do
+## Skills
 
-`main` is the released version. Only push finished changes there.
+### Work items and branches
+
+| Skill | What it is for | Works with | State |
+|---|---|---|---|
+| [`work-item`](skills/work-item/SKILL.md) | Finding, creating and editing work items, and the gate before changing files | GitLab | Beta |
+| [`work-item-branch`](skills/work-item-branch/SKILL.md) | Finding, naming, creating and updating the branch of a work item | GitLab | Beta |
+| [`commit-and-merge-request`](skills/commit-and-merge-request/SKILL.md) | Commit messages, pushing and opening merge requests | GitLab | Beta |
+| [`gitlab-access`](skills/gitlab-access/SKILL.md) | What to do when GitLab is not authorized | GitLab | Beta |
+| [`branch-switch-safety`](skills/branch-switch-safety/SKILL.md) | Protecting uncommitted changes and local commits on `main` when branches change | Any git repository | Beta |
+
+### Writing
+
+| Skill | What it is for | Works with | State |
+|---|---|---|---|
+| [`work-item-writing`](skills/work-item-writing/SKILL.md) | Writing the title, description and comments of a work item or issue | GitLab, GitHub | Stable |
+
+### Reviews
+
+| Skill | What it is for | Works with | State |
+|---|---|---|---|
+| [`quick-read-only-review`](skills/quick-read-only-review/SKILL.md) | How a quick read-only review of code changes is done and formatted | Any git repository | Beta |
+| [`automatic-review`](skills/automatic-review/SKILL.md) | Posting a quick read-only review when an agent creates or pushes to a merge request or pull request | GitLab, GitHub | Beta |
+
+### Testing
+
+| Skill | What it is for | Works with | State |
+|---|---|---|---|
+| [`stable-tests`](skills/stable-tests/SKILL.md) | Writing tests that do not flake, and fixing those that do | Playwright, vitest | Beta |
+
+### States
+
+- **Stable**: in use for a while, no known gaps.
+- **Beta**: usable, but recently added and not well tested yet.
+
+States are updated in the same change that changes a skill's maturity.
 
 ## Using it in another project
 
-Install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
+Install the skills with the [skills CLI](https://github.com/vercel-labs/skills). Pick the groups
+that fit the project, or combine their `--skill` options into one command.
+
+GitLab workflow (work items, branches, commits and merge requests):
 
 ```sh
-npx skills add coffee-compiler/gitgud --skill gitlab-access --skill work-item --skill work-item-branch \
-  --skill branch-switch-safety --skill commit-and-merge-request --skill automatic-review \
-  --skill quick-read-only-review --skill work-item-writing --skill stable-tests --copy
+npx skills add coffee-compiler/gitgud --skill work-item --skill work-item-branch \
+  --skill commit-and-merge-request --skill gitlab-access --skill branch-switch-safety \
+  --skill work-item-writing --copy
 ```
 
-It copies the skills from `main` into the project's `.agents/skills/` and records the commit in
-`skills-lock.json`. Commit them with `skills-lock.json`, so the skills also work in cloud sessions.
-`npx skills update` moves them to the newest commit on `main`.
+`work-item-writing` also works on its own, for example for GitHub issues.
 
-The former `git-workflow` skill was split into the first five skills above. If a project still has it, remove
-it there, including its entry in `skills-lock.json`, and run the install command again.
+Reviews:
+
+```sh
+npx skills add coffee-compiler/gitgud --skill quick-read-only-review --skill automatic-review --copy
+```
+
+Testing:
+
+```sh
+npx skills add coffee-compiler/gitgud --skill stable-tests --copy
+```
+
+The CLI copies the skills from `main` into the project's `.agents/skills/` and records the commit
+in `skills-lock.json`. Commit them with `skills-lock.json`, so the skills also work in cloud
+sessions. `npx skills update` moves them to the newest commit on `main`.
