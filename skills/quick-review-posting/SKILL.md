@@ -11,7 +11,7 @@ description: >
 
 # Quick review posting
 
-This skill decides when a quick read-only review is posted as a comment on the merge request or pull request.
+This skill decides when a quick read-only review is posted as a comment on the merge request or pull request. Post the review as a general comment on the merge request or pull request, not as a review or an inline comment.
 
 At these points, post a quick read-only review of the given type without waiting for the user:
 
