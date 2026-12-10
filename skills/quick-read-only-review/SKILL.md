@@ -34,10 +34,11 @@ Each review is given in one place: in the chat, or posted as a comment on the br
 
 The base is the target branch of the branch's merge request or pull request, or without one, the default branch, unless the user or the context names another one.
 
-Earlier reviews are all reviews of the branch, given in the chat in this agent session or posted on its merge request or pull request, recognized by their AI Quick Review heading. They give the finding IDs and the previous findings. In a posted review, only posted reviews count for **Previous findings**: which findings it covers, and whether a finding is closed. Findings of chat reviews that no posted review mentions yet go into a posted review this way:
+Earlier reviews are all reviews of the branch, given in the chat in this agent session or posted on its merge request or pull request, recognized by their AI Quick Review heading. They give the finding IDs and the previous findings. In a posted review, **Previous findings** covers the findings of posted reviews and the chat findings as said below, and only posted reviews count for whether a finding is closed. Findings of chat reviews that no posted review mentions yet go into a posted review this way:
 
 - When the pushed code still has the issue, report it again like a new finding, with its ID. If the user decided to leave it unchanged, say so.
-- When its issue was fixed and the fix is pushed, list it by ID only, without description, at the end of **Previous findings**, for example `Fixed before posting: 7, 12 and 14.`
+- When the issue was in pushed code and is fixed now, state it as fixed under **Previous findings**, with a short description, since no posted review described it.
+- When the issue was fixed before its code was pushed, list it by ID only, without description, at the end of **Previous findings**, for example `Fixed locally: 7, 12 and 14.`
 
 A CHANGES review covers how the branch's changes against its base changed since the commit that the last earlier review, or for a posted CHANGES review the last posted review, was reviewed up to. Compare the branch's changes against its base at that commit and now, so changes that came only from the base, for example through a merge or rebase, are left out. If there is no such commit, or it cannot be found anymore, give an **AI Quick Review - BRANCH** instead.
 
