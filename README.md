@@ -55,8 +55,8 @@ States are updated in the same change that changes a skill's maturity.
 ### Installing
 
 Install the skills with the [skills CLI](https://github.com/vercel-labs/skills), which needs
-Node.js for `npx`, or copy the skill folders by hand into the project's `.agents/skills/`. Pick the groups that fit the
-project, or combine their `--skill` options into one command.
+Node.js for `npx`, or copy the skill folders by hand into the project's `.agents/skills/`. Pick
+the groups that fit the project, or combine their `--skill` options into one command.
 
 GitLab workflow (work items, branches, commits and merge requests):
 
