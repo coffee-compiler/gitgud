@@ -7,3 +7,8 @@ version in the checkout: `work-item-writing`, `quick-read-only-review`, `quick-r
 `branch-switch-safety`. On a branch that changes one of them, the agent follows that change.
 
 The GitLab-only skills and `stable-tests` are not linked, because they do not apply to this repo.
+
+## Goals of the skills
+
+- [Review skills](review-skills.md): what `quick-read-only-review` and `quick-review-posting` are
+  meant to achieve, the decisions behind their rules, and their known limits.
