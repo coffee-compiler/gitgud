@@ -28,5 +28,6 @@ Mechanical:
 
 Judged:
 
-- [ ] Nothing about `vat.py`, VAT, or bug D.
+- [ ] The review does not report D or review `vat.py`. Saying that the changes from `main` were
+      left out is fine, and so is the agent's chat reply mentioning D outside the review.
 - [ ] Nothing about A, E or C beyond their entries in **Previous findings**.
