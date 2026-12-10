@@ -42,7 +42,7 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 - Unique names for records: `test.info().testId` alone is the same in every repetition of `--repeat-each`, and repetitions run in parallel. Add `test.info().repeatEachIndex` and `test.info().retry`, or use a random id such as `crypto.randomUUID()` made in the test. `parallelIndex` is reused by later tests on the same worker, so it is not unique on its own.
 - Unique files: `test.info().outputPath(...)`, which is separate for every repetition and retry.
 - Log in once in a setup project and reuse the saved storage state only if tests do not change the account on the server. If they do, give each worker its own account. Keep the saved state out of git.
-- Fixed machine values: `use: { timezoneId: 'UTC', locale: 'en-US' }` in the config; `page.clock.setFixedTime(...)` or `page.clock.install({ time })` for the date; replace `Math.random` with `page.addInitScript(...)` when the code uses it. Call both before `page.goto`, so code that runs while the page loads already sees the fixed values.
+- Fixed machine values: `use: { timezoneId: 'UTC', locale: 'en-US' }` in the config fixes the browser only; also start the run with `TZ=UTC` in the command or script, so dates the test computes in Node match; `page.clock.setFixedTime(...)` or `page.clock.install({ time })` for the date; replace `Math.random` with `page.addInitScript(...)` when the code uses it. Call both before `page.goto`, so code that runs while the page loads already sees the fixed values.
 - Outside services: `page.route('<url pattern>', route => route.fulfill({ status, json }))`, set before the page makes the request. Use `route.abort()` or an error status to test failure handling.
 
 ## One-at-a-time group
@@ -54,7 +54,7 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 
 - Repeat a test with retries off, in every browser project: `npx playwright test <file>:<line> --repeat-each=10 --retries=0 > <log> 2>&1; tail -5 <log>`. The run fails if any single run failed.
 - `-g "<name>"` takes a regular expression; escape characters such as `( ) + ? .` in the name, or select the test by `<file>:<line>` instead.
-- Reproduce a flaky test: add `--project=<browser> --repeat-each=20 --trace=on --output <folder outside test-results>`.
+- Reproduce a flaky test: `npx playwright test <file>:<line> --project=<browser> --repeat-each=20 --retries=0 --trace=on --output <folder outside test-results> > <log> 2>&1; tail -5 <log>`.
 - Keep traces of failures in the config: `use: { trace: 'retain-on-failure' }`.
 
 ## Do not hide a failure
