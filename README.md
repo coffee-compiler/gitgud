@@ -14,6 +14,7 @@ reviewing changes, and writing stable tests. This repo is where they are develop
 | [`commit-and-merge-request`](skills/commit-and-merge-request/SKILL.md) | Commit messages, pushing and opening merge requests | GitLab | Beta |
 | [`gitlab-access`](skills/gitlab-access/SKILL.md) | What to do when GitLab is not authorized | GitLab | Beta |
 | [`branch-switch-safety`](skills/branch-switch-safety/SKILL.md) | Protecting uncommitted changes and local commits on `main` when branches change | Any git repository | Beta |
+| [`run-queues`](skills/run-queues/SKILL.md) | Plan ordered issue queues interactively, run independent issues in parallel, and review and merge each PR or MR | GitLab, GitHub | Beta |
 
 ### Writing
 
@@ -72,6 +73,13 @@ Reviews:
 
 ```sh
 npx skills add coffee-compiler/gitgud --skill quick-read-only-review --skill quick-review-posting --copy
+```
+
+Ordered issue queues also require a separately installed Ponytail review skill and access to edit
+issues, push branches, and merge pull or merge requests.
+
+```sh
+npx skills add coffee-compiler/gitgud --skill run-queues --skill work-item-writing --skill quick-read-only-review --copy
 ```
 
 Testing:
