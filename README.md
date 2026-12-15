@@ -76,21 +76,21 @@ Reviews:
 npx skills add coffee-compiler/gitgud --skill quick-read-only-review --skill quick-review-posting --copy
 ```
 
-Both issue workflows require a separately installed Ponytail review skill and access to edit
-issues, push branches, and merge pull or merge requests.
+Each issue workflow works on its own. The agent handles planning, issue edits and
+both reviews directly when no specialized guidance is installed. It needs access
+to edit issues, push branches and merge PRs or MRs.
 
-For a single issue, use `$run-issue 101` with your issue number. This workflow also
-posts a Quick review after every commit.
+For one issue, use `$run-issue 101` with your issue number. This workflow also
+posts a quick read-only review after each commit.
 
 ```sh
-npx skills add coffee-compiler/gitgud --skill run-issue --skill work-item-writing \
-  --skill quick-read-only-review --skill quick-review-posting --copy
+npx skills add coffee-compiler/gitgud --skill run-issue --copy
 ```
 
 For ordered queues, use `$run-queues` followed by one ordered list per queue.
 
 ```sh
-npx skills add coffee-compiler/gitgud --skill run-queues --skill work-item-writing --skill quick-read-only-review --copy
+npx skills add coffee-compiler/gitgud --skill run-queues --copy
 ```
 
 Testing:
