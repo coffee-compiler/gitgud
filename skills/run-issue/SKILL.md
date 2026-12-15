@@ -1,59 +1,59 @@
 ---
 name: run-issue
 description: >
-  Use when explicitly asked to take a single issue from interactive planning through
-  merge, posting a Quick review after every commit and repeating Ponytail and Quick
-  reviews until both are clean.
+  Take one issue from an interactive planning session through merge. Use when
+  asked to implement a single issue with early draft PR creation, a posted review
+  per commit, and repeated in-depth and quick read-only reviews.
 ---
 
 # Run one issue
 
-Keep replies concise. Accept an issue number or URL, for example `$run-issue 101`.
-Use the issue the user supplied. Respect narrower requests such as planning only.
-On GitLab, use a merge request wherever this skill says PR.
+Accept an issue number or URL. Keep replies concise and respect requests to stop
+at a particular stage. PR also means merge request on GitLab. Use relevant
+guidance when available. Otherwise do the work yourself as described below.
 
 ## Settle the plan
 
-1. Read the issue, discussion, repository instructions and relevant code. Resolve any
-   ambiguity about the repository or issue. Check for an existing branch and PR.
-2. Locate `work-item-writing`, `quick-read-only-review`, `quick-review-posting` and
-   the external Ponytail review skill. If any are missing, ask where to find them or
-   agree on a substitute with the user. Never count an unavailable review as clean.
-3. Interview the user one question at a time. Recommend an answer, explain the tradeoff
-   briefly, and wait for the reply before following up. Investigate facts yourself.
-   Cover scope, edge cases, acceptance criteria and tests. Summarize the agreed steps.
-4. Once decisions are settled, check the issue against `work-item-writing` and the plan.
-   Rewrite the original only where needed, preserve relevant context and verify any
-   edits. Then start implementing.
+Read the issue, discussion, repository instructions and relevant code. Resolve
+ambiguous references and look for existing work. Answer factual questions from
+the repository. Ask the user one decision at a time, recommend an answer, explain
+the tradeoff briefly and wait for their reply. Follow up until scope, edge cases,
+acceptance criteria and tests are settled. Summarize the agreed steps.
 
-## Implement and post a review for every commit
+Only then edit the original issue if needed. Give it a specific title and describe
+the problem, expected behavior and verifiable acceptance criteria. Preserve relevant
+context, remove superseded requirements and verify the saved text.
 
-Work on the issue branch. Reuse an existing PR when applicable. For each meaningful
-step, run relevant checks, commit and push that commit separately. Open a linked
-draft PR immediately after the first push if none exists.
+## Implement and post a review per commit
 
-After **every commit**, including review fixes and documentation-only changes, use
-`quick-read-only-review` and `quick-review-posting` to post a review on the PR before
-the next commit. Use BRANCH when opening the PR and CHANGES for each subsequent push
-or push to an existing PR. Verify the review was posted for that commit. Reuse an
-automatic post covering the same commit and scope to avoid duplicates. Track findings
-through resolution, including any from earlier commits.
+Use the issue branch and reuse an existing PR when applicable. Check each meaningful
+step, commit it separately and push immediately. Open a linked draft PR on the first
+push if none exists.
 
-## Review the full branch until clean
+After every commit, including fixes and documentation changes, post a quick read-only
+review on the PR before the next commit. Cover the full branch on opening and the
+new commit thereafter. Identify the revision and report concrete findings with
+locations and consequences, potential concerns to check, or a clean result. Verify
+the post. Reuse an equivalent automatic post. Track findings through resolution.
 
-After implementation, verify the agreed acceptance criteria and run the project checks.
-Repeat these steps against the full PR diff. Keep review and editing separate.
+## Review and merge
 
-1. Run Ponytail. Fix all findings, check the fixes, then commit, push and post the
-   per-commit review if anything changed.
-2. Run `quick-read-only-review` in BRANCH mode on the updated PR. Fix confirmed
-   findings and investigate potential ones. Fix valid concerns and record evidence
-   for dismissals. Check, commit, push and post the per-commit review for any fixes.
-3. Repeat from Ponytail after any fix or revision change. A CHANGES review cannot
-   replace the full branch review. Finish only when both full reviews are clean on
-   the same revision and no finding remains unresolved. Avoid empty commits.
+Verify acceptance criteria and run project checks. Repeat both reviews on the full
+diff against the target branch. Per-commit reviews alone cannot satisfy this loop.
+
+1. Perform an in-depth quality review. Trace risky code through callers, failure
+   paths and data changes. Look for regressions, missing safeguards, unnecessary
+   abstractions and overengineering. Fix every finding using the simplest change
+   that preserves agreed behavior.
+2. Perform a fresh quick read-only review of the updated branch. Read the diff and
+   surrounding code without editing or running tests during the review. Look for
+   correctness gaps, unintended changes and missing tests. Afterwards fix confirmed
+   problems, investigate potential ones and record why any dismissed concern is safe.
+
+After each stage with fixes, check, commit, push and post as above before continuing.
+Skip empty commits. Repeat from step 1 until both reviews are clean on the same
+revision and no findings remain open.
 
 Mark the PR ready, verify required checks and approvals, and merge under repository
-rules. If conflict resolution or CI fixes change the code, follow the same commit
-and review steps again. Confirm the merge before reporting success. Return the
-issue and PR links, check results and merge status. Report any blocker precisely.
+rules. Apply the same commit and review process to conflict or CI fixes. Confirm the
+merge and report the issue and PR links, checks and outcome, or the specific blocker.
