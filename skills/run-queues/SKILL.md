@@ -1,41 +1,59 @@
 ---
 name: run-queues
-description: Run ordered issue queues from interactive planning through PR merge. Use when explicitly asked to execute queues with parallel implementation, early draft PRs, and repeated Ponytail and Quick reviews.
+description: >
+  Plan ordered issue queues interactively, then coordinate independent issues
+  in parallel through review and merge. Use when the user requests ordered queues
+  with at most one active issue per queue.
 ---
 
-# Run issue queues
+# Run ordered queues
 
-Use this workflow only when the user explicitly requests queue execution or planning. Treat a GitLab merge request as the equivalent of a GitHub PR.
+Keep replies concise. Accept named lists of issue numbers or URLs. Example input:
 
-Keep communication concise. Treat queue labels and ordered issue references as inputs. Example invocation only:
-
-    $run-queues
     Table: 101, 102
     Other: 201, 202
 
-Honor narrower requests such as planning only. Never run the example by default.
+Use only the supplied issues. Respect planning-only requests. Use relevant guidance
+where available and carry out any remaining steps yourself.
 
-## Settle all plans before coding
+## Plan all queues together
 
-1. Resolve the repository and read every issue, relevant discussion, code, and repository instructions. Clarify ambiguous references, duplicate assignments, or impossible dependency orders. Locate `work-item-writing`, the external Ponytail review skill, and `quick-read-only-review` by name or description. If one is missing, ask for its location or an agreed substitute. Never claim a missing review passed.
-2. Interview the user across all queues. Ask one high-impact question at a time, recommend an answer, and follow up on tradeoffs. Resolve shared decisions first, then each issue's scope, edge cases, acceptance criteria, dependencies, and tests. Investigate questions the code can answer yourself.
-3. Present an ordered, testable plan for every issue and identify which can overlap. Apply `work-item-writing` to each issue. Update the original wherever it fails that standard or the discussion changed the plan. Preserve relevant context and verify the saved edits.
-4. Start implementation only once all plans are settled with the user and necessary issue edits are complete.
+Read every issue, discussion, repository instructions and relevant code. Resolve
+ambiguous references, duplicates and dependency cycles. Identify shared decisions
+first, then interview the user one question at a time about each issue. Recommend
+an answer and wait for the reply. Investigate facts yourself.
 
-## Schedule and implement
+Settle scope, edge cases, acceptance criteria and testable steps for every issue.
+Show the ordered plans and which issues can overlap. Once decisions are settled,
+update any unclear, incomplete or outdated issue in place with a specific title,
+problem, expected behavior and acceptance criteria. Preserve relevant context and
+verify edits. Finish planning and issue updates across all queues before coding.
 
-- Track each queue's first unmerged issue, branch, PR, checks, review state, and blockers. Resume existing work where possible. Keep one active issue per queue through merge. Never skip a blocked head.
-- Compare eligible issues for dependencies, shared files, schemas, migrations, and generated outputs. Run independent heads in parallel with separate workers and isolated worktrees when available. Serialize likely conflicts. Reassess after merges and scope changes. Keep unrelated queues moving. For example, start 101 and 201 together if independent. Once 101 merges, 102 can start while 201 is still in review if they do not conflict.
-- Use one branch and PR per issue from the current target branch. Check, commit, and push each plan step separately. Open a linked draft PR on the first meaningful push and keep its checklist and test results current.
+## Schedule independent work
 
-## Review each PR until clean
+- Track the first unmerged issue in each queue, its branch, PR or merge request,
+  checks, review status and blockers. Resume existing work. Never skip a blocked
+  issue or start its successor before confirming the merge.
+- Compare dependencies, shared files, schemas, migrations and generated outputs.
+  Run independent heads in parallel with separate workers and isolated worktrees
+  when available. Serialize likely conflicts. Reassess after scope changes and merges.
+- Give each worker its settled plan and the completion rules below. Keep unrelated
+  queues moving. For example, 102 may start as soon as 101 merges if 201 is still
+  in review and the changes are independent.
 
-Push-triggered reviews of individual changes do not replace either full review. Review the full PR against its target. Record the starting commit for each round.
+## Complete each active issue
 
-1. Run the Ponytail review skill. Fix every finding, run relevant checks, then commit and push changes.
-2. Run `quick-read-only-review` in BRANCH mode on the updated PR. Finish the read-only review before making fixes. Fix every confirmed finding. Investigate potential findings, fix valid ones, and record evidence for dismissed ones. Run checks, then commit and push changes.
-3. Repeat from Ponytail if either review found problems or the reviewed code changed. Require both reviews to pass on the same unchanged revision with no unresolved findings. Avoid empty commits. Report persistent blockers instead of declaring success.
+Use one branch per issue. Check, commit and push each plan step separately and open
+a linked draft PR on the first push. Verify acceptance criteria and run project checks.
 
-## Merge and advance
+Review the full branch in order. First perform an in-depth quality review for risky
+behavior, failure paths, regressions and overengineering. Fix every finding. Then
+perform a quick read-only review of the updated diff for defects and missing tests.
+After reading, fix confirmed issues and investigate potential ones, fixing valid
+concerns and documenting dismissals. After each set of fixes, check, commit and push
+before proceeding. Repeat both reviews until clean on the same revision.
 
-Mark the PR ready, verify required checks and approvals, and merge according to repository rules. Resolve conflicts or failing checks and repeat both reviews after code changes. Respect branch protections. Confirm the PR actually merged before advancing that queue, including when auto-merge is enabled. Refresh the target branch and reschedule immediately. Finish with merged PR links by queue and any blocked or remaining issues.
+Mark the PR ready, satisfy required checks and approvals, and merge. Repeat the
+checks and reviews after any further changes. Confirm the merge, refresh the target
+branch and reschedule immediately. Report merged PR links and remaining blockers
+by queue.
