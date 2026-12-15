@@ -14,6 +14,7 @@ reviewing changes, and writing stable tests. This repo is where they are develop
 | [`commit-and-merge-request`](skills/commit-and-merge-request/SKILL.md) | Commit messages, pushing and opening merge requests | GitLab | Beta |
 | [`gitlab-access`](skills/gitlab-access/SKILL.md) | What to do when GitLab is not authorized | GitLab | Beta |
 | [`branch-switch-safety`](skills/branch-switch-safety/SKILL.md) | Protecting uncommitted changes and local commits on `main` when branches change | Any git repository | Beta |
+| [`run-issue`](skills/run-issue/SKILL.md) | Plan one issue interactively, post a review per commit, and review and merge the PR or MR | GitLab, GitHub | Beta |
 | [`run-queues`](skills/run-queues/SKILL.md) | Plan ordered issue queues interactively, run independent issues in parallel, and review and merge each PR or MR | GitLab, GitHub | Beta |
 
 ### Writing
@@ -75,8 +76,18 @@ Reviews:
 npx skills add coffee-compiler/gitgud --skill quick-read-only-review --skill quick-review-posting --copy
 ```
 
-Ordered issue queues also require a separately installed Ponytail review skill and access to edit
+Both issue workflows require a separately installed Ponytail review skill and access to edit
 issues, push branches, and merge pull or merge requests.
+
+For a single issue, use `$run-issue 101` with your issue number. This workflow also
+posts a Quick review after every commit.
+
+```sh
+npx skills add coffee-compiler/gitgud --skill run-issue --skill work-item-writing \
+  --skill quick-read-only-review --skill quick-review-posting --copy
+```
+
+For ordered queues, use `$run-queues` followed by one ordered list per queue.
 
 ```sh
 npx skills add coffee-compiler/gitgud --skill run-queues --skill work-item-writing --skill quick-read-only-review --copy
