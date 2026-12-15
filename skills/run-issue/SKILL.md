@@ -43,16 +43,29 @@ diff against the target branch. Per-commit reviews alone cannot satisfy this loo
 
 1. Perform an in-depth quality review. Trace risky code through callers, failure
    paths and data changes. Look for regressions, missing safeguards, unnecessary
-   abstractions and overengineering. Fix every finding using the simplest change
-   that preserves agreed behavior.
+   abstractions and overengineering. Fix in-scope findings you can resolve
+   with the simplest change that preserves agreed behavior.
 2. Perform a fresh quick read-only review of the updated branch. Read the diff and
    surrounding code without editing or running tests during the review. Look for
-   correctness gaps, unintended changes and missing tests. Afterwards fix confirmed
-   problems, investigate potential ones and record why any dismissed concern is safe.
+   correctness gaps, unintended changes and missing tests. Investigate potential problems,
+   fix confirmed issues within scope where possible and explain dismissals.
 
 After each stage with fixes, check, commit, push and post as above before continuing.
-Skip empty commits. Repeat from step 1 until both reviews are clean on the same
-revision and no findings remain open.
+Skip empty commits.
+
+For each distinct finding you cannot resolve within the issue, including work
+outside its scope or manual testing you cannot perform, search for an existing
+work item. Reuse a match or create a separate work item when possible. Link the
+original issue and PR, describe the evidence and impact, and specify what to fix
+or verify. Label unverified concerns clearly. Report the work item link or, if
+filing is unavailable, the reason and a ready-to-file title and description.
+
+If a finding prevents meeting acceptance criteria, completing required checks
+or merging safely, pause the merge and report the blocker. Filing it does
+not clear the blocker. Track other follow-ups separately from the review loop.
+
+Repeat from step 1 until both reviews pass on the same revision with no unresolved
+findings affecting this change.
 
 Mark the PR ready, verify required checks and approvals, and merge under repository
 rules. Apply the same commit and review process to conflict or CI fixes. Confirm the
