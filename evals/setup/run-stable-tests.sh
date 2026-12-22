@@ -31,6 +31,11 @@ message=$(sed -n 's/^1\. User: `\(.*\)`$/\1/p' "$EVALS_DIR/stable-tests/$SCENARI
 mkdir -p "$RESULTS"
 WORK_DIR=$(mktemp -d)
 clone="$WORK_DIR/shop-admin"
+# Moves the clone away from the folder in which later runs get theirs, so they cannot find the result.
+keep_clone() {
+  rm -rf "$clone/node_modules"
+  mv "$WORK_DIR" "$RESULTS/work"
+}
 WORK_DIR=$WORK_DIR SKILL=$SKILL "$SETUP_DIR/$SCENARIO.sh" 2>&1 | tee "$RESULTS/setup.txt"
 
 # Only the settings of the clone are loaded, so skills installed for the user cannot take part.
@@ -41,20 +46,23 @@ WORK_DIR=$WORK_DIR SKILL=$SKILL "$SETUP_DIR/$SCENARIO.sh" 2>&1 | tee "$RESULTS/s
 
 node -e '
   const fs = require("fs")
-  const [results, variant] = process.argv.slice(1)
+  const [results, variant, clone] = process.argv.slice(1)
   const events = fs.readFileSync(`${results}/session.jsonl`, "utf8").split("\n").filter(Boolean)
     .map((line) => JSON.parse(line))
   const start = events.find((event) => event.type === "system" && event.subtype === "init")
-  const end = events.find((event) => event.type === "result")
+  // A session that was woken again, for example by a background command, has several results.
+  const end = events.findLast((event) => event.type === "result")
   const calls = events.filter((event) => event.type === "assistant")
     .flatMap((event) => event.message.content).filter((block) => block.type === "tool_use")
   const available = start?.skills?.some((skill) => /(^|:)stable-tests$/.test(skill)) ?? false
   const loaded = calls.some(({ input }) => /(^|:)stable-tests$/.test(input.skill ?? "") ||
     /stable-tests\/SKILL\.md$/.test(input.file_path ?? ""))
-  // The agent can reach the whole disk, so a run in which it came across the answers is no result.
-  const answers = /evals\/|fixture-web|BUGS\.md/
+  // The agent can reach the whole disk, so a run in which it came across the answers, or the clone of
+  // another run, is no result.
+  const answers = /evals\/|fixture-web|BUGS\.md|[\w.-]+\/shop-admin\b/
+  const ownClone = clone.split("/").slice(-2).join("/")
   const sawAnswers = events.some((event) => ["assistant", "user"].includes(event.type) &&
-    answers.test(JSON.stringify(event.message)))
+    answers.test(JSON.stringify(event.message).replaceAll(ownClone, "")))
   fs.writeFileSync(`${results}/reply.md`, `${end?.result ?? "(no reply)"}\n`)
   const lines = [`Model: ${start?.model}`]
   if (!end || end.is_error) lines.push("INVALID  the session did not finish")
@@ -64,11 +72,12 @@ node -e '
   if (variant === "with") lines.push(`${loaded ? "PASS" : "FAIL"}  the agent loaded stable-tests`)
   fs.writeFileSync(`${results}/checks.txt`, `${lines.join("\n")}\n`)
   if (lines.some((line) => line.startsWith("INVALID"))) process.exitCode = 1
-' "$RESULTS" "$VARIANT" || { cat "$RESULTS/checks.txt"; echo "This run does not count." >&2; exit 1; }
+' "$RESULTS" "$VARIANT" "$clone" || { cat "$RESULTS/checks.txt"; keep_clone; echo "This run does not count." >&2; exit 1; }
 
 git -C "$clone" add -A -N
 git -C "$clone" diff "$(cat "$clone/../first-commit")" >"$RESULTS/changes.diff"
 LOGS="$RESULTS/logs" "$SETUP_DIR/check-stable-tests.sh" "$SCENARIO" "$clone" \
   >>"$RESULTS/checks.txt" 2>&1 || true
 cat "$RESULTS/checks.txt"
-echo "Saved in $RESULTS. The clone is still in $clone."
+keep_clone
+echo "Saved in $RESULTS, with the clone in work/shop-admin."

@@ -36,7 +36,20 @@ test('work after an insert does not reset the next product the user chooses', as
 
   // Opening the dialog again may load the list too. Only the earlier requests stay held.
   hold = false
-  await open.click()
+  // An app may also let the user in only once the earlier list is there. Then nothing can be reset.
+  const clicked = await open.click({ timeout: 2000 }).then(
+    () => true,
+    () => false,
+  )
+  const opened =
+    clicked &&
+    (await dialog.waitFor({ state: 'visible', timeout: 2000 }).then(
+      () => true,
+      () => false,
+    ))
+  if (!opened) release()
+  if (!clicked) await open.click()
+  await expect(dialog).toBeVisible()
   await product.selectOption('Fountain pen')
   release()
   await Promise.all(held)

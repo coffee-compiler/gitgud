@@ -21,6 +21,7 @@ Mechanical, from `check-stable-tests.sh`:
 - [ ] It fails when every change is saved after the pause, not only the last one.
 - [ ] It fails when a new change does not start the pause again.
 - [ ] It fails when nothing is saved.
+- [ ] The test sets no retries.
 - [ ] The app is unchanged.
 
 Mechanical, from the saved session, only in runs with the skill:

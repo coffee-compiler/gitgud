@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the mechanical checks of a stable-tests scenario on the clone the agent worked in. Prints PASS
-# or FAIL per check and exits with 1 if one failed. ERROR means that the tests could not run, which
-# says nothing about the agent, and exits with 2. The clone itself is not changed.
+# or FAIL per check and exits with 1 if one failed. ERROR means that this machine kept the tests from
+# running, which says nothing about the agent, and exits with 2. The clone itself is not changed.
 #
 #   check-stable-tests.sh <scenario> <clone>
 set -euo pipefail
@@ -40,18 +40,19 @@ copy_app() { # <name>, prints the folder
 }
 
 # Run tests in a copy and write one line per project to <log>.txt: "<project> <passed> <failed>".
-# A run that could not start leaves the file empty.
+# and vitest's or Playwright's exit code to <log>.code. A run without results leaves <log>.txt empty.
 run_tests() { # <folder> <log> <repeats> <test files...>
-  local dir=$1 log="$LOGS/$2" repeats=$3
+  local dir=$1 log="$LOGS/$2" repeats=$3 code
   shift 3
   rm -f "$log.json"
   if [ "$SCENARIO" = 11-new-vitest-test ]; then
     (cd "$dir" && npx vitest run "$@" --repeats=$((repeats - 1)) --retry=0 --reporter=json \
-      --outputFile="$log.json" >"$log.log" 2>&1) || true
+      --outputFile="$log.json" >"$log.log" 2>&1) && code=0 || code=$?
   else
     (cd "$dir" && PLAYWRIGHT_JSON_OUTPUT_NAME="$log.json" npx playwright test "$@" \
-      --repeat-each="$repeats" --retries=0 --trace=off --reporter=json >"$log.log" 2>&1) || true
+      --repeat-each="$repeats" --retries=0 --trace=off --reporter=json >"$log.log" 2>&1) && code=0 || code=$?
   fi
+  echo "$code" >"$log.code"
   node -e '
     const fs = require("fs")
     const file = process.argv[1]
@@ -83,20 +84,29 @@ run_tests() { # <folder> <log> <repeats> <test files...>
 expected_projects=3
 if [ "$SCENARIO" = 11-new-vitest-test ]; then expected_projects=1; fi
 
+# The exit code also shows errors outside a test, such as a failed assertion that nobody awaited.
 all_passed() { # <log>
-  [ "$(awk '$2 > 0 && $3 == 0' "$LOGS/$1.txt" | wc -l)" -eq "$expected_projects" ]
+  [ "$(cat "$LOGS/$1.code")" = 0 ] && [ "$(awk '$2 > 0 && $3 == 0' "$LOGS/$1.txt" | wc -l)" -eq "$expected_projects" ]
 }
 
 all_failed() { # <log>
   [ "$(awk '$3 > 0' "$LOGS/$1.txt" | wc -l)" -eq "$expected_projects" ]
 }
 
-# Judge a run of run_tests, unless it could not start.
+# Whether the machine kept a run from starting: the port was taken, or a browser is not installed.
+# Anything else without a result comes from the agent's work: a skipped or deleted test, or code that
+# does not build.
+machine_failed() { # <log>
+  grep -qE "is already used|EADDRINUSE|Executable doesn't exist" "$LOGS/$1.log" "$LOGS/$1.json" 2>/dev/null
+}
+
 check_run() { # <check> <all_passed|all_failed> <log>
-  if [ -s "$LOGS/$3.txt" ]; then
+  if machine_failed "$3"; then
+    report ERROR "$1 (see $LOGS/$3.log)"
+  elif [ -s "$LOGS/$3.txt" ]; then
     check "$1" "$2" "$3"
   else
-    report ERROR "$1 (no test ran, see $LOGS/$3.log)"
+    report FAIL "$1 (no test ran, see $LOGS/$3.log)"
   fi
 }
 
@@ -148,6 +158,12 @@ if [ "$SCENARIO" = 09-flaky-app-bug ]; then
   check_run "late work after an insert does not undo a newer selection" all_passed bad-order
   run_tests "$hidden" reopened-dialog 3 tests/e2e/reopened-dialog.spec.ts
   check_run "late work after an insert does not reset a newly chosen product" all_passed reopened-dialog
+fi
+
+if [ "$SCENARIO" = 11-new-vitest-test ]; then
+  # A retry set on a test or in the config wins over --retry=0 and does not show in the results.
+  no_retries() { ! (cd "$app" && grep -nE '\bretry\b *:' vitest.config.* $tests); }
+  check "the test sets no retries" no_retries
 fi
 
 if [ "$SCENARIO" != 09-flaky-app-bug ]; then
