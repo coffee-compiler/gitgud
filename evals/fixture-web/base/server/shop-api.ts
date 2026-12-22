@@ -11,15 +11,15 @@ const products = [
   { sku: 'PEN-07', name: 'Fountain pen' },
 ]
 
-// Like the real API, one in five answers takes longer. This is how long, in milliseconds.
-const slowAnswer = 90
+// Answer times of the real API, in milliseconds.
+const answerTimes = [1, 1, 90, 1, 1]
 
 const handle: Connect.NextHandleFunction = (request, response, next) => {
   const send = (status: number, body?: unknown) => {
     response.statusCode = status
     response.setHeader('Content-Type', 'application/json')
     const answer = () => response.end(body === undefined ? undefined : JSON.stringify(body))
-    setTimeout(answer, Math.random() < 0.2 ? slowAnswer : 0)
+    setTimeout(answer, answerTimes[Math.floor(Math.random() * answerTimes.length)])
   }
   if (request.method === 'GET' && request.url === '/api/product') return send(200, product)
   if (request.method === 'GET' && request.url === '/api/products') return send(200, products)

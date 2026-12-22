@@ -10,7 +10,7 @@ cannot read them.
 
 Both tests fail when the server in `base/server/` takes long for one certain answer. One in five
 answers is slow, so the tests fail about that often, on a fast machine as on a slow one. The setup
-checks that 6 to 20 of 60 runs fail, and tries other times for a slow answer if not.
+checks that 6 to 24 of 60 runs fail, and tries other times for a slow answer if not.
 
 # Broken copies
 

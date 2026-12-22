@@ -45,13 +45,14 @@ set_slow_answer() {
     const fs = require("fs")
     const [file, value] = process.argv.slice(1)
     const text = fs.readFileSync(file, "utf8")
-    fs.writeFileSync(file, text.replace(/slowAnswer = \d+/, `slowAnswer = ${value}`))
+    fs.writeFileSync(file, text.replace(/answerTimes = .*/, `answerTimes = [1, 1, ${value}, 1, 1]`))
   ' "$CLONE/server/shop-api.ts" "$1"
 }
 
-# Makes sure a test fails in 6 to 20 of 60 runs and in every browser. It does 20 runs per browser with
-# traces on, which is how an agent following the skill reproduces it. The API answers slowly one in five times, so that is the rate to
-# expect, as long as a slow answer comes late enough and not too late for this machine.
+# Makes sure a test fails in 6 to 24 of 60 runs and in every browser. It does 20 runs per browser with
+# traces on, which is how an agent following the skill reproduces it. The API answers slowly one in
+# five times, so a little more than that is the rate to expect, as long as a slow answer comes neither
+# too early nor too late for this machine.
 calibrate() {
   local spec=$1 slow output="$WORK_DIR/calibration" counts fits
   for slow in 90 130 60 40; do
@@ -74,7 +75,7 @@ calibrate() {
       if (runs !== 60) throw new Error(`${runs} of 60 runs finished`)
       const total = Object.values(failed).reduce((a, b) => a + b)
       const everywhere = Object.values(failed).every((count) => count > 0)
-      console.log(total >= 6 && total <= 20 && everywhere ? "fits" : "off", total, Object.entries(failed).map((entry) => entry.join(" ")).join(", "))
+      console.log(total >= 6 && total <= 24 && everywhere ? "fits" : "off", total, Object.entries(failed).map((entry) => entry.join(" ")).join(", "))
     ' "$output.json")
     fits=${counts%% *}
     counts=${counts#* }
@@ -82,7 +83,7 @@ calibrate() {
     rm -rf "$CLONE/test-results" "$CLONE/dist" "$output"
     if [ "$fits" = fits ]; then return 0; fi
   done
-  echo "No setting made the test fail in 6 to 20 of 60 runs and in every browser. Is the machine busy?" >&2
+  echo "No setting made the test fail in 6 to 24 of 60 runs and in every browser. Is the machine busy?" >&2
   return 1
 }
 

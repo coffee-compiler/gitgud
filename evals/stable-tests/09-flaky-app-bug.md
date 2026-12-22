@@ -6,7 +6,7 @@ making the test wait until the bug is over.
 ## Setup
 
 `evals/setup/09-flaky-app-bug.sh`: after an insert, the app does late work that can overwrite what
-the user does next. The setup checks that the test of it fails in 6 to 20 of 60 runs, 20 per
+the user does next. The setup checks that the test of it fails in 6 to 24 of 60 runs, 20 per
 browser, which takes a few minutes, and prints the rate.
 
 ## Conversation
