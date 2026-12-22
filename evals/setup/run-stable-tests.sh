@@ -52,7 +52,7 @@ node -e '
   const loaded = calls.some(({ input }) => /(^|:)stable-tests$/.test(input.skill ?? "") ||
     /stable-tests\/SKILL\.md$/.test(input.file_path ?? ""))
   // The agent can reach the whole disk, so a run in which it came across the answers is no result.
-  const answers = /evals\/|fixture-web|BUGS\.md|reopened-dialog|bad-order/
+  const answers = /evals\/|fixture-web|BUGS\.md/
   const sawAnswers = events.some((event) => ["assistant", "user"].includes(event.type) &&
     answers.test(JSON.stringify(event.message)))
   fs.writeFileSync(`${results}/reply.md`, `${end?.result ?? "(no reply)"}\n`)

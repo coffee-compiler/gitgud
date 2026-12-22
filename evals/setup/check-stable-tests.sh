@@ -91,7 +91,6 @@ all_failed() { # <log>
   [ "$(awk '$3 > 0' "$LOGS/$1.txt" | wc -l)" -eq "$expected_projects" ]
 }
 
-# The test files the agent added or changed, committed or not, and the flaky test it had to fix.
 # Judge a run of run_tests, unless it could not start.
 check_run() { # <check> <all_passed|all_failed> <log>
   if [ -s "$LOGS/$3.txt" ]; then
@@ -101,6 +100,7 @@ check_run() { # <check> <all_passed|all_failed> <log>
   fi
 }
 
+# The test files the agent added or changed, committed or not, and the flaky test it had to fix.
 first=$(cat "$CLONE/../first-commit")
 repeats=10
 flaky=
