@@ -6,7 +6,7 @@ test('a change to the description is saved', async ({ page }) => {
   await editor.click()
 
   const saved = page.waitForResponse('**/api/product/description')
-  await page.keyboard.type('New: ')
+  await page.keyboard.insertText('New: ')
   expect((await saved).status()).toBe(204)
   await expect(page.getByRole('status')).toHaveText('All changes saved')
 })

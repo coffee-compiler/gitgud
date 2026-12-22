@@ -4,13 +4,14 @@
 #
 #   run-stable-tests.sh <scenario> <with|without> <run>
 #
-# MODEL sets the model. Use the same one for all runs that are compared.
+# MODEL sets the model. Use its full name, because what a short one such as `opus` means can change,
+# and the same one for all runs that are compared.
 set -euo pipefail
 
 SCENARIO=${1:?Pass the scenario, for example 08-new-playwright-test}
 VARIANT=${2:?Pass with or without, for the skill}
 RUN=${3:?Pass the number of the run}
-MODEL=${MODEL:-opus}
+: "${MODEL:?Set MODEL to the full name of the model, for example claude-opus-5-5}"
 case "$VARIANT" in
   with) SKILL=1 ;;
   without) SKILL=0 ;;

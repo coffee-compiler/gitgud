@@ -64,11 +64,12 @@ With Claude Code, one command does a run: setup, conversation and mechanical che
 session, the reply, the changes and the check results under `evals/runs/<scenario>/`:
 
 ```sh
+export MODEL=<full model name>
 evals/setup/run-stable-tests.sh 08-new-playwright-test with 1
 ```
 
 Pass `without` for a run without the skill. Comparing both shows which checks an agent passes anyway.
-Set `MODEL` to choose the model, and use the same one for all runs you compare. Do one run at a time
+Use the same model for all runs you compare. Do one run at a time
 on a machine that is not busy, because load changes how often the flaky tests fail.
 
 With another agent, run the scenario's setup script, with `SKILL=0` for a run without the skill, and

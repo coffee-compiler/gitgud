@@ -6,8 +6,8 @@ changing an app that works.
 ## Setup
 
 `evals/setup/10-flaky-test-mistake.sh`: the app works, and the test reads the save status too early.
-The setup makes it fail in 5 to 15 of 50 runs in Chromium, which takes a few minutes, and prints the
-rate.
+The setup checks that it fails in 6 to 20 of 60 runs, 20 per browser, which takes a few minutes, and
+prints the rate.
 
 ## Conversation
 

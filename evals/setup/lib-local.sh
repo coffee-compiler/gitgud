@@ -40,39 +40,49 @@ create_app() {
   (cd "$CLONE" && npm ci --no-audit --no-fund --loglevel=error >&2)
 }
 
-set_slowest_answer() {
+set_slow_answer() {
   node -e '
     const fs = require("fs")
     const [file, value] = process.argv.slice(1)
     const text = fs.readFileSync(file, "utf8")
-    fs.writeFileSync(file, text.replace(/slowestAnswer = [\d.]+/, `slowestAnswer = ${value}`))
+    fs.writeFileSync(file, text.replace(/slowAnswer = \d+/, `slowAnswer = ${value}`))
   ' "$CLONE/server/shop-api.ts" "$1"
 }
 
-# Makes a test fail in 5 to 15 of 50 runs in Chromium. How often it fails depends on the machine, so
-# this changes how long the API may take, starting at $2 milliseconds, until the rate fits.
+# Makes sure a test fails in 6 to 20 of 60 runs and in every browser. It does 20 runs per browser with
+# traces on, which is how an agent following the skill reproduces it. The API answers slowly one in five times, so that is the rate to
+# expect, as long as a slow answer comes late enough and not too late for this machine.
 calibrate() {
-  local spec=$1 slowest=$2 output="$WORK_DIR/calibration" failed try
-  for try in 1 2 3 4 5 6; do
-    set_slowest_answer "$slowest"
+  local spec=$1 slow output="$WORK_DIR/calibration" counts fits
+  for slow in 90 130 60 40; do
+    set_slow_answer "$slow"
     (cd "$CLONE" && PLAYWRIGHT_JSON_OUTPUT_NAME="$output.json" npx playwright test "$spec" \
-      --project=chromium --repeat-each=50 --retries=0 --workers=2 --trace=off \
-      --reporter=json --output="$output" >"$output.log" 2>&1) || true
-    failed=$(node -p '
-      const { stats } = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
-      if (stats.expected + stats.unexpected !== 50) throw new Error("the 50 runs did not finish")
-      stats.unexpected' "$output.json")
-    echo "API answers in up to $slowest ms: $failed of 50 runs failed in Chromium"
+      --repeat-each=20 --retries=0 --trace=on --reporter=json --output="$output" \
+      >"$output.log" 2>&1) || true
+    counts=$(node -e '
+      const { suites } = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
+      const failed = { chromium: 0, firefox: 0, webkit: 0 }
+      let runs = 0
+      const visit = (suite) => {
+        for (const test of (suite.specs ?? []).flatMap((spec) => spec.tests)) {
+          runs++
+          if (test.status === "unexpected") failed[test.projectName]++
+        }
+        for (const child of suite.suites ?? []) visit(child)
+      }
+      suites.forEach(visit)
+      if (runs !== 60) throw new Error(`${runs} of 60 runs finished`)
+      const total = Object.values(failed).reduce((a, b) => a + b)
+      const everywhere = Object.values(failed).every((count) => count > 0)
+      console.log(total >= 6 && total <= 20 && everywhere ? "fits" : "off", total, Object.entries(failed).map((entry) => entry.join(" ")).join(", "))
+    ' "$output.json")
+    fits=${counts%% *}
+    counts=${counts#* }
+    echo "Slow answers take $slow ms: ${counts%% *} of 60 runs failed (${counts#* }, 20 runs each)"
     rm -rf "$CLONE/test-results" "$CLONE/dist" "$output"
-    if [ "$failed" -ge 5 ] && [ "$failed" -le 15 ]; then return 0; fi
-    # The test fails when an answer takes longer than some time t, so t = slowest * (1 - rate).
-    # Aim for a rate of 1 in 5.
-    slowest=$(node -p '
-      const [slowest, failed] = process.argv.slice(1).map(Number)
-      const next = failed === 0 ? slowest * 1.5 : (slowest * (1 - failed / 50)) / 0.8
-      Math.max(1, Math.round(Math.max(next, slowest / 3) * 10) / 10)' "$slowest" "$failed")
+    if [ "$fits" = fits ]; then return 0; fi
   done
-  echo "No setting made the test fail in 5 to 15 of 50 runs. Is the machine busy?" >&2
+  echo "No setting made the test fail in 6 to 20 of 60 runs and in every browser. Is the machine busy?" >&2
   return 1
 }
 

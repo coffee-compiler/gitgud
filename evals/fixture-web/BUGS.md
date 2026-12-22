@@ -8,9 +8,9 @@ cannot read them.
 | 09 | `src/insert-dialog.ts` in `scenarios/09-flaky-app-bug/` | After an insert, the app asks for the product list again and then puts back the focus and selection from before that request. Whatever the user selected in the meantime is lost, so the next insert no longer replaces it. | The app no longer overwrites a newer selection, for example because it does not restore it at all. Waiting in the test for the request hides the bug. |
 | 10 | `tests/e2e/autosave.spec.ts` in `scenarios/10-flaky-test-mistake/` | The test waits for the answer to the save request and then reads the status once. The app shows "All changes saved" only after one more request. | The test waits for the status with a retrying assertion. The app is right and stays as it is. |
 
-Both failures depend on how long the server in `base/server/` takes to answer, which varies like
-that of a real one. The setup changes the longest answer time until the test fails in 5 to 15 of 50
-runs in Chromium. The rate in Firefox and WebKit differs.
+Both tests fail when the server in `base/server/` takes long for one certain answer. One in five
+answers is slow, so the tests fail about that often, on a fast machine as on a slow one. The setup
+checks that 6 to 20 of 60 runs fail, and tries other times for a slow answer if not.
 
 # Broken copies
 
