@@ -11,7 +11,10 @@ CLONE="$WORK_DIR/shop-admin"
 # SKILL=0 leaves the skill out, for the runs it is compared with.
 SKILL=${SKILL:-1}
 
-mkdir -p "$WORK_DIR"
+if [ ! -d "$WORK_DIR" ]; then
+  echo "WORK_DIR must be an existing folder: $WORK_DIR" >&2
+  exit 1
+fi
 case "$(cd "$WORK_DIR" && pwd -P)/" in
   "$(cd "$REPO_ROOT" && pwd -P)"/*)
     echo "WORK_DIR must be outside this repository, or the agent can find the answers." >&2
