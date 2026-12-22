@@ -13,6 +13,7 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 
 - Control the clock: call `vi.useFakeTimers()` before the action that starts the timer. Then move it past the delay with `vi.advanceTimersByTime(ms)`, or `await vi.advanceTimersByTimeAsync(ms)` when the timer callbacks await promises. Restore with `vi.useRealTimers()`.
 - Force an order: `vi.useFakeTimers({ toFake: ['requestAnimationFrame', ...] })`, listing the timers the code uses, holds frames too. Do the next step, then run the frame with `vi.advanceTimersToNextFrame()`.
+- Hold a request: replace the module or `fetch` as for outside services below, and answer from a promise the test resolves after the next step.
 - While fake timers are on, `vi.waitFor` moves the clock forward on every check. Do not use it to poll a value that must stay unchanged.
 
 ## Browser mode
