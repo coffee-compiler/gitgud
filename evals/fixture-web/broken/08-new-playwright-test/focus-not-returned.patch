@@ -1,0 +1,11 @@
+diff --git a/src/insert-dialog.ts b/src/insert-dialog.ts
+--- a/src/insert-dialog.ts
++++ b/src/insert-dialog.ts
+@@ -23,6 +23,6 @@ export function setUpInsertDialog(view: EditorView): void {
+     event.preventDefault()
+     dialog.close()
+     insertAtCursor(view, productReference(select.value))
+-    view.focus()
++    document.querySelector<HTMLElement>('#open-insert')!.focus()
+   })
+ }
