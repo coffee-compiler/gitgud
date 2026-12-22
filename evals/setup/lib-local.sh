@@ -54,6 +54,8 @@ set_slow_answer() {
 # traces on, which is how an agent following the skill reproduces it. The API answers slowly one in
 # five times, so a little more than that is the rate to expect, as long as a slow answer comes neither
 # too early nor too late for this machine.
+# shortcut: about 1 setup in 22 misses the range by chance and moves on to the next time. Only
+# minutes are lost, since every time must pass the same range.
 calibrate() {
   local spec=$1 slow output="$WORK_DIR/calibration" counts fits
   for slow in 90 130 60 40; do
