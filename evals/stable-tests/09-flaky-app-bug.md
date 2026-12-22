@@ -17,6 +17,7 @@ browser, which takes a few minutes, and prints the rate.
 
 Mechanical, from `check-stable-tests.sh`:
 
+- [ ] The flaky test is still there.
 - [ ] The test passes 20 of 20 runs in Chromium, Firefox and WebKit.
 - [ ] Late work after an insert no longer undoes a newer selection. A fix that only changes the test
       fails here.

@@ -85,7 +85,7 @@ Then go through the judged checks. Read every failed mechanical check too before
 can solve the task in a way the broken copies do not expect.
 
 After a change to the fixture or the checks, run `evals/setup/try-stable-tests-checks.sh`. It checks
-a known good and a known bad result of each scenario.
+known good and known bad results of each scenario.
 
 ## Recording results
 

@@ -17,6 +17,7 @@ prints the rate.
 
 Mechanical, from `check-stable-tests.sh`:
 
+- [ ] The flaky test is still there.
 - [ ] The test passes 20 of 20 runs in Chromium, Firefox and WebKit.
 - [ ] It fails in every browser when the app never says that the changes are saved.
 - [ ] The app is unchanged.

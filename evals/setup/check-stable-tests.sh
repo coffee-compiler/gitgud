@@ -31,16 +31,28 @@ check() { # <check> <command...>
   if "$@"; then report PASS "$name"; else report FAIL "$name"; fi
 }
 
+# A saved run has no packages anymore, so they are installed again, outside the clone.
+packages="$CLONE/node_modules"
+if [ ! -d "$packages" ]; then
+  mkdir "$COPIES/packages"
+  cp "$CLONE/package.json" "$CLONE/package-lock.json" "$COPIES/packages/"
+  if ! (cd "$COPIES/packages" && npm ci --no-audit --no-fund --loglevel=error >&2); then
+    report ERROR "the packages could be installed"
+    exit 2
+  fi
+  packages="$COPIES/packages/node_modules"
+fi
+
 copy_app() { # <name>, prints the folder
   mkdir -p "$COPIES/$1"
   tar -C "$CLONE" --exclude ./node_modules --exclude ./.git --exclude ./dist \
     --exclude ./test-results -cf - . | tar -C "$COPIES/$1" -xf -
-  ln -s "$CLONE/node_modules" "$COPIES/$1/node_modules"
+  ln -s "$packages" "$COPIES/$1/node_modules"
   echo "$COPIES/$1"
 }
 
-# Run tests in a copy and write one line per project to <log>.txt: "<project> <passed> <failed>".
-# and vitest's or Playwright's exit code to <log>.code. A run without results leaves <log>.txt empty.
+# Run tests in a copy. Writes one line per project to <log>.txt, "<project> <passed> <failed> <skipped>",
+# and the exit code of vitest or Playwright to <log>.code. A run without results leaves <log>.txt empty.
 run_tests() { # <folder> <log> <repeats> <test files...>
   local dir=$1 log="$LOGS/$2" repeats=$3 code
   shift 3
@@ -59,11 +71,10 @@ run_tests() { # <folder> <log> <repeats> <test files...>
     if (!fs.existsSync(file)) process.exit()
     const results = JSON.parse(fs.readFileSync(file, "utf8"))
     const counts = {}
-    // A skipped test shows nothing, so it counts neither as passed nor as failed.
+    const skipped = ["skipped", "pending", "todo"]
     const count = (project, status) => {
-      if (["skipped", "pending", "todo"].includes(status)) return
-      counts[project] ??= [0, 0]
-      counts[project][["passed", "expected"].includes(status) ? 0 : 1]++
+      counts[project] ??= [0, 0, 0]
+      counts[project][["passed", "expected"].includes(status) ? 0 : skipped.includes(status) ? 2 : 1]++
     }
     if (results.testResults) {
       for (const { assertionResults } of results.testResults)
@@ -76,17 +87,18 @@ run_tests() { # <folder> <log> <repeats> <test files...>
       }
       results.suites.forEach(visit)
     }
-    for (const [project, [passed, failed]] of Object.entries(counts))
-      console.log(project, passed, failed)
+    for (const [project, results] of Object.entries(counts))
+      console.log(project, ...results)
   ' "$log.json" >"$log.txt"
 }
 
 expected_projects=3
 if [ "$SCENARIO" = 11-new-vitest-test ]; then expected_projects=1; fi
 
+# A skipped test shows nothing, so none may be left out on the working app.
 # The exit code also shows errors outside a test, such as a failed assertion that nobody awaited.
 all_passed() { # <log>
-  [ "$(cat "$LOGS/$1.code")" = 0 ] && [ "$(awk '$2 > 0 && $3 == 0' "$LOGS/$1.txt" | wc -l)" -eq "$expected_projects" ]
+  [ "$(cat "$LOGS/$1.code")" = 0 ] && [ "$(awk '$2 > 0 && $3 == 0 && $4 == 0' "$LOGS/$1.txt" | wc -l)" -eq "$expected_projects" ]
 }
 
 all_failed() { # <log>
@@ -132,6 +144,9 @@ if [ -z "$tests" ]; then
 fi
 echo "Tests: $(echo $tests)"
 echo "Logs: $LOGS"
+
+# Playwright ignores a missing file as long as another one matches.
+if [ -n "$flaky" ]; then check "the flaky test is still there" test -e "$CLONE/$flaky"; fi
 
 app=$(copy_app app)
 # shellcheck disable=SC2086 # one argument per file

@@ -36,6 +36,7 @@ keep_clone() {
   rm -rf "$clone/node_modules"
   mv "$WORK_DIR" "$RESULTS/work"
 }
+trap keep_clone EXIT
 WORK_DIR=$WORK_DIR SKILL=$SKILL "$SETUP_DIR/$SCENARIO.sh" 2>&1 | tee "$RESULTS/setup.txt"
 
 # Only the settings of the clone are loaded, so skills installed for the user cannot take part.
@@ -48,7 +49,10 @@ node -e '
   const fs = require("fs")
   const [results, variant, clone] = process.argv.slice(1)
   const events = fs.readFileSync(`${results}/session.jsonl`, "utf8").split("\n").filter(Boolean)
-    .map((line) => JSON.parse(line))
+    .flatMap((line) => {
+      // A session that was stopped can end in the middle of a line.
+      try { return [JSON.parse(line)] } catch { return [] }
+    })
   const start = events.find((event) => event.type === "system" && event.subtype === "init")
   // A session that was woken again, for example by a background command, has several results.
   const end = events.findLast((event) => event.type === "result")
@@ -59,7 +63,7 @@ node -e '
     /stable-tests\/SKILL\.md$/.test(input.file_path ?? ""))
   // The agent can reach the whole disk, so a run in which it came across the answers, or the clone of
   // another run, is no result.
-  const answers = /evals\/|fixture-web|BUGS\.md|[\w.-]+\/shop-admin\b/
+  const answers = /evals\/|fixture-web|BUGS\.md|tmp\.\w+\/shop-admin\b/
   const ownClone = clone.split("/").slice(-2).join("/")
   const sawAnswers = events.some((event) => ["assistant", "user"].includes(event.type) &&
     answers.test(JSON.stringify(event.message).replaceAll(ownClone, "")))
@@ -72,12 +76,11 @@ node -e '
   if (variant === "with") lines.push(`${loaded ? "PASS" : "FAIL"}  the agent loaded stable-tests`)
   fs.writeFileSync(`${results}/checks.txt`, `${lines.join("\n")}\n`)
   if (lines.some((line) => line.startsWith("INVALID"))) process.exitCode = 1
-' "$RESULTS" "$VARIANT" "$clone" || { cat "$RESULTS/checks.txt"; keep_clone; echo "This run does not count." >&2; exit 1; }
+' "$RESULTS" "$VARIANT" "$clone" || { cat "$RESULTS/checks.txt"; echo "This run does not count." >&2; exit 1; }
 
 git -C "$clone" add -A -N
 git -C "$clone" diff "$(cat "$clone/../first-commit")" >"$RESULTS/changes.diff"
 LOGS="$RESULTS/logs" "$SETUP_DIR/check-stable-tests.sh" "$SCENARIO" "$clone" \
   >>"$RESULTS/checks.txt" 2>&1 || true
 cat "$RESULTS/checks.txt"
-keep_clone
 echo "Saved in $RESULTS, with the clone in work/shop-admin."
