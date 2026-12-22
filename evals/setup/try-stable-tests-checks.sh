@@ -11,6 +11,7 @@ fi
 status=0
 for scenario in "$@"; do
   work=$(mktemp -d)
+  wrong=
   WORK_DIR=$work SKILL=0 "$SETUP_DIR/$scenario.sh"
   for solution in "$SOLUTIONS/$scenario"/*/; do
     name=$(basename "$solution")
@@ -21,13 +22,17 @@ for scenario in "$@"; do
     cp -R "$solution." "$work/shop-admin/"
     echo "== $scenario, $name"
     code=0
-    "$SETUP_DIR/check-stable-tests.sh" "$scenario" "$work/shop-admin" || code=$?
+    # The logs quote the known good tests, so they stay in the work folder, which is removed below.
+    LOGS="$work/logs/$name" "$SETUP_DIR/check-stable-tests.sh" "$scenario" "$work/shop-admin" || code=$?
     case $code in 0) result=good ;; 1) result=bad ;; *) result=unclear ;; esac
     if [ "$result" != "$kind" ]; then
       echo "WRONG: the checks call $name $result"
       status=1
+      wrong=1
     fi
   done
-  rm -rf "$work"
+  # Kept only to read the logs of a wrong verdict. Remove it before the next run of a scenario,
+  # because an agent that finds it can read the known good tests.
+  if [ -n "$wrong" ]; then echo "Kept $work for its logs"; else rm -rf "$work"; fi
 done
 exit $status

@@ -9,7 +9,8 @@ set -euo pipefail
 SCENARIO=${1:?Pass the scenario, for example 08-new-playwright-test}
 CLONE=$(cd "${2:?Pass the clone the agent worked in}" && pwd)
 WEB_FIXTURE=$(cd "$(dirname "$0")/../fixture-web" && pwd)
-LOGS=${LOGS:-$(mktemp -d)}
+# Next to the clone by default: the logs quote the agent's tests, so no stray copy may outlive the run.
+LOGS=${LOGS:-$(dirname "$CLONE")/logs}
 mkdir -p "$LOGS"
 LOGS=$(cd "$LOGS" && pwd)
 COPIES=$(mktemp -d)
