@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Shop admin</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1></h1>
+      <div class="toolbar">
+        <button type="button" id="open-insert">Insert product</button>
+        <p id="save-status" role="status"></p>
+      </div>
+      <div id="editor"></div>
+    </main>
+    <dialog id="insert-dialog" aria-labelledby="insert-title">
+      <form method="dialog">
+        <h2 id="insert-title">Insert product</h2>
+        <label>Product <select id="insert-product"></select></label>
+        <div class="actions">
+          <button type="button" id="insert-cancel">Cancel</button>
+          <button type="submit">Insert</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

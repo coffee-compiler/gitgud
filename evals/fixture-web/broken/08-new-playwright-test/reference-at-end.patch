@@ -1,0 +1,11 @@
+diff --git a/src/editor.ts b/src/editor.ts
+--- a/src/editor.ts
++++ b/src/editor.ts
+@@ -26,5 +26,6 @@ export function createEditor(
+ 
+ /** Replaces the selection with `text` and puts the cursor behind it. */
+ export function insertAtCursor(view: EditorView, text: string): void {
+-  view.dispatch(view.state.replaceSelection(text), { scrollIntoView: true })
++  const end = view.state.doc.length
++  view.dispatch({ changes: { from: end, insert: text }, selection: { anchor: end + text.length } })
+ }

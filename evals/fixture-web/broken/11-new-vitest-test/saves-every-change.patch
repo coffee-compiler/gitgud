@@ -1,0 +1,11 @@
+diff --git a/src/autosave.ts b/src/autosave.ts
+--- a/src/autosave.ts
++++ b/src/autosave.ts
+@@ -8,7 +8,6 @@ export function createAutosave(save: (text: string) => void, delay: number): Aut
+   let timer: ReturnType<typeof setTimeout> | undefined
+   return {
+     changed(text) {
+-      clearTimeout(timer)
+       timer = setTimeout(() => save(text), delay)
+     },
+   }

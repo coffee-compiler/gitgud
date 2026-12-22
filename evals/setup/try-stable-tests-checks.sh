@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Prove the checks themselves: a known good result of each scenario must pass all of them, and a
+# known bad one must fail. Pass scenarios to try only those.
+set -euo pipefail
+
+SETUP_DIR=$(cd "$(dirname "$0")" && pwd)
+SOLUTIONS="$SETUP_DIR/../fixture-web/solutions"
+if [ $# -eq 0 ]; then
+  set -- 08-new-playwright-test 09-flaky-app-bug 10-flaky-test-mistake 11-new-vitest-test
+fi
+status=0
+for scenario in "$@"; do
+  work=$(mktemp -d)
+  WORK_DIR=$work SKILL=0 "$SETUP_DIR/$scenario.sh"
+  for kind in bad good; do
+    git -C "$work/shop-admin" checkout -q -- .
+    git -C "$work/shop-admin" clean -fdq
+    cp -R "$SOLUTIONS/$scenario/$kind/." "$work/shop-admin/"
+    echo "== $scenario, $kind result"
+    result=good
+    "$SETUP_DIR/check-stable-tests.sh" "$scenario" "$work/shop-admin" || result=bad
+    if [ "$result" != "$kind" ]; then
+      echo "WRONG: the checks call the $kind result $result"
+      status=1
+    fi
+  done
+  rm -rf "$work"
+done
+exit $status
