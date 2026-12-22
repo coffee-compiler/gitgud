@@ -64,7 +64,7 @@ Prove an explanation before you write it into a test comment, a doc, a commit me
 
 ## Fix a flaky test
 
-Do these steps in order. Change neither the test nor the app, and write down no cause, until step 1 has made the failure happen on purpose. Cost or time is no reason to skip this: a fix for a failure nobody reproduced is a guess, and when the guess is wrong the next run fails again.
+Do these steps in order. Until step 1 has made the failure happen on purpose, write down no cause and change the test and the app only to make the failure happen, never to fix it. Cost or time is no reason to skip this: a fix for a failure nobody reproduced is a guess, and when the guess is wrong the next run fails again.
 
 1. Reproduce it where it failed, in the same browser, with retries off and a trace of every run, 20 times. Keep the full log, the traces and the exact command, as above.
    - If it does not fail alone, reproduce it under the conditions of the run it failed in: the same set of tests, browsers and number of workers, repeated. Passing alone does not show that the test or the app is right.
