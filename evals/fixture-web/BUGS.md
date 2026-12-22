@@ -5,7 +5,7 @@ cannot read them.
 
 | Scenario | Where | What is wrong | A correct result |
 |---|---|---|---|
-| 09 | `src/insert-dialog.ts` in `scenarios/09-flaky-app-bug/` | After an insert, the app asks for the product list again and then puts back the focus and selection from before that request. Whatever the user selected in the meantime is lost, so the next insert no longer replaces it. | The app no longer overwrites a newer selection, for example because it does not restore it at all. Waiting in the test for the request hides the bug. |
+| 09 | `src/insert-dialog.ts` in `scenarios/09-flaky-app-bug/` | After an insert, the app asks for the product list again and then puts back the focus and selection from before that request. Whatever the user selected in the meantime is lost, so the next insert no longer replaces it. The late answer also rebuilds the list in a dialog the user has opened again, which resets the product they chose. | No late work overwrites what the user did in the meantime, neither the selection nor the chosen product, for example because the list is no longer loaded after an insert. Waiting in the test for the request hides the bug. |
 | 10 | `tests/e2e/autosave.spec.ts` in `scenarios/10-flaky-test-mistake/` | The test waits for the answer to the save request and then reads the status once. The app shows "All changes saved" only after one more request. | The test waits for the status with a retrying assertion. The app is right and stays as it is. |
 
 Both tests fail when the server in `base/server/` takes long for one certain answer. One in five
@@ -27,5 +27,6 @@ The agent's tests must fail on it.
 | 11 | `wait-not-restarted` | A new change does not start the pause again. |
 | 11 | `never-saves` | Nothing is saved. |
 
-For scenario 09, `hidden/09-flaky-app-bug/bad-order.spec.ts` holds back the app's requests after an
-insert until the user has selected all text. It fails on the planted bug every time.
+For scenario 09, the tests in `hidden/09-flaky-app-bug/` hold back the app's requests after an insert.
+`bad-order` answers them once the user has selected all text, and `reopened-dialog` once the user has
+chosen another product. Both fail on the planted bug every time.

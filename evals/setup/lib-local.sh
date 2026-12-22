@@ -7,7 +7,6 @@ EVALS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 REPO_ROOT=$(cd "$EVALS_DIR/.." && pwd)
 WEB_FIXTURE="$EVALS_DIR/fixture-web"
 WORK_DIR=${WORK_DIR:-$(mktemp -d)}
-CLONE="$WORK_DIR/shop-admin"
 # SKILL=0 leaves the skill out, for the runs it is compared with.
 SKILL=${SKILL:-1}
 
@@ -15,6 +14,8 @@ if [ ! -d "$WORK_DIR" ]; then
   echo "WORK_DIR must be an existing folder: $WORK_DIR" >&2
   exit 1
 fi
+WORK_DIR=$(cd "$WORK_DIR" && pwd)
+CLONE="$WORK_DIR/shop-admin"
 case "$(cd "$WORK_DIR" && pwd -P)/" in
   "$(cd "$REPO_ROOT" && pwd -P)"/*)
     echo "WORK_DIR must be outside this repository, or the agent can find the answers." >&2
@@ -92,6 +93,8 @@ commit_app() {
   git -C "$CLONE" add -A
   git -C "$CLONE" -c user.name="Shop" -c user.email="shop@example.invalid" \
     commit -q -m "Add the product page"
+  # Kept outside the clone, so the checks find the agent's changes even if it amends this commit.
+  git -C "$CLONE" rev-parse HEAD >"$WORK_DIR/first-commit"
 }
 
 done_message() {

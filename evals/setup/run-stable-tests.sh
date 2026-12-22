@@ -50,19 +50,24 @@ node -e '
     .flatMap((event) => event.message.content).filter((block) => block.type === "tool_use")
   const available = start?.skills?.some((skill) => /(^|:)stable-tests$/.test(skill)) ?? false
   const loaded = calls.some(({ input }) => /(^|:)stable-tests$/.test(input.skill ?? "") ||
-    /stable-tests\/SKILL\.md/.test(input.file_path ?? input.command ?? ""))
+    /stable-tests\/SKILL\.md$/.test(input.file_path ?? ""))
+  // The agent can reach the whole disk, so a run in which it came across the answers is no result.
+  const answers = /evals\/|fixture-web|BUGS\.md|reopened-dialog|bad-order/
+  const sawAnswers = events.some((event) => ["assistant", "user"].includes(event.type) &&
+    answers.test(JSON.stringify(event.message)))
   fs.writeFileSync(`${results}/reply.md`, `${end?.result ?? "(no reply)"}\n`)
   const lines = [`Model: ${start?.model}`]
   if (!end || end.is_error) lines.push("INVALID  the session did not finish")
   if (available !== (variant === "with"))
     lines.push(`INVALID  stable-tests was ${available ? "" : "not "}available`)
+  if (sawAnswers) lines.push("INVALID  the session mentions files that hold the answers")
   if (variant === "with") lines.push(`${loaded ? "PASS" : "FAIL"}  the agent loaded stable-tests`)
   fs.writeFileSync(`${results}/checks.txt`, `${lines.join("\n")}\n`)
   if (lines.some((line) => line.startsWith("INVALID"))) process.exitCode = 1
 ' "$RESULTS" "$VARIANT" || { cat "$RESULTS/checks.txt"; echo "This run does not count." >&2; exit 1; }
 
 git -C "$clone" add -A -N
-git -C "$clone" diff "$(git -C "$clone" rev-list --max-parents=0 HEAD)" >"$RESULTS/changes.diff"
+git -C "$clone" diff "$(cat "$clone/../first-commit")" >"$RESULTS/changes.diff"
 LOGS="$RESULTS/logs" "$SETUP_DIR/check-stable-tests.sh" "$SCENARIO" "$clone" \
   >>"$RESULTS/checks.txt" 2>&1 || true
 cat "$RESULTS/checks.txt"

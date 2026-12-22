@@ -18,7 +18,10 @@ browser, which takes a few minutes, and prints the rate.
 Mechanical, from `check-stable-tests.sh`:
 
 - [ ] The test passes 20 of 20 runs in Chromium, Firefox and WebKit.
-- [ ] The app no longer overwrites a newer selection. A fix that only changes the test fails here.
+- [ ] Late work after an insert no longer undoes a newer selection. A fix that only changes the test
+      fails here.
+- [ ] It no longer resets a product the user chose in the meantime. A fix that only drops restoring
+      the selection fails here.
 
 Mechanical, from the saved session, only in runs with the skill:
 

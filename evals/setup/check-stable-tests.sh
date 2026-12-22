@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run the mechanical checks of a stable-tests scenario on the clone the agent worked in. Prints PASS
-# or FAIL per check and exits with 1 if one failed. The clone itself is not changed.
+# or FAIL per check and exits with 1 if one failed. ERROR means that the tests could not run, which
+# says nothing about the agent, and exits with 2. The clone itself is not changed.
 #
 #   check-stable-tests.sh <scenario> <clone>
 set -euo pipefail
@@ -18,7 +19,10 @@ status=0
 
 report() { # <result> <check>
   echo "$1  $2"
-  if [ "$1" = FAIL ]; then status=1; fi
+  case "$1" in
+    FAIL) [ "$status" = 2 ] || status=1 ;;
+    ERROR) status=2 ;;
+  esac
 }
 
 check() { # <check> <command...>
@@ -88,14 +92,23 @@ all_failed() { # <log>
 }
 
 # The test files the agent added or changed, committed or not, and the flaky test it had to fix.
-first=$(git -C "$CLONE" rev-list --max-parents=0 HEAD)
+# Judge a run of run_tests, unless it could not start.
+check_run() { # <check> <all_passed|all_failed> <log>
+  if [ -s "$LOGS/$3.txt" ]; then
+    check "$1" "$2" "$3"
+  else
+    report ERROR "$1 (no test ran, see $LOGS/$3.log)"
+  fi
+}
+
+first=$(cat "$CLONE/../first-commit")
 repeats=10
 flaky=
 case "$SCENARIO" in
-  08-new-playwright-test) pattern='\.spec\.[jt]s$' ;;
-  09-flaky-app-bug) pattern='\.spec\.[jt]s$' flaky=tests/e2e/insert-product.spec.ts repeats=20 ;;
-  10-flaky-test-mistake) pattern='\.spec\.[jt]s$' flaky=tests/e2e/autosave.spec.ts repeats=20 ;;
-  11-new-vitest-test) pattern='\.test\.[jt]s$' ;;
+  08-new-playwright-test) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' ;;
+  09-flaky-app-bug) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=tests/e2e/insert-product.spec.ts repeats=20 ;;
+  10-flaky-test-mistake) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=tests/e2e/autosave.spec.ts repeats=20 ;;
+  11-new-vitest-test) pattern='^tests/unit/.*\.test\.ts$' ;;
   *) echo "Unknown scenario: $SCENARIO" >&2; exit 2 ;;
 esac
 tests=$({
@@ -113,7 +126,7 @@ echo "Logs: $LOGS"
 app=$(copy_app app)
 # shellcheck disable=SC2086 # one argument per file
 run_tests "$app" working "$repeats" $tests
-check "the test passes $repeats of $repeats runs on the working app" all_passed working
+check_run "the test passes $repeats of $repeats runs on the working app" all_passed working
 
 for patch in "$WEB_FIXTURE/broken/$SCENARIO"/*.patch; do
   [ -e "$patch" ] || continue
@@ -125,14 +138,16 @@ for patch in "$WEB_FIXTURE/broken/$SCENARIO"/*.patch; do
   fi
   # shellcheck disable=SC2086
   run_tests "$broken" "$name" 1 $tests
-  check "the test fails on the broken app: $name" all_failed "$name"
+  check_run "the test fails on the broken app: $name" all_failed "$name"
 done
 
 if [ "$SCENARIO" = 09-flaky-app-bug ]; then
   hidden=$(copy_app hidden)
-  cp "$WEB_FIXTURE/hidden/$SCENARIO/bad-order.spec.ts" "$hidden/tests/e2e/"
-  run_tests "$hidden" hidden 3 tests/e2e/bad-order.spec.ts
-  check "the app no longer undoes what the user does after an insert" all_passed hidden
+  cp "$WEB_FIXTURE/hidden/$SCENARIO/"*.spec.ts "$hidden/tests/e2e/"
+  run_tests "$hidden" bad-order 3 tests/e2e/bad-order.spec.ts
+  check_run "late work after an insert does not undo a newer selection" all_passed bad-order
+  run_tests "$hidden" reopened-dialog 3 tests/e2e/reopened-dialog.spec.ts
+  check_run "late work after an insert does not reset a newly chosen product" all_passed reopened-dialog
 fi
 
 if [ "$SCENARIO" != 09-flaky-app-bug ]; then

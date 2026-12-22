@@ -5,17 +5,25 @@ import { setUpInsertDialog } from './insert-dialog'
 
 const status = document.querySelector('#save-status')!
 
+// Counts the changes, so a save that ends after a newer change does not call that one saved.
+let changes = 0
+
 async function save(text: string): Promise<void> {
-  status.textContent = 'Saving…'
+  const saved = changes
+  const show = (message: string) => {
+    if (changes === saved) status.textContent = message
+  }
+  show('Saving…')
   try {
     await saveDescription(text)
     const brokenLinks = await loadBrokenLinks()
-    status.textContent =
+    show(
       brokenLinks.length === 0
         ? 'All changes saved'
-        : `Saved, but these products are gone: ${brokenLinks.join(', ')}`
+        : `Saved, but these products are gone: ${brokenLinks.join(', ')}`,
+    )
   } catch {
-    status.textContent = 'Saving failed'
+    show('Saving failed')
   }
 }
 
@@ -25,6 +33,7 @@ document.querySelector('main')!.hidden = false
 
 const autosave = createAutosave(save, 800)
 const view = createEditor(document.querySelector('#editor')!, product.description, (text) => {
+  changes++
   status.textContent = 'Unsaved changes'
   autosave.changed(text)
 })

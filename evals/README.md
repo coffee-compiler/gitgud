@@ -76,6 +76,10 @@ With another agent, run the scenario's setup script, with `SKILL=0` for a run wi
 start a fresh session in the folder it prints. Make sure that no other copy of `stable-tests` is
 installed for the user. Afterwards run `evals/setup/check-stable-tests.sh <scenario> <folder>`.
 
+`ERROR` means that the tests could not run, for example because another check runs at the same time.
+It says nothing about the agent: look at the log and repeat the check. A run in which the agent came
+across the answers in `evals/` is reported as `INVALID` and does not count.
+
 Then go through the judged checks. Read every failed mechanical check too before it counts: an agent
 can solve the task in a way the broken copies do not expect.
 

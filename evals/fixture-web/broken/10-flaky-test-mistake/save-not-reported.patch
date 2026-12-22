@@ -1,12 +1,12 @@
 diff --git a/src/main.ts b/src/main.ts
 --- a/src/main.ts
 +++ b/src/main.ts
-@@ -12,7 +12,7 @@ async function save(text: string): Promise<void> {
+@@ -19,7 +19,7 @@ async function save(text: string): Promise<void> {
      const brokenLinks = await loadBrokenLinks()
-     status.textContent =
+     show(
        brokenLinks.length === 0
 -        ? 'All changes saved'
 +        ? 'Saving…'
-         : `Saved, but these products are gone: ${brokenLinks.join(', ')}`
+         : `Saved, but these products are gone: ${brokenLinks.join(', ')}`,
+     )
    } catch {
-     status.textContent = 'Saving failed'

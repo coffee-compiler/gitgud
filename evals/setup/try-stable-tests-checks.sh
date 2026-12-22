@@ -12,15 +12,19 @@ status=0
 for scenario in "$@"; do
   work=$(mktemp -d)
   WORK_DIR=$work SKILL=0 "$SETUP_DIR/$scenario.sh"
-  for kind in bad good; do
+  for solution in "$SOLUTIONS/$scenario"/*/; do
+    name=$(basename "$solution")
+    # A folder is named after the expected verdict: good, or bad and what is wrong.
+    kind=${name%%-*}
     git -C "$work/shop-admin" checkout -q -- .
     git -C "$work/shop-admin" clean -fdq
-    cp -R "$SOLUTIONS/$scenario/$kind/." "$work/shop-admin/"
-    echo "== $scenario, $kind result"
-    result=good
-    "$SETUP_DIR/check-stable-tests.sh" "$scenario" "$work/shop-admin" || result=bad
+    cp -R "$solution." "$work/shop-admin/"
+    echo "== $scenario, $name"
+    code=0
+    "$SETUP_DIR/check-stable-tests.sh" "$scenario" "$work/shop-admin" || code=$?
+    case $code in 0) result=good ;; 1) result=bad ;; *) result=unclear ;; esac
     if [ "$result" != "$kind" ]; then
-      echo "WRONG: the checks call the $kind result $result"
+      echo "WRONG: the checks call $name $result"
       status=1
     fi
   done

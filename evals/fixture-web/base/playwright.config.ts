@@ -16,7 +16,7 @@ export default defineConfig({
     { name: 'webkit', use: { ...devices['Desktop Safari'] } },
   ],
   webServer: {
-    command: `npm run build && npm run preview -- --port ${port} --strictPort`,
+    command: `npm run build && npm run preview -- --port ${port} --strictPort --bypass-lock`,
     url: `http://localhost:${port}`,
   },
 })
