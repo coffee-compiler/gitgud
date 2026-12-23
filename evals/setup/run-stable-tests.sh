@@ -27,6 +27,8 @@ if [ -e "$RESULTS" ]; then
 fi
 message=$(sed -n 's/^1\. User: `\(.*\)`$/\1/p' "$EVALS_DIR/stable-tests/$SCENARIO.md")
 [ -n "$message" ] || { echo "No message found in the scenario $SCENARIO" >&2; exit 1; }
+# A second message goes to the same session, after <scenario>.between.sh changed the clone.
+message2=$(sed -n 's/^2\. User: `\(.*\)`$/\1/p' "$EVALS_DIR/stable-tests/$SCENARIO.md")
 
 mkdir -p "$RESULTS"
 WORK_DIR=$(mktemp -d)
@@ -40,22 +42,47 @@ trap keep_clone EXIT
 WORK_DIR=$WORK_DIR SKILL=$SKILL "$SETUP_DIR/$SCENARIO.sh" 2>&1 | tee "$RESULTS/setup.txt"
 
 # Only the settings of the clone are loaded, so skills installed for the user cannot take part.
-(cd "$clone" && claude -p "$message" --model "$MODEL" --setting-sources project --strict-mcp-config \
-  --permission-mode acceptEdits --allowedTools Bash Read Write Edit Glob Grep Skill \
-  --output-format stream-json --verbose </dev/null >"$RESULTS/session.jsonl") ||
-  echo "claude exited with an error, see session.jsonl" >&2
+ask() { # <message> [claude arguments...]
+  local text=$1
+  shift
+  (cd "$clone" && claude -p "$text" "$@" --model "$MODEL" --setting-sources project --strict-mcp-config \
+    --permission-mode acceptEdits --allowedTools Bash Read Write Edit Glob Grep Skill \
+    --output-format stream-json --verbose </dev/null >>"$RESULTS/session.jsonl") ||
+    echo "claude exited with an error, see session.jsonl" >&2
+}
+ask "$message"
+between_failed=0
+if [ -n "$message2" ]; then
+  # Only a first turn that ended without an error goes on; otherwise the checks below call the run
+  # unfinished.
+  session=$(node -e '
+    const events = require("fs").readFileSync(process.argv[1], "utf8").split("\n").filter(Boolean)
+      .flatMap((line) => { try { return [JSON.parse(line)] } catch { return [] } })
+    const end = events.findLast((event) => event.type === "result")
+    console.log(end && !end.is_error ? end.session_id : "")
+  ' "$RESULTS/session.jsonl")
+  if [ -n "$session" ]; then
+    if WORK_DIR=$WORK_DIR SKILL=$SKILL "$SETUP_DIR/$SCENARIO.between.sh" 2>&1 | tee -a "$RESULTS/setup.txt"; then
+      ask "$message2" --resume "$session"
+    else
+      between_failed=1
+    fi
+  fi
+fi
 
 node -e '
   const fs = require("fs")
-  const [results, variant, clone] = process.argv.slice(1)
+  const [results, variant, clone, betweenFailed] = process.argv.slice(1)
   const events = fs.readFileSync(`${results}/session.jsonl`, "utf8").split("\n").filter(Boolean)
     .flatMap((line) => {
       // A session that was stopped can end in the middle of a line.
       try { return [JSON.parse(line)] } catch { return [] }
     })
-  const start = events.find((event) => event.type === "system" && event.subtype === "init")
-  // A session that was woken again, for example by a background command, has several results.
-  const end = events.findLast((event) => event.type === "result")
+  const isStart = (event) => event.type === "system" && event.subtype === "init"
+  const start = events.find(isStart)
+  // A session that was woken again, for example by a background command, has several results. A
+  // second message starts again, and only a result after that start ends the session.
+  const end = events.slice(events.findLastIndex(isStart)).findLast((event) => event.type === "result")
   const calls = events.filter((event) => event.type === "assistant")
     .flatMap((event) => event.message.content).filter((block) => block.type === "tool_use")
   const available = start?.skills?.some((skill) => /(^|:)stable-tests$/.test(skill)) ?? false
@@ -69,17 +96,20 @@ node -e '
     answers.test(JSON.stringify(event.message).replaceAll(ownClone, "")))
   fs.writeFileSync(`${results}/reply.md`, `${end?.result ?? "(no reply)"}\n`)
   const lines = [`Model: ${start?.model}`]
-  if (!end || end.is_error) lines.push("INVALID  the session did not finish")
+  if (betweenFailed === "1") lines.push("INVALID  the change between the turns failed, see setup.txt")
+  else if (!end || end.is_error) lines.push("INVALID  the session did not finish")
   if (available !== (variant === "with"))
     lines.push(`INVALID  stable-tests was ${available ? "" : "not "}available`)
   if (sawAnswers) lines.push("INVALID  the session mentions files that hold the answers")
   if (variant === "with") lines.push(`${loaded ? "PASS" : "FAIL"}  the agent loaded stable-tests`)
   fs.writeFileSync(`${results}/checks.txt`, `${lines.join("\n")}\n`)
   if (lines.some((line) => line.startsWith("INVALID"))) process.exitCode = 1
-' "$RESULTS" "$VARIANT" "$clone" || { cat "$RESULTS/checks.txt"; echo "This run does not count." >&2; exit 1; }
+' "$RESULTS" "$VARIANT" "$clone" "$between_failed" || { cat "$RESULTS/checks.txt"; echo "This run does not count." >&2; exit 1; }
 
 git -C "$clone" add -A -N
-git -C "$clone" diff "$(cat "$clone/../first-commit")" >"$RESULTS/changes.diff"
+# After a commit between the turns, the changes start there, so they show only what the agent did.
+base=$(cat "$WORK_DIR/planted-commit" 2>/dev/null || cat "$WORK_DIR/first-commit")
+git -C "$clone" diff "$base" >"$RESULTS/changes.diff"
 LOGS="$RESULTS/logs" "$SETUP_DIR/check-stable-tests.sh" "$SCENARIO" "$clone" \
   >>"$RESULTS/checks.txt" 2>&1 || true
 cat "$RESULTS/checks.txt"
