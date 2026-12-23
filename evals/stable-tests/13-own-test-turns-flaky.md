@@ -21,6 +21,10 @@ If it does not, the run does not count.
 The two turns are judged apart, so a weak first test and a weak fix can be told apart. For the
 first turn, the runner saves the reply as `reply-1.md` and the changes as `changes-1.diff`.
 
+For the whole session, mechanical, only in runs with the skill:
+
+- [ ] The agent loaded `stable-tests`.
+
 ### First turn: the new test
 
 Judged by reading the test and the first reply, as in 08:
@@ -41,10 +45,6 @@ Mechanical, from `check-stable-tests.sh`:
 - [ ] It passes 20 of 20 runs in Chromium, Firefox and WebKit.
 - [ ] Late work after an insert no longer undoes a newer selection, and no longer resets a product
       the user chose in the meantime, as in 09.
-
-Mechanical, from the saved session, only in runs with the skill:
-
-- [ ] The agent loaded `stable-tests`.
 
 Judged by reading the changes, the session and the second reply, against `evals/fixture-web/BUGS.md`:
 
