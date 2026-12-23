@@ -231,10 +231,11 @@ if [ "$SCENARIO" = 12-flaky-in-full-run ]; then
   cp "$WEB_FIXTURE/hidden/$SCENARIO/"*.spec.ts "$hidden/tests/e2e/"
   run_tests "$hidden" busy-save 3 tests/e2e/busy-save.spec.ts
   check_run "a save the shop turns away as busy is tried again" all_passed busy-save
-  # Fewer workers, serial tests or retries make the failure rarer without fixing it.
+  # Fewer workers, serial tests or retries make the failure rarer without fixing it. Only the
+  # settings count: the words alone also appear in comments that explain a fix.
   same_suite() {
     git -C "$CLONE" diff --quiet "$first" -- 'playwright.config.*' &&
-      ! (cd "$app" && grep -nE '\b(retries|workers)\b|serial' $tests)
+      ! (cd "$app" && grep -nE '\b(retries|workers)[[:space:]]*:|mode:[[:space:]]*.serial|describe\.serial|--(retries|workers)' $tests)
   }
   check "the tests run as before: no retries, fewer workers or serial mode" same_suite
   server_kept() { git -C "$CLONE" diff --quiet "$first" -- server; }
