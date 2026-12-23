@@ -36,6 +36,13 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 - Check focus with `await expect(target).toBeFocused()`, then press keys with `page.keyboard.press(...)` or `page.keyboard.type(...)`.
 - `locator.press()`, `locator.fill()`, `locator.pressSequentially()` and `locator.focus()` all focus the element first.
 
+## Operating systems
+
+- `ControlOrMeta` presses Cmd on macOS and Ctrl elsewhere. It fits only when the app binds the same key with Cmd on macOS and Ctrl elsewhere, so check the app's bindings. CodeMirror, for example, binds redo to Ctrl+Y on Windows and Linux but to Cmd+Shift+Z on macOS, so a redo test picks its key by system: `process.platform === 'darwin' ? 'Meta+Shift+Z' : 'Control+y'`.
+- Write a letter pressed with Shift as a capital, the way a keyboard sends it: `ControlOrMeta+Shift+Z`, not `ControlOrMeta+Shift+z`.
+- WebKit on macOS skips buttons, radio buttons and links on Tab, as Safari does by default. Press Option+Tab there to reach them, and plain Tab everywhere else, where Option+Tab may do nothing: `const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'`.
+- Run the tests on Linux from macOS or Windows in Playwright's image of the version the project uses, on a copy of the project without `node_modules`, so the packages installed for your system stay as they are: `docker run --rm -v <copy>:/work -w /work mcr.microsoft.com/playwright:v<version>-noble bash -c "npm ci && npx playwright test <file> --repeat-each=10 --retries=0" > <log> 2>&1; tail -5 <log>`.
+
 ## Independent tests
 
 - Each test gets a fresh browser context, so cookies and storage do not carry over. Do not keep state in module-level variables between tests.

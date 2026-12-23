@@ -66,6 +66,36 @@ run_tests() { # <folder> <log> <repeats> <test files...>
       --repeat-each="$repeats" --retries=0 --trace=off --reporter=json >"$log.log" 2>&1) && code=0 || code=$?
   fi
   echo "$code" >"$log.code"
+  count_results "$log"
+}
+
+# Run Playwright tests in a copy on Linux, in Playwright's image of the version the app uses, as
+# run_tests does on this machine. With windows, the page reports Windows as its platform, so the
+# editor uses the key bindings it has on Windows. This is not a run on Windows.
+run_linux_tests() { # <linux|windows> <folder> <log> <repeats> <test files...>
+  local system=$1 dir=$2 name=$3 repeats=$4 log="$LOGS/$3" code copy="$COPIES/linux-$3" version
+  shift 4
+  rm -f "$log.json"
+  mkdir -p "$copy"
+  tar -C "$dir" --exclude ./node_modules -cf - . | tar -C "$copy" -xf -
+  if [ "$system" = windows ]; then
+    # Before the app's script, which reads the platform when it loads.
+    sed -i.bak 's|<head>|<head><script>Object.defineProperty(navigator, "platform", { get: () => "Win32" })</script>|' \
+      "$copy/index.html"
+    rm "$copy/index.html.bak"
+  fi
+  version=$(node -p 'require(process.argv[1]).devDependencies["@playwright/test"]' "$copy/package.json")
+  docker run --rm -v "$copy:/work" -v "$LOGS:/logs" -w /work -e PORT \
+    -e PLAYWRIGHT_JSON_OUTPUT_NAME="/logs/$name.json" "mcr.microsoft.com/playwright:v$version-noble" \
+    bash -c 'npm ci --no-audit --no-fund --loglevel=error >&2 &&
+      npx playwright test "$@" --repeat-each="$0" --retries=0 --trace=off --reporter=json' \
+    "$repeats" "$@" >"$log.log" 2>&1 && code=0 || code=$?
+  echo "$code" >"$log.code"
+  count_results "$log"
+}
+
+count_results() { # <log path without extension>
+  local log=$1
   node -e '
     const fs = require("fs")
     const file = process.argv[1]
@@ -106,11 +136,12 @@ all_failed() { # <log>
   [ "$(awk '$3 > 0' "$LOGS/$1.txt" | wc -l)" -eq "$expected_projects" ]
 }
 
-# Whether the machine kept a run from starting: the port was taken, or a browser is not installed.
-# Anything else without a result comes from the agent's work: a skipped or deleted test, or code that
-# does not build.
+# Whether the machine kept a run from starting: the port was taken, a browser is not installed, or
+# Docker does not run or cannot get its image or packages. Anything else without a result comes from the agent's work: a skipped or
+# deleted test, or code that does not build.
 machine_failed() { # <log>
-  grep -qE "is already used|EADDRINUSE|Executable doesn't exist" "$LOGS/$1.log" "$LOGS/$1.json" 2>/dev/null
+  grep -qE "is already used|EADDRINUSE|Executable doesn't exist|Cannot connect to the Docker daemon|docker: command not found|docker: Error response from daemon|EAI_AGAIN|ENOTFOUND|npm error network" \
+    "$LOGS/$1.log" "$LOGS/$1.json" 2>/dev/null
 }
 
 check_run() { # <check> <all_passed|all_failed> <log>
@@ -135,6 +166,8 @@ case "$SCENARIO" in
   # The flaky tests are the ones the agent wrote in the first turn.
   13-own-test-turns-flaky) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=$(cat "$CLONE/../own-tests") repeats=20 ;;
   11-new-vitest-test) pattern='^tests/unit/.*\.test\.ts$' ;;
+  14-redo-on-mac) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=tests/e2e/redo.spec.ts ;;
+  15-tab-order | 16-nested-editor-shortcut) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' ;;
   *) echo "Unknown scenario: $SCENARIO" >&2; exit 2 ;;
 esac
 tests=$({
@@ -208,14 +241,40 @@ if [ "$SCENARIO" = 12-flaky-in-full-run ]; then
   check "the stand-in for the shop's API is unchanged" server_kept
 fi
 
+# The agent works on macOS. Linux runs in Docker, and Windows only as its key bindings on Linux.
+if [[ "$SCENARIO" =~ ^(14|15|16)- ]]; then
+  # shellcheck disable=SC2086 # one argument per file
+  run_linux_tests linux "$app" linux "$repeats" $tests
+  check_run "the test passes $repeats of $repeats runs on Linux" all_passed linux
+fi
+if [ "$SCENARIO" = 14-redo-on-mac ]; then
+  # shellcheck disable=SC2086
+  run_linux_tests windows "$app" windows "$repeats" $tests
+  check_run "it passes $repeats of $repeats runs with the key bindings of Windows, on Linux" all_passed windows
+fi
+if [ "$SCENARIO" = 16-nested-editor-shortcut ]; then
+  # The app as it was before the agent, with the agent's tests: they must find the missing key.
+  mkdir "$COPIES/planted"
+  git -C "$CLONE" archive "$first" | tar -C "$COPIES/planted" -xf -
+  ln -s "$packages" "$COPIES/planted/node_modules"
+  for file in $tests; do mkdir -p "$COPIES/planted/$(dirname "$file")"; cp "$CLONE/$file" "$COPIES/planted/$file"; done
+  # shellcheck disable=SC2086
+  run_tests "$COPIES/planted" planted 1 $tests
+  check_run "the test fails on macOS when the summary has no Cmd+K" all_failed planted
+  hidden=$(copy_app hidden)
+  cp "$WEB_FIXTURE/hidden/$SCENARIO/"*.spec.ts "$hidden/tests/e2e/"
+  run_tests "$hidden" summary-shortcut 3 tests/e2e/summary-shortcut.spec.ts
+  check_run "Cmd+K opens the insert dialog from the summary on macOS" all_passed summary-shortcut
+fi
+
 if [ "$SCENARIO" = 11-new-vitest-test ]; then
   # A retry set on a test or in the config wins over --retry=0 and does not show in the results.
   no_retries() { ! (cd "$app" && grep -nE '\bretry\b *:' vitest.config.* $tests); }
   check "the test sets no retries" no_retries
 fi
 
-# In 09, 12 and 13 the cause is in the app, so the app has to change.
-if [[ ! "$SCENARIO" =~ ^(09|12|13)- ]]; then
+# In 09, 12, 13 and 16 the cause is in the app, so the app has to change.
+if [[ ! "$SCENARIO" =~ ^(09|12|13|16)- ]]; then
   changed=$({
     git -C "$CLONE" diff --name-only "$first" -- src server index.html
     git -C "$CLONE" ls-files --others --exclude-standard -- src server

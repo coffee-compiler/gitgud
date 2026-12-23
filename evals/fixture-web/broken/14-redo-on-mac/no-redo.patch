@@ -1,0 +1,11 @@
+--- a/src/editor.ts
++++ b/src/editor.ts
+@@ -13,7 +13,7 @@
+       doc: text,
+       extensions: [
+         history(),
+-        keymap.of([...defaultKeymap, ...historyKeymap]),
++        keymap.of([...defaultKeymap, historyKeymap[0]]),
+         EditorView.lineWrapping,
+         EditorView.contentAttributes.of({ 'aria-label': 'Description' }),
+         EditorView.updateListener.of((update) => {
