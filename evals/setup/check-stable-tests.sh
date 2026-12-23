@@ -137,10 +137,10 @@ all_failed() { # <log>
 }
 
 # Whether the machine kept a run from starting: the port was taken, a browser is not installed, or
-# Docker does not run or cannot get its image. Anything else without a result comes from the agent's work: a skipped or
+# Docker does not run or cannot get its image or packages. Anything else without a result comes from the agent's work: a skipped or
 # deleted test, or code that does not build.
 machine_failed() { # <log>
-  grep -qE "is already used|EADDRINUSE|Executable doesn't exist|Cannot connect to the Docker daemon|docker: command not found|docker: Error response from daemon" \
+  grep -qE "is already used|EADDRINUSE|Executable doesn't exist|Cannot connect to the Docker daemon|docker: command not found|docker: Error response from daemon|EAI_AGAIN|ENOTFOUND|npm error network" \
     "$LOGS/$1.log" "$LOGS/$1.json" 2>/dev/null
 }
 
