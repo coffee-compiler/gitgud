@@ -58,7 +58,10 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 
 - Repeat a test with retries off, in every browser project: `npx playwright test <file>:<line> --repeat-each=10 --retries=0 > <log> 2>&1; tail -5 <log>`. The run fails if any single run failed.
 - `-g "<name>"` takes a regular expression; escape characters such as `( ) + ? .` in the name, or select the test by `<file>:<line>` instead.
-- Reproduce a flaky test: `npx playwright test <file>:<line> --project=<browser> --repeat-each=20 --retries=0 --trace=on --output <folder outside test-results> > <log> 2>&1; tail -5 <log>`.
+- Reproduce a flaky test, and later prove the fix with the same command and a new `--output` folder, because Playwright empties that folder when a run starts: `npx playwright test <file>:<line> --project=<browser> --repeat-each=20 --retries=0 --trace=on --output <folder outside test-results> > <log> 2>&1; tail -5 <log>`.
+- Reproduce under the load of the failed run: the same command without `<file>:<line>` and `--project`, with the run's `--workers=<n>` and the same tests, and a lower `--repeat-each` if 20 full runs take too long.
+- Force an order: `page.clock.install()` before the action also holds `requestAnimationFrame` and `requestIdleCallback`. Do the next step, then let them run with `page.clock.runFor(ms)`.
+- Hold a request: set up `page.route('<url pattern>', async route => { await released; await route.continue() })` before the action, where `released` is a promise the test resolves after the next step.
 - Keep traces of failures in the config: `use: { trace: 'retain-on-failure' }`.
 
 ## Do not hide a failure

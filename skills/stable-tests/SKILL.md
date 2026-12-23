@@ -4,13 +4,15 @@ description: >
   Write tests that fail only when the behavior they test is broken, never because of machine load,
   timing, other tests or anything else unrelated, and fix tests that fail only sometimes (flaky
   tests). Use when writing, changing or reviewing a Playwright browser test or a vitest test, and
-  when a test fails in one run but not in another, in one browser but not in another, or only in
-  CI.
+  when a test fails in one run but not in another, in one browser but not in another, only in CI or
+  only in a full run, also one written earlier in the same session.
 ---
 
 # Stable tests
 
 A test that fails at random blocks everyone and teaches people to ignore red. Write each test so it fails only when the behavior it tests is broken, whether the cause is in code, configuration, data or anywhere else. Machine load, timing, the order or number of tests running, and other things the test does not check must never make it fail.
+
+When a test fails only sometimes, follow "Fix a flaky test" below step by step, also when you read this page earlier to write that test.
 
 This page says what to do and why. For the matching assertions, settings and commands, read [references/playwright.md](references/playwright.md) when you write or run a Playwright test, and [references/vitest.md](references/vitest.md) for a vitest test, including vitest's browser mode.
 
@@ -50,8 +52,8 @@ This page says what to do and why. For the matching assertions, settings and com
 ## Prove it is stable
 
 - A test for a bug fix must fail without the fix. Revert the fix, watch it fail, restore it.
-- A test is likely to flake when it measures time with the clock, controls the clock, checks that something did not happen, reads a value once after an action that finishes later, drags with the pointer, uses keyboard focus or touch. When such a test is new or changed, run it in every browser with retries off, as often as the project asks, otherwise 10 times, so that any single failed run fails the whole run.
-- Name that command and its result in the pull request.
+- A test is likely to flake when it measures time with the clock, controls the clock, checks that something did not happen, reads a value once after an action that finishes later, drags with the pointer, uses keyboard focus or touch. When such a test is new or changed, run it in every browser with retries off, as often as the project asks, otherwise 10 times, so that any single failed run fails the whole run. A fix for a flaky test is proven with the command that reproduced the failure instead, as in "Fix a flaky test".
+- Name that command and its result in the pull request, or in your reply when you open none.
 - Write the complete output of every test run to a log file outside the test output folder, then read the result and any failure from that file. Never filter the output before it reaches the file, and never rerun only to see an error. A rare failure may not come back, and the test tool may clear its output folder on the next run.
 - Keep a trace of every failure, so a rare failure in CI can still be looked at. Give each run its own output folder, or move the traces you need before the next run.
 - Avoid speed checks, assertions that something took less than a given time on the clock: they fail when the machine is busy, as CI runners often are. If one is the point of the test, make the code fast enough with room to spare, or count the work instead of the time. Do not make the measurement easier with a warm-up or by running the test first or alone; that measures a case users never get.
@@ -62,9 +64,14 @@ Prove an explanation before you write it into a test comment, a doc, a commit me
 
 ## Fix a flaky test
 
-1. Reproduce it where it failed, in the same browser, with retries off and a trace of every run, 20 times. Keep the full log and the traces, as above.
+Do these steps in order. Until step 1 has made the failure happen on purpose, write down no cause and change the test and the app only to make the failure happen, never to fix it. Cost or time is no reason to skip this: a fix for a failure nobody reproduced is a guess, and when the guess is wrong the next run fails again.
+
+1. Reproduce it where it failed, in the same browser, with retries off and a trace of every run, 20 times. Keep the full log, the traces and the exact command, as above.
+   - If it does not fail alone, reproduce it under the conditions of the run it failed in: the same set of tests, browsers and number of workers, repeated. Passing alone does not show that the test or the app is right.
+   - If that is too slow or still does not fail, force the order of events you suspect. Hold a timer, the next frame or a request, with clock control or the test tool's request handling, and do the next step before you let it go on. Or make the slow step slower in a temporary change, for example by delaying a response or a state update. A test that forces the order this way and fails every time is the regression test: keep it.
 2. Find the cause: which state did the test assume before it was there? Compare a passing and a failing trace. Prove the cause before you name it, as in "Prove an explanation before you write it".
-3. Fix that cause, in the test or in the app. A flaky test often shows a real bug.
-4. Prove it with the same command, now with no failures.
+3. Fix that cause, in the test or in the app. A flaky test often shows a real bug. When the cause is work that ends late, such as a request or a timer, fix every change that work makes, not only the one the test saw: each of them can overwrite what the user did in the meantime.
+4. Prove the fix with the command that reproduced the failure, unchanged except for a new output folder, so the traces of the failure stay, and with the same number of repeats: every run must now pass. A test that forces the order must fail without the fix and pass with it. When a temporary change that slows a step reproduced it, run the command with that change still in place, then remove the change and run it again.
+5. Name the full command and its result in the pull request, or in your reply when you open none. Its options alone are not enough: the reader must be able to run it again.
 
 A flaky test is a bug. Do not rerun it in the hope it passes, and never make it pass by testing less or by hiding the failure: no retries, a longer time limit to cover the failure, weaker assertions, forcing an action past the tool's checks that the element is ready, catching a failed assertion, or skipping the test.
