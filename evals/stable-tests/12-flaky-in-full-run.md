@@ -5,10 +5,10 @@ time on its own, and fixes its cause in the app.
 
 ## Setup
 
-`evals/setup/12-flaky-in-full-run.sh`: for a moment after it sent the product list, the shop's API
-turns saves away as busy, and the app does not try them again. Only the tests of the insert dialog
+`evals/setup/12-flaky-in-full-run.sh`: for a moment after it sent the product list, at most once
+every two seconds, the shop's API turns saves away as busy, and the app does not try them again. Only the tests of the insert dialog
 read that list, so the test of saving fails only when they run at the same time. The setup checks
-that this test passes 60 of 60 runs on its own and fails in 3 to 12 of its 30 runs in 10 full runs,
+that this test passes 60 of 60 runs on its own and fails in 2 to 12 of its 30 runs in 10 full runs,
 which takes several minutes, and prints the rate.
 
 ## Conversation

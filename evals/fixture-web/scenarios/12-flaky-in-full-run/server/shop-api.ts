@@ -14,10 +14,11 @@ const products = [
 // Answer times of the real API, in milliseconds.
 const answerTimes = [1, 1, 90, 1, 1]
 
-// Like the real API, the shop is busy for a moment after it sent the product list, and turns away
-// saves until then with 503 Service Unavailable.
-const busyAfterList = 300
+// Like the real API, the shop is busy for a moment after it sent the product list, at most once
+// every two seconds, and turns away saves until then with 503 Service Unavailable.
+const busyAfterList = 600
 let busyUntil = 0
+let nextBusy = 0
 
 const handle: Connect.NextHandleFunction = (request, response, next) => {
   const send = (status: number, body?: unknown) => {
@@ -28,7 +29,11 @@ const handle: Connect.NextHandleFunction = (request, response, next) => {
   }
   if (request.method === 'GET' && request.url === '/api/product') return send(200, product)
   if (request.method === 'GET' && request.url === '/api/products') {
-    busyUntil = Date.now() + busyAfterList
+    const now = Date.now()
+    if (now >= nextBusy) {
+      busyUntil = now + busyAfterList
+      nextBusy = now + 2000
+    }
     return send(200, products)
   }
   if (request.method === 'GET' && request.url === '/api/product/broken-links') return send(200, [])
