@@ -4,8 +4,9 @@ description: >
   Write tests that fail only when the behavior they test is broken, never because of machine load,
   timing, other tests or anything else unrelated, and fix tests that fail only sometimes (flaky
   tests). Use when writing, changing or reviewing a Playwright browser test or a vitest test, and
-  when a test fails in one run but not in another, in one browser but not in another, only in CI or
-  only in a full run, also one written earlier in the same session.
+  when a test fails in one run but not in another, in one browser or operating system but not in
+  another, only in CI, only locally or only in a full run, also one written earlier in the same
+  session.
 ---
 
 # Stable tests
@@ -40,6 +41,14 @@ This page says what to do and why. For the matching assertions, settings and com
 - Do not trust what one browser does by default. Whether a click focuses a button differs between browsers and platforms; WebKit (Safari) never does. A browser's own undo or scrolling can make a broken app look fine in one browser.
 - Run a new or changed test in every browser the project tests. A pass in one browser says nothing about the others.
 
+## Operating systems
+
+- Work out which operating systems the suite runs on, from the CI config, the docs and the machines of the people who run it, not only CI. When the project does not settle it, assume macOS, Linux and Windows.
+- A test that presses keys or moves focus can pass on one system and fail on another, even in the same browser engine. Shortcuts differ: Cmd on macOS and Ctrl elsewhere, and some apps bind other keys altogether on one system. Browser defaults differ too, such as which elements Tab reaches.
+- Run such a new or changed test on every one of these systems you can run, for example Linux in a container. For each system you cannot run, check every key and focus step against the app's bindings for that system and the known differences in the reference, and name that system as untested in the pull request or your reply. Never require a CI run for this.
+- A test of a shortcut presses the key the app is meant to use on each system. A test that only needs the action uses a key the app binds on every system, or the app's own button.
+- A test that always fails on one system is a bug, never a known failure to live with. Fix it when the test is your own new or changed one, whether the cause is in the test or in the app. Otherwise find or file a work item for it, and fix it only when asked.
+
 ## Independent tests
 
 - Keep tests independent: each one sets up its own state, and the order of tests does not matter.
@@ -53,7 +62,7 @@ This page says what to do and why. For the matching assertions, settings and com
 ## Prove it is stable
 
 - A test for a bug fix must fail without the fix. Revert the fix, watch it fail, restore it.
-- A test is likely to flake when it measures time with the clock, controls the clock, checks that something did not happen, reads a value once after an action that finishes later, drags with the pointer, uses keyboard focus or touch. When such a test is new or changed, run it in every browser with retries off, as often as the project asks, otherwise 10 times, so that any single failed run fails the whole run. A fix for a flaky test is proven with the command that reproduced the failure instead, as in "Fix a flaky test".
+- A test is likely to flake when it measures time with the clock, controls the clock, checks that something did not happen, reads a value once after an action that finishes later, drags with the pointer, uses keyboard focus or touch. When such a test is new or changed, run it in every browser, and on every system you can as in "Operating systems", with retries off, as often as the project asks, otherwise 10 times, so that any single failed run fails the whole run. A fix for a flaky test is proven with the command that reproduced the failure instead, as in "Fix a flaky test".
 - Name that command and its result in the pull request, or in your reply when you open none.
 - Write the complete output of every test run to a log file outside the test output folder, then read the result and any failure from that file. Never filter the output before it reaches the file, and never rerun only to see an error. A rare failure may not come back, and the test tool may clear its output folder on the next run.
 - Keep a trace of every failure, so a rare failure in CI can still be looked at. Give each run its own output folder, or move the traces you need before the next run.

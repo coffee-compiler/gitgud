@@ -1,0 +1,11 @@
+--- a/index.html
++++ b/index.html
+@@ -20,7 +20,7 @@
+         <h2 id="insert-title">Insert product</h2>
+         <label>Product <select id="insert-product"></select></label>
+         <div class="actions">
+-          <button type="button" id="insert-cancel">Cancel</button>
++          <button type="button" id="insert-cancel" tabindex="-1">Cancel</button>
+           <button type="submit">Insert</button>
+         </div>
+       </form>

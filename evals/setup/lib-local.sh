@@ -98,6 +98,14 @@ calibrate() {
   return 1
 }
 
+# The scenarios about operating systems need a Mac: the agent works on macOS, and the checks add Linux.
+require_macos() {
+  if [ "$(uname)" != Darwin ]; then
+    echo "This scenario needs macOS, with Docker for the checks on Linux." >&2
+    exit 1
+  fi
+}
+
 commit_app() {
   git -C "$CLONE" init -q -b main
   git -C "$CLONE" add -A
