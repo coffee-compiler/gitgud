@@ -84,7 +84,7 @@ calibrate() {
       const [worst] = [...tests.values()].sort((a, b) => sum(b.failed) - sum(a.failed))
       if (worst?.runs !== 60) throw new Error(`${worst?.runs ?? 0} of 60 runs finished`)
       const { failed } = worst
-      const total = Object.values(failed).reduce((a, b) => a + b)
+      const total = sum(failed)
       const everywhere = Object.values(failed).every((count) => count > 0)
       console.log(total >= 6 && total <= 24 && everywhere ? "fits" : "off", total, Object.entries(failed).map((entry) => entry.join(" ")).join(", "))
     ' "$output.json")
