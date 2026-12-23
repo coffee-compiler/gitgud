@@ -20,4 +20,5 @@ calibrate $own
 # Only the app's files: what the agent changed stays as it left it.
 git -C "$CLONE" -c user.name="Shop" -c user.email="shop@example.invalid" \
   commit -q -m "Refresh the product list after an insert" -- src/insert-dialog.ts server/shop-api.ts
+git -C "$CLONE" rev-parse HEAD >"$WORK_DIR/planted-commit"
 echo "Committed the late work after an insert. The test the agent wrote now fails now and then."

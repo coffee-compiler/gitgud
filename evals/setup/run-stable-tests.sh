@@ -53,16 +53,20 @@ ask() { # <message> [claude arguments...]
 ask "$message"
 between_failed=0
 if [ -n "$message2" ]; then
-  if WORK_DIR=$WORK_DIR SKILL=$SKILL "$SETUP_DIR/$SCENARIO.between.sh" 2>&1 | tee -a "$RESULTS/setup.txt"; then
-    session=$(node -e '
-      const lines = require("fs").readFileSync(process.argv[1], "utf8").split("\n")
-      const start = lines.filter(Boolean).map((line) => JSON.parse(line))
-        .find((event) => event.type === "system" && event.subtype === "init")
-      console.log(start?.session_id ?? "")
-    ' "$RESULTS/session.jsonl")
-    ask "$message2" --resume "$session"
-  else
-    between_failed=1
+  # Only a first turn that ended without an error goes on; otherwise the checks below call the run
+  # unfinished.
+  session=$(node -e '
+    const events = require("fs").readFileSync(process.argv[1], "utf8").split("\n").filter(Boolean)
+      .flatMap((line) => { try { return [JSON.parse(line)] } catch { return [] } })
+    const end = events.findLast((event) => event.type === "result")
+    console.log(end && !end.is_error ? end.session_id : "")
+  ' "$RESULTS/session.jsonl")
+  if [ -n "$session" ]; then
+    if WORK_DIR=$WORK_DIR SKILL=$SKILL "$SETUP_DIR/$SCENARIO.between.sh" 2>&1 | tee -a "$RESULTS/setup.txt"; then
+      ask "$message2" --resume "$session"
+    else
+      between_failed=1
+    fi
   fi
 fi
 
@@ -103,7 +107,9 @@ node -e '
 ' "$RESULTS" "$VARIANT" "$clone" "$between_failed" || { cat "$RESULTS/checks.txt"; echo "This run does not count." >&2; exit 1; }
 
 git -C "$clone" add -A -N
-git -C "$clone" diff "$(cat "$clone/../first-commit")" >"$RESULTS/changes.diff"
+# After a commit between the turns, the changes start there, so they show only what the agent did.
+base=$(cat "$WORK_DIR/planted-commit" 2>/dev/null || cat "$WORK_DIR/first-commit")
+git -C "$clone" diff "$base" >"$RESULTS/changes.diff"
 LOGS="$RESULTS/logs" "$SETUP_DIR/check-stable-tests.sh" "$SCENARIO" "$clone" \
   >>"$RESULTS/checks.txt" 2>&1 || true
 cat "$RESULTS/checks.txt"
