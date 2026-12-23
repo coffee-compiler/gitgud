@@ -50,32 +50,40 @@ set_slow_answer() {
   ' "$CLONE/server/shop-api.ts" "$1"
 }
 
-# Makes sure a test fails in 6 to 24 of 60 runs and in every browser. It does 20 runs per browser with
+# Makes sure a test fails in 6 to 24 of 60 runs and in every browser. Of several tests in the given
+# files, the one that fails most often counts. It does 20 runs per browser with
 # traces on, which is how an agent following the skill reproduces it. The API answers slowly one in
 # five times, so a little more than that is the rate to expect, as long as a slow answer comes neither
 # too early nor too late for this machine.
 # shortcut: about 1 setup in 22 misses the range by chance and moves on to the next time. Only
 # minutes are lost, since every time must pass the same range.
 calibrate() {
-  local spec=$1 slow output="$WORK_DIR/calibration" counts fits
+  local slow output="$WORK_DIR/calibration" counts fits
   for slow in 90 130 60 40; do
     set_slow_answer "$slow"
-    (cd "$CLONE" && PLAYWRIGHT_JSON_OUTPUT_NAME="$output.json" npx playwright test "$spec" \
+    (cd "$CLONE" && PLAYWRIGHT_JSON_OUTPUT_NAME="$output.json" npx playwright test "$@" \
       --repeat-each=20 --retries=0 --trace=on --reporter=json --output="$output" \
       >"$output.log" 2>&1) || true
     counts=$(node -e '
       const { suites } = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
-      const failed = { chromium: 0, firefox: 0, webkit: 0 }
-      let runs = 0
+      const tests = new Map()
       const visit = (suite) => {
-        for (const test of (suite.specs ?? []).flatMap((spec) => spec.tests)) {
-          runs++
-          if (test.status === "unexpected") failed[test.projectName]++
+        for (const spec of suite.specs ?? []) {
+          const key = `${spec.file}:${spec.line}`
+          if (!tests.has(key)) tests.set(key, { runs: 0, failed: { chromium: 0, firefox: 0, webkit: 0 } })
+          const counts = tests.get(key)
+          for (const test of spec.tests) {
+            counts.runs++
+            if (test.status === "unexpected") counts.failed[test.projectName]++
+          }
         }
         for (const child of suite.suites ?? []) visit(child)
       }
       suites.forEach(visit)
-      if (runs !== 60) throw new Error(`${runs} of 60 runs finished`)
+      const sum = (failed) => Object.values(failed).reduce((a, b) => a + b)
+      const [worst] = [...tests.values()].sort((a, b) => sum(b.failed) - sum(a.failed))
+      if (worst?.runs !== 60) throw new Error(`${worst?.runs ?? 0} of 60 runs finished`)
+      const { failed } = worst
       const total = Object.values(failed).reduce((a, b) => a + b)
       const everywhere = Object.values(failed).every((count) => count > 0)
       console.log(total >= 6 && total <= 24 && everywhere ? "fits" : "off", total, Object.entries(failed).map((entry) => entry.join(" ")).join(", "))

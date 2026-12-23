@@ -6,19 +6,30 @@ set -euo pipefail
 SETUP_DIR=$(cd "$(dirname "$0")" && pwd)
 SOLUTIONS="$SETUP_DIR/../fixture-web/solutions"
 if [ $# -eq 0 ]; then
-  set -- 08-new-playwright-test 09-flaky-app-bug 10-flaky-test-mistake 11-new-vitest-test
+  set -- 08-new-playwright-test 09-flaky-app-bug 10-flaky-test-mistake 11-new-vitest-test \
+    12-flaky-in-full-run 13-own-test-turns-flaky
 fi
 status=0
 for scenario in "$@"; do
   work=$(mktemp -d)
   wrong=
   WORK_DIR=$work SKILL=0 "$SETUP_DIR/$scenario.sh"
-  for solution in "$SOLUTIONS/$scenario"/*/; do
+  solutions="$SOLUTIONS/$scenario" first_turn=
+  if [ "$scenario" = 13-own-test-turns-flaky ]; then
+    # In the first turn, the agent writes the flaky test of 09. The planted bug is that of 09 too, and
+    # so are the known results.
+    first_turn="$SETUP_DIR/../fixture-web/scenarios/09-flaky-app-bug/tests"
+    solutions="$SOLUTIONS/09-flaky-app-bug"
+    cp -R "$first_turn/." "$work/shop-admin/tests/"
+    WORK_DIR=$work SKILL=0 "$SETUP_DIR/$scenario.between.sh"
+  fi
+  for solution in "$solutions"/*/; do
     name=$(basename "$solution")
     # A folder is named after the expected verdict: good, or bad and what is wrong.
     kind=${name%%-*}
     git -C "$work/shop-admin" checkout -q -- .
     git -C "$work/shop-admin" clean -fdq
+    if [ -n "$first_turn" ]; then cp -R "$first_turn/." "$work/shop-admin/tests/"; fi
     cp -R "$solution." "$work/shop-admin/"
     echo "== $scenario, $name"
     code=0

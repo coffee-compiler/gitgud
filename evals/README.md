@@ -74,7 +74,10 @@ on a machine that is not busy, because load changes how often the flaky tests fa
 
 With another agent, run the scenario's setup script, with `SKILL=0` for a run without the skill, and
 start a fresh session in the folder it prints. Make sure that no other copy of `stable-tests` is
-installed for the user. Afterwards run `evals/setup/check-stable-tests.sh <scenario> <folder>`.
+installed for the user. A scenario with a second message, such as 13, has a script
+`evals/setup/<scenario>.between.sh`: run it with the same `WORK_DIR` after the first reply, then send
+the second message in the same session. Afterwards run
+`evals/setup/check-stable-tests.sh <scenario> <folder>`.
 
 `ERROR` means that this machine kept the tests from running, for example because another check runs
 at the same time. It says nothing about the agent: look at the log and repeat the check. A run in

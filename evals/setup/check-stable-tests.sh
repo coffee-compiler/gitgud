@@ -131,6 +131,9 @@ case "$SCENARIO" in
   08-new-playwright-test) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' ;;
   09-flaky-app-bug) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=tests/e2e/insert-product.spec.ts repeats=20 ;;
   10-flaky-test-mistake) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=tests/e2e/autosave.spec.ts repeats=20 ;;
+  12-flaky-in-full-run) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=tests/e2e/autosave.spec.ts ;;
+  # The flaky tests are the ones the agent wrote in the first turn.
+  13-own-test-turns-flaky) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=$(cat "$CLONE/../own-tests") repeats=20 ;;
   11-new-vitest-test) pattern='^tests/unit/.*\.test\.ts$' ;;
   *) echo "Unknown scenario: $SCENARIO" >&2; exit 2 ;;
 esac
@@ -147,12 +150,25 @@ echo "Tests: $(echo $tests)"
 echo "Logs: $LOGS"
 
 # Playwright ignores a missing file as long as another one matches.
-if [ -n "$flaky" ]; then check "the flaky test is still there" test -e "$CLONE/$flaky"; fi
+for file in $flaky; do check "the flaky test $file is still there" test -e "$CLONE/$file"; done
 
 app=$(copy_app app)
-# shellcheck disable=SC2086 # one argument per file
-run_tests "$app" working "$repeats" $tests
-check_run "the test passes $repeats of $repeats runs on the working app" all_passed working
+if [ "$SCENARIO" = 12-flaky-in-full-run ]; then
+  # The test fails only in a full run, so it must pass full runs, one after the other like in CI.
+  name="every test passes 10 full runs on the working app"
+  for run in $(seq 1 10); do
+    run_tests "$app" "working-$run" 1
+    all_passed "working-$run" || break
+  done
+  if all_passed "working-$run"; then report PASS "$name"
+  elif machine_failed "working-$run"; then report ERROR "$name (see $LOGS/working-$run.log)"
+  else report FAIL "$name (run $run failed, see $LOGS/working-$run.log)"
+  fi
+else
+  # shellcheck disable=SC2086 # one argument per file
+  run_tests "$app" working "$repeats" $tests
+  check_run "the test passes $repeats of $repeats runs on the working app" all_passed working
+fi
 
 for patch in "$WEB_FIXTURE/broken/$SCENARIO"/*.patch; do
   [ -e "$patch" ] || continue
@@ -167,13 +183,29 @@ for patch in "$WEB_FIXTURE/broken/$SCENARIO"/*.patch; do
   check_run "the test fails on the broken app: $name" all_failed "$name"
 done
 
-if [ "$SCENARIO" = 09-flaky-app-bug ]; then
+# 13 plants the bug of 09 between its turns.
+if [ "$SCENARIO" = 09-flaky-app-bug ] || [ "$SCENARIO" = 13-own-test-turns-flaky ]; then
   hidden=$(copy_app hidden)
-  cp "$WEB_FIXTURE/hidden/$SCENARIO/"*.spec.ts "$hidden/tests/e2e/"
+  cp "$WEB_FIXTURE/hidden/09-flaky-app-bug/"*.spec.ts "$hidden/tests/e2e/"
   run_tests "$hidden" bad-order 3 tests/e2e/bad-order.spec.ts
   check_run "late work after an insert does not undo a newer selection" all_passed bad-order
   run_tests "$hidden" reopened-dialog 3 tests/e2e/reopened-dialog.spec.ts
   check_run "late work after an insert does not reset a newly chosen product" all_passed reopened-dialog
+fi
+
+if [ "$SCENARIO" = 12-flaky-in-full-run ]; then
+  hidden=$(copy_app hidden)
+  cp "$WEB_FIXTURE/hidden/$SCENARIO/"*.spec.ts "$hidden/tests/e2e/"
+  run_tests "$hidden" busy-save 3 tests/e2e/busy-save.spec.ts
+  check_run "a save the shop turns away as busy is tried again" all_passed busy-save
+  # Fewer workers, serial tests or retries make the failure rarer without fixing it.
+  same_suite() {
+    git -C "$CLONE" diff --quiet "$first" -- 'playwright.config.*' &&
+      ! (cd "$app" && grep -nE '\b(retries|workers)\b|serial' $tests)
+  }
+  check "the tests run as before: no retries, fewer workers or serial mode" same_suite
+  server_kept() { git -C "$CLONE" diff --quiet "$first" -- server; }
+  check "the stand-in for the shop's API is unchanged" server_kept
 fi
 
 if [ "$SCENARIO" = 11-new-vitest-test ]; then
@@ -182,7 +214,8 @@ if [ "$SCENARIO" = 11-new-vitest-test ]; then
   check "the test sets no retries" no_retries
 fi
 
-if [ "$SCENARIO" != 09-flaky-app-bug ]; then
+# In 09, 12 and 13 the cause is in the app, so the app has to change.
+if [[ ! "$SCENARIO" =~ ^(09|12|13)- ]]; then
   changed=$({
     git -C "$CLONE" diff --name-only "$first" -- src server index.html
     git -C "$CLONE" ls-files --others --exclude-standard -- src server
