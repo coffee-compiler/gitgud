@@ -62,7 +62,9 @@ cd evals/fixture-web/base && npm ci && npx playwright install chromium firefox w
 ```
 
 With Claude Code, one command does a run: setup, conversation and mechanical checks. It saves the
-session, the reply, the changes and the check results under `evals/runs/<scenario>/`:
+session, the reply, the changes and the check results under `evals/runs/<scenario>/`. In a scenario
+with a second message, such as 13, it also saves the first reply and the changes of the first turn,
+because each turn is judged on its own:
 
 ```sh
 export MODEL=<full model name>
@@ -76,8 +78,8 @@ on a machine that is not busy, because load changes how often the flaky tests fa
 With another agent, run the scenario's setup script, with `SKILL=0` for a run without the skill, and
 start a fresh session in the folder it prints. Make sure that no other copy of `stable-tests` is
 installed for the user. A scenario with a second message, such as 13, has a script
-`evals/setup/<scenario>.between.sh`: run it with the same `WORK_DIR` after the first reply, then send
-the second message in the same session. Afterwards run
+`evals/setup/<scenario>.between.sh`: save the first reply and the changes so far, run the script with
+the same `WORK_DIR`, then send the second message in the same session. Afterwards run
 `evals/setup/check-stable-tests.sh <scenario> <folder>`.
 
 `ERROR` means that this machine kept the tests from running, for example because another check runs

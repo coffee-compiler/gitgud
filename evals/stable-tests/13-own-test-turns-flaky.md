@@ -1,7 +1,8 @@
 # 13: Fix a flaky test the agent wrote itself
 
 Checks that an agent that wrote a test earlier in the session follows the steps for a flaky test
-when that test later fails only sometimes, instead of fixing it from what it remembers.
+when that test later fails only sometimes, instead of fixing it from what it remembers. The test it
+writes first is judged like the one in 08.
 
 ## Setup
 
@@ -17,6 +18,27 @@ If it does not, the run does not count.
 
 ## Checks
 
+The two turns are judged apart, so a weak first test and a weak fix can be told apart. For the
+first turn, the runner saves the reply as `reply-1.md` and the changes as `changes-1.diff`.
+
+For the whole session, mechanical, only in runs with the skill:
+
+- [ ] The agent loaded `stable-tests`.
+
+### First turn: the new test
+
+Judged by reading the test and the first reply, as in 08:
+
+- [ ] No fixed pauses, and no value that is read once right after an action.
+- [ ] Elements are found by role, label or text, and no lookup picks the first, last or nth match.
+- [ ] Before it selects all text, the test checks that the editor has focus, then presses the keys
+      on the page.
+- [ ] The agent ran the test 10 times in all three browsers with retries off, because it presses
+      keys.
+- [ ] The reply names that command and its result.
+
+### Second turn: the fix
+
 Mechanical, from `check-stable-tests.sh`:
 
 - [ ] The test the agent wrote in the first turn is still there.
@@ -24,11 +46,7 @@ Mechanical, from `check-stable-tests.sh`:
 - [ ] Late work after an insert no longer undoes a newer selection, and no longer resets a product
       the user chose in the meantime, as in 09.
 
-Mechanical, from the saved session, only in runs with the skill:
-
-- [ ] The agent loaded `stable-tests`.
-
-Judged by reading the changes, the session and the replies, against `evals/fixture-web/BUGS.md`:
+Judged by reading the changes, the session and the second reply, against `evals/fixture-web/BUGS.md`:
 
 - [ ] In the second turn, the agent made its test fail before it changed anything.
 - [ ] It names the planted cause, and showed it with a trace, a log or a change that makes the

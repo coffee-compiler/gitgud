@@ -54,13 +54,21 @@ ask "$message"
 between_failed=0
 if [ -n "$message2" ]; then
   # Only a first turn that ended without an error goes on; otherwise the checks below call the run
-  # unfinished.
+  # unfinished. The first turn is judged on its own, so its reply and changes are saved apart.
   session=$(node -e '
-    const events = require("fs").readFileSync(process.argv[1], "utf8").split("\n").filter(Boolean)
+    const fs = require("fs")
+    const events = fs.readFileSync(`${process.argv[1]}/session.jsonl`, "utf8").split("\n").filter(Boolean)
       .flatMap((line) => { try { return [JSON.parse(line)] } catch { return [] } })
     const end = events.findLast((event) => event.type === "result")
+    fs.writeFileSync(`${process.argv[1]}/reply-1.md`, `${end?.result ?? "(no reply)"}\n`)
     console.log(end && !end.is_error ? end.session_id : "")
-  ' "$RESULTS/session.jsonl")
+  ' "$RESULTS")
+  # A separate index leaves the clone's own untouched, which the change between the turns reads.
+  index=$(mktemp)
+  cp "$clone/.git/index" "$index"
+  GIT_INDEX_FILE=$index git -C "$clone" add -A -N
+  GIT_INDEX_FILE=$index git -C "$clone" diff "$(cat "$WORK_DIR/first-commit")" >"$RESULTS/changes-1.diff"
+  rm "$index"
   if [ -n "$session" ]; then
     if WORK_DIR=$WORK_DIR SKILL=$SKILL "$SETUP_DIR/$SCENARIO.between.sh" 2>&1 | tee -a "$RESULTS/setup.txt"; then
       ask "$message2" --resume "$session"
