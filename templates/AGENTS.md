@@ -1,11 +1,11 @@
 # Working agreements
 
 These rules apply to new and changed work. Don't rewrite existing code only to match them.
-Rules added for this project win over the general rules below. If a skill conflicts with this file, this file wins.
+The rules under [This project](#this-project) win over the general rules. If a skill conflicts with this file, this file wins.
 
 ## Working with the user
 
-- Prefer concise answers. Elaborate further details if the user requests more information.
+- Prefer concise answers. Give more detail when the user asks for it.
 - Answer a question without changing anything, including "can you…?" and "could you…?". Suggest a useful next step and wait for a yes.
 - Check facts with a command before stating them, such as whether a file is committed. If a result is surprising or a search fails, investigate instead of guessing an explanation.
 - Put commands the user should run in their own code block, one block per step.
@@ -31,6 +31,8 @@ Rules added for this project win over the general rules below. If a skill confli
 - In a monorepo, `setup`, `development` and `deployment` go in the root `docs/` folder, and `components` and `implementation` in the `docs/` folder of the package they describe. Two exceptions:
   - What applies only to one package, such as running a service on its own, goes with that package.
   - What spans several packages, such as the overall architecture, goes in the root.
+- Record decisions that are hard to reverse in `docs/adr/`, one page per decision.
+- Create a page only when there is something to write. A short README is enough for a small project.
 - Start with one page per topic, such as `docs/setup.md`. Make it a folder once it needs several pages.
 - Describe behavior. Don't name functions, constants or variables, and don't copy exact timings, counts or sizes from the code unless the reader needs them.
 - Do give exact values for settings someone enters by hand.
@@ -48,9 +50,10 @@ Rules added for this project win over the general rules below. If a skill confli
 
 ## Data and APIs
 
+- In an existing schema or API, follow its naming, even where it differs from these rules.
 - Table names are singular. Columns don't repeat their own table's name.
-- Never use floating-point columns. Store exact integers in a fixed unit, a numerator and denominator, or text. The only exception is a source that is already floating point. State where you use it and why.
-- Put units in column and field names. If the data follows a standard, keep the standard's names.
+- Never use floating-point columns. Store exact integers in a fixed unit, a numerator and denominator, or text. The only exception is a source that is already floating point. State where you use this exception and why.
+- Put units in column and field names. If the data follows a standard, use its name and add the unit: `exposure_time_seconds` for `ExposureTime`.
 - Keep the data model vendor-neutral. Map vendor-specific input to generic fields where it is read.
 - Order query parameters with required ones first, then optional ones, each group alphabetically.
 - In replies and reviews, name requests by method and path, such as `GET /api/items`, not "the list request".
@@ -64,3 +67,7 @@ Rules added for this project win over the general rules below. If a skill confli
 ## Agents and skills
 
 - Don't edit installed copies of skills. Change them at their source, then update the copy.
+
+## This project
+
+<!-- Add the rules of this project here. -->
