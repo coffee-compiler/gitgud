@@ -20,7 +20,8 @@ Rules added for this project win over the general rules below. If a skill confli
 
 - Update the docs in the same change as the behavior they describe.
 - Document a feature only on the page about it. Another page may name and link it where it lists its own parts.
-- Keep the project's existing docs structure. If it has none, sort docs by topic:
+- Keep the project's existing docs structure. The rules on topics and folders below are only for projects that have none.
+- Sort docs by topic:
   - `setup`: getting a new machine and its tools ready
   - `development`: daily work, such as running locally, tests and formatting
   - `deployment`: deploying, environments, limits and security settings
