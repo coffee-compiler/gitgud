@@ -20,7 +20,17 @@ Rules added for this project win over the general rules below. If a skill confli
 
 - Update the docs in the same change as the behavior they describe.
 - Document a feature only on the page about it. Another page may name and link it where it lists its own parts.
-- Keep docs about one package with that package, and docs about the whole project in the root `docs/` folder.
+- Keep the project's existing docs structure. If it has none, sort docs by topic:
+  - `setup`: getting a new machine and its tools ready
+  - `development`: daily work, such as running locally, tests and formatting
+  - `deployment`: deploying, environments, limits and security settings
+  - `components`: what each part of the product does, as its users see it
+  - `implementation`: how it works, such as architecture and API
+- In a project with one package, all topics go in the root `docs/` folder.
+- In a monorepo, `setup`, `development` and `deployment` go in the root `docs/` folder, and `components` and `implementation` in the `docs/` folder of the package they describe. Two exceptions:
+  - What applies only to one package, such as running a service on its own, goes with that package.
+  - What spans several packages, such as the overall architecture, goes in the root.
+- Start with one page per topic, such as `docs/setup.md`. Make it a folder once it needs several pages.
 - Describe behavior. Don't name functions, constants or variables, and don't copy exact timings, counts or sizes from the code unless the reader needs them.
 - Do give exact values for settings someone enters by hand.
 
