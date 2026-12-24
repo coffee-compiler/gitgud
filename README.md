@@ -116,9 +116,9 @@ working with the user, what to ask first, documentation, code, data and APIs, te
 skills.
 
 Copy it into the root of the project as `AGENTS.md` and commit it, so it also works in cloud
-sessions. Remove what does not fit the project, and add its own rules under "This project" at the
-end, where they win over the general rules. If the project already has an `AGENTS.md`, move its
-rules there. Copies do not update when the template changes.
+sessions. Remove or change general rules that do not fit the project or contradict its own rules,
+and add its own rules under "This project" at the end. If the project already has an `AGENTS.md`,
+move its rules there. Copies do not update when the template changes.
 
 For Claude Code, also add a `CLAUDE.md` with this line, or add the line to the existing one:
 

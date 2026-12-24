@@ -31,7 +31,6 @@ The rules under [This project](#this-project) win over the general rules. If a s
 - In a monorepo, `setup`, `development` and `deployment` go in the root `docs/` folder, and `components` and `implementation` in the `docs/` folder of the package they describe. Two exceptions:
   - What applies only to one package, such as running a service on its own, goes with that package.
   - What spans several packages, such as the overall architecture, goes in the root.
-- Record decisions that are hard to reverse in `docs/adr/`, one page per decision.
 - Create a page only when there is something to write. A short README is enough for a small project.
 - Start with one page per topic, such as `docs/setup.md`. Make it a folder once it needs several pages.
 - Describe behavior. Don't name functions, constants or variables, and don't copy exact timings, counts or sizes from the code unless the reader needs them.
