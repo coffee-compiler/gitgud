@@ -1,7 +1,7 @@
 # Working agreements
 
 These rules apply to new and changed work. Don't rewrite existing code only to match them.
-The rules under [This project](#this-project) win over the general rules. If a skill conflicts with this file, this file wins.
+If a skill conflicts with this file, this file wins.
 
 ## Working with the user
 
@@ -20,7 +20,7 @@ The rules under [This project](#this-project) win over the general rules. If a s
 
 - Update the docs in the same change as the behavior they describe.
 - Document a feature only on the page about it. Another page may name and link it where it lists its own parts.
-- Keep the project's existing docs structure. The rules on topics and folders below are only for projects that have none.
+- If the project already sorts its docs in another way, keep that and skip the rules on topics and folders below.
 - Sort docs by topic:
   - `setup`: getting a new machine and its tools ready
   - `development`: daily work, such as running locally, tests and formatting
@@ -66,7 +66,3 @@ The rules under [This project](#this-project) win over the general rules. If a s
 ## Agents and skills
 
 - Don't edit installed copies of skills. Change them at their source, then update the copy.
-
-## This project
-
-<!-- Add the rules of this project here. -->
