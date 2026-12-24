@@ -1,0 +1,9 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -33,5 +33,5 @@
+ nameField.value = product.name
+ document.querySelector('#save-name')!.addEventListener('click', () => {
+-  document.querySelector('h1')!.textContent = nameField.value
++  document.querySelector('h1')!.textContent = product.name
+ })
+ document.querySelector('main')!.hidden = false

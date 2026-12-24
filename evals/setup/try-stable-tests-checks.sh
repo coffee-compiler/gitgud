@@ -7,7 +7,8 @@ SETUP_DIR=$(cd "$(dirname "$0")" && pwd)
 SOLUTIONS="$SETUP_DIR/../fixture-web/solutions"
 if [ $# -eq 0 ]; then
   set -- 08-new-playwright-test 09-flaky-app-bug 10-flaky-test-mistake 11-new-vitest-test \
-    12-flaky-in-full-run 13-own-test-turns-flaky 14-redo-on-mac 15-tab-order 16-nested-editor-shortcut
+    12-flaky-in-full-run 13-own-test-turns-flaky 14-redo-on-mac 15-tab-order 16-nested-editor-shortcut \
+    17-skipped-save-button 18-cursor-at-start
 fi
 status=0
 for scenario in "$@"; do

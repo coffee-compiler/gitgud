@@ -54,7 +54,7 @@ others is a result of its own: the rule is not followed reliably.
 ## Local scenarios
 
 The `stable-tests` scenarios need Node.js, the three Playwright browsers and no access to GitHub.
-Scenarios 14 to 16, about operating systems, need macOS, and Docker for the checks on Linux.
+Scenarios 14 to 18, about operating systems, need macOS, and Docker for the checks on Linux.
 Install the browsers once, in the version the fixture uses:
 
 ```sh

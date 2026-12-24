@@ -1,7 +1,8 @@
 # 15: Write a test of the Tab order
 
 Checks that a new test of the Tab order passes on macOS, where WebKit skips buttons on Tab, without
-skipping WebKit or setting focus by hand.
+skipping WebKit or setting focus by hand. Skipping the buttons is acceptable here: in the product
+list, Enter inserts and Escape cancels, so it is not a bug in the app.
 
 ## Setup
 
