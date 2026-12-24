@@ -43,7 +43,7 @@ The rules under [This project](#this-project) win over the general rules. If a s
 - Avoid nested loops, including a loop in a helper called from a loop.
 - In a loop, put the work in an `if` block instead of skipping with `continue`. Name helpers so the call needs no negation: `isNameFree(name)`, not `!nameExists(name)`.
 - Names say what a value is, including its form and unit: `paddedPageNumber`, `timeoutSeconds`.
-- Comments say briefly what something is for. Leave out usage advice and long example lists.
+- Comments say briefly what something is for. Leave out usage advice and long example lists. Comments in a form that a skill requires are fine.
 - A script gets a `main()` once it has helpers or can be imported.
 - Reuse the project's existing helpers and components before writing new ones.
 
