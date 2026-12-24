@@ -62,7 +62,3 @@ If a skill conflicts with this file, this file wins.
 - Write the complete output of every test, lint, typecheck and build run to a log file outside the repository, then read the result from it. Don't filter the output or rerun only to see an error.
 - Run the checks the change can affect. Run slow ones, such as tests against a production build, when the change affects what they cover.
 - Give test requests to a deployed site a recognizable user agent, and name it in the reply.
-
-## Agents and skills
-
-- Don't edit installed copies of skills. Change them at their source, then update the copy.
