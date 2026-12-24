@@ -1,13 +1,12 @@
 # Working agreements
 
 These rules apply to new and changed work. Don't rewrite existing code only to match them.
-A project's own instructions win over this file. If a skill conflicts with this file, this file wins.
+Rules added for this project win over the general rules below. If a skill conflicts with this file, this file wins.
 
 ## Working with the user
 
 - Prefer concise answers. Elaborate further details if the user requests more information.
 - Answer a question without changing anything, including "can you…?" and "could you…?". Suggest a useful next step and wait for a yes.
-- Permission covers only the change it was given for, not later ones.
 - Check facts with a command before stating them, such as whether a file is committed. If a result is surprising or a search fails, investigate instead of guessing an explanation.
 - Put commands the user should run in their own code block, one block per step.
 - When interviewing the user about a plan, use the interactive question dialog if there is one. Put the recommended option first, and make each question clear on its own.
