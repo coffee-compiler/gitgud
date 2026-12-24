@@ -20,6 +20,7 @@ The rules and their reasons are in [../SKILL.md](../SKILL.md). This page only na
 
 - The waiting rules apply as in Playwright. Use the retrying `await expect.element(locator).toBeVisible()` (or `toHaveTextContent`, `toHaveValue` and so on), not `expect(element)` on a value read once.
 - Find elements with `page.getByRole`, `getByLabelText`, `getByText`, `getByTestId` from `vitest/browser` (older versions: `@vitest/browser/context`), and act with its `userEvent`, which drives the real browser.
+- Keys and focus differ between operating systems as in Playwright: read "Operating systems" in [playwright.md](playwright.md) for the differences. `userEvent.keyboard` writes keys in its own way, such as `{Shift>}{Tab}{/Shift}`.
 
 ## Independent tests
 

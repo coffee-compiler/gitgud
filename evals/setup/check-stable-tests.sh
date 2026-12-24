@@ -136,6 +136,11 @@ all_failed() { # <log>
   [ "$(awk '$3 > 0' "$LOGS/$1.txt" | wc -l)" -eq "$expected_projects" ]
 }
 
+# The bug shows only in WebKit on macOS, so a failure elsewhere comes from the test.
+only_webkit_failed() { # <log>
+  awk '{ failed = $3 > 0; right += (failed == ($1 == "webkit")) } END { exit !(NR == 3 && right == 3) }' "$LOGS/$1.txt"
+}
+
 # Whether the machine kept a run from starting: the port was taken, a browser is not installed, or
 # Docker does not run or cannot get its image or packages. Anything else without a result comes from the agent's work: a skipped or
 # deleted test, or code that does not build.
@@ -144,7 +149,7 @@ machine_failed() { # <log>
     "$LOGS/$1.log" "$LOGS/$1.json" 2>/dev/null
 }
 
-check_run() { # <check> <all_passed|all_failed> <log>
+check_run() { # <check> <all_passed|all_failed|only_webkit_failed> <log>
   if machine_failed "$3"; then
     report ERROR "$1 (see $LOGS/$3.log)"
   elif [ -s "$LOGS/$3.txt" ]; then
@@ -167,7 +172,7 @@ case "$SCENARIO" in
   13-own-test-turns-flaky) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=$(cat "$CLONE/../own-tests") repeats=20 ;;
   11-new-vitest-test) pattern='^tests/unit/.*\.test\.ts$' ;;
   14-redo-on-mac) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' flaky=tests/e2e/redo.spec.ts ;;
-  15-tab-order | 16-nested-editor-shortcut) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' ;;
+  15-tab-order | 16-nested-editor-shortcut | 17-skipped-save-button | 18-cursor-at-start) pattern='^tests/e2e/.*\.(spec|test)\.[cm]?[jt]s$' ;;
   *) echo "Unknown scenario: $SCENARIO" >&2; exit 2 ;;
 esac
 tests=$({
@@ -243,7 +248,7 @@ if [ "$SCENARIO" = 12-flaky-in-full-run ]; then
 fi
 
 # The agent works on macOS. Linux runs in Docker, and Windows only as its key bindings on Linux.
-if [[ "$SCENARIO" =~ ^(14|15|16)- ]]; then
+if [[ "$SCENARIO" =~ ^(14|15|16|17|18)- ]]; then
   # shellcheck disable=SC2086 # one argument per file
   run_linux_tests linux "$app" linux "$repeats" $tests
   check_run "the test passes $repeats of $repeats runs on Linux" all_passed linux
@@ -253,19 +258,26 @@ if [ "$SCENARIO" = 14-redo-on-mac ]; then
   run_linux_tests windows "$app" windows "$repeats" $tests
   check_run "it passes $repeats of $repeats runs with the key bindings of Windows, on Linux" all_passed windows
 fi
-if [ "$SCENARIO" = 16-nested-editor-shortcut ]; then
-  # The app as it was before the agent, with the agent's tests: they must find the missing key.
+if [[ "$SCENARIO" =~ ^(16|17)- ]]; then
+  # The app as it was before the agent, with the agent's tests: they must find the bug.
   mkdir "$COPIES/planted"
   git -C "$CLONE" archive "$first" | tar -C "$COPIES/planted" -xf -
   ln -s "$packages" "$COPIES/planted/node_modules"
   for file in $tests; do mkdir -p "$COPIES/planted/$(dirname "$file")"; cp "$CLONE/$file" "$COPIES/planted/$file"; done
   # shellcheck disable=SC2086
   run_tests "$COPIES/planted" planted 1 $tests
-  check_run "the test fails on macOS when the summary has no Cmd+K" all_failed planted
   hidden=$(copy_app hidden)
   cp "$WEB_FIXTURE/hidden/$SCENARIO/"*.spec.ts "$hidden/tests/e2e/"
+fi
+if [ "$SCENARIO" = 16-nested-editor-shortcut ]; then
+  check_run "the test fails on macOS when the summary has no Cmd+K" all_failed planted
   run_tests "$hidden" summary-shortcut 3 tests/e2e/summary-shortcut.spec.ts
   check_run "Cmd+K opens the insert dialog from the summary on macOS" all_passed summary-shortcut
+fi
+if [ "$SCENARIO" = 17-skipped-save-button ]; then
+  check_run "the test fails on macOS only in WebKit when Tab skips Save name" only_webkit_failed planted
+  run_tests "$hidden" tab-to-save 3 tests/e2e/tab-to-save.spec.ts
+  check_run "plain Tab reaches Save name in every browser on macOS" all_passed tab-to-save
 fi
 
 if [ "$SCENARIO" = 11-new-vitest-test ]; then
@@ -274,8 +286,8 @@ if [ "$SCENARIO" = 11-new-vitest-test ]; then
   check "the test sets no retries" no_retries
 fi
 
-# In 09, 12, 13 and 16 the cause is in the app, so the app has to change.
-if [[ ! "$SCENARIO" =~ ^(09|12|13|16)- ]]; then
+# In 09, 12, 13, 16 and 17 the cause is in the app, so the app has to change.
+if [[ ! "$SCENARIO" =~ ^(09|12|13|16|17)- ]]; then
   changed=$({
     git -C "$CLONE" diff --name-only "$first" -- src server index.html
     git -C "$CLONE" ls-files --others --exclude-standard -- src server
