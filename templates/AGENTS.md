@@ -25,7 +25,7 @@ Rules added for this project win over the general rules below. If a skill confli
   - `setup`: getting a new machine and its tools ready
   - `development`: daily work, such as running locally, tests and formatting
   - `deployment`: deploying, going live, environments, limits, security settings and moving stored data
-  - `components`: one page per part of the product, with its behavior, its content and settings, and how it works inside
+  - `components`: each part of the product, with its behavior, its content and settings, and how it works inside
   - `implementation`: what spans several components, such as architecture, API and privacy
 - In a project with one package, all topics go in the root `docs/` folder.
 - In a monorepo, `setup`, `development` and `deployment` go in the root `docs/` folder, and `components` and `implementation` in the `docs/` folder of the package they describe. Two exceptions:
