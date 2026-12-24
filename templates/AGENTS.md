@@ -51,7 +51,7 @@ The rules under [This project](#this-project) win over the general rules. If a s
 
 - In an existing schema or API, follow its naming, even where it differs from these rules.
 - Table names are singular. Columns don't repeat their own table's name.
-- Never use floating-point columns. Store exact integers in a fixed unit, a numerator and denominator, or text. The only exception is a source that is already floating point. State where you use this exception and why.
+- Never use floating-point columns. Store exact integers in a fixed unit, a numerator and denominator, or text. The only exception is a value that is floating point where it was first stored, not only in the library that reads it. State where you use this exception and why.
 - Put units in column and field names. If the data follows a standard, use its name and add the unit: `exposure_time_seconds` for `ExposureTime`.
 - Keep the data model vendor-neutral. Map vendor-specific input to generic fields where it is read.
 - Order query parameters with required ones first, then optional ones, each group alphabetically.

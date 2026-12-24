@@ -111,9 +111,7 @@ ln -s ../../.agents/skills/stable-tests .claude/skills/stable-tests
 
 ## Agent instructions template
 
-[`templates/AGENTS.md`](templates/AGENTS.md) holds general rules for agents that fit any project:
-working with the user, what to ask first, documentation, code, data and APIs, testing, and handling
-skills.
+[`templates/AGENTS.md`](templates/AGENTS.md) holds general rules for agents that fit any project.
 
 Copy it into the root of the project as `AGENTS.md` and commit it, so it also works in cloud
 sessions. Remove or change general rules that do not fit the project or contradict its own rules,
