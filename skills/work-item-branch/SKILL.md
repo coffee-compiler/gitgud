@@ -1,14 +1,16 @@
 ---
 name: work-item-branch
 description: >
-  Find, name, create, check out, rename or update the branch of a GitLab work item, and state which
-  branch is checked out. Use when files will be changed for a work item, when the user asks to commit on
+  Find, name, create, check out, rename or update the branch of a GitLab work item or GitHub issue,
+  and state which branch is checked out. Use when files will be changed for a work item, when the user asks to commit on
   `main`, when a work item's branch is created, renamed or updated, and before stating or asking anything
   that depends on the current branch.
-  Do not use when the current project folder does not contain a git repository that is pushed to GitLab.
+  Do not use when the current project folder does not contain a git repository that is pushed to GitLab or GitHub.
 ---
 
 # Work item branch
+
+A work item is a GitLab work item or a GitHub issue. The platform is the one the project folder is pushed to.
 
 Never guess the work item. If it is not known, ask for it before getting a branch ready.
 
@@ -22,13 +24,15 @@ A read already made for that statement can be reused until you tell the user or 
 
 ## When a branch is required
 
-Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a GitLab work item stops once the work item is created or updated. It does not fetch, create a branch, or check out.
+Create, check out, or rename a branch only when this turn will change files in the repository. A turn that only creates or updates a work item stops once the work item is created or updated. It does not fetch, create a branch, or check out.
 
 A request to commit on `main` counts as a turn that changes files in the repository, once its work item is chosen.
 
 ## Branch name
 
 `<number>-<slug>`. Lowercase the work item title, turn every run of non-letters and non-digits into one hyphen, and strip hyphens from both ends. Example: `Add lightbox.` is `42-add-lightbox`.
+
+On GitHub, issues and pull requests share one number sequence. `<number>` is the issue number, never the pull request number.
 
 ## Work item on a differently named branch
 
@@ -37,8 +41,8 @@ When the user chooses an existing work item while the current branch is not `mai
 1. Stay on the current branch and use it for this work item.
 2. Rename the branch to `<number>-<slug>`. The wording of this option depends on the branch:
    - Not pushed: "Rename the branch". Rename it locally.
-   - Pushed, no merge request: "Rename locally and on the remote". Rename it locally, push the new name with `-u`, then delete the old remote branch.
-   - Pushed, with a merge request: "Rename locally and on the remote and create a new merge request". Rename it locally, push the new name with `-u`, open a new merge request with `Closes #<n>` in its description (if one already exists for the new name, use that one), close the old merge request with a note linking the new one, then delete the old remote branch.
+   - Pushed, no merge request or pull request: "Rename locally and on the remote". Rename it locally, push the new name with `-u`, then delete the old remote branch.
+   - Pushed, with a merge request or pull request: "Rename locally and on the remote and create a new merge request or pull request". Rename it locally, push the new name with `-u`, open a new merge request or pull request with `Closes #<n>` in its description (if one already exists for the new name, use that one), close the old merge request or pull request with a note linking the new one, then delete the old remote branch. Delete the old branch last, because GitHub closes a pull request when its head branch is deleted. In the option text, use only the term for the platform.
 
 ## Update branches
 
