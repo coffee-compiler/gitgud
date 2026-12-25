@@ -6,7 +6,7 @@ The skills that fit this repo are symlinked into `.claude/skills/`, so agents wo
 version in the checkout: `work-item-writing`, `quick-read-only-review`, `quick-review-posting` and
 `branch-switch-safety`. On a branch that changes one of them, the agent follows that change.
 
-The GitLab-only skills and `stable-tests` are not linked, because they do not apply to this repo.
+The paused work item and branch skills (except `branch-switch-safety`) and `stable-tests` are not linked in this repo.
 
 ## Goals of the skills
 
