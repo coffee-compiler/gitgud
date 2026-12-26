@@ -29,10 +29,10 @@ developed.
 
 | Skill | What it is for | Works with | State |
 |---|---|---|---|
-| [`work-item`](skills/work-item/SKILL.md) | Finding, creating and editing work items, and the gate before changing files | GitLab | Paused |
-| [`work-item-branch`](skills/work-item-branch/SKILL.md) | Finding, naming, creating and updating the branch of a work item | GitLab | Paused |
-| [`commit-and-merge-request`](skills/commit-and-merge-request/SKILL.md) | Commit messages, pushing and opening merge requests | GitLab | Paused |
-| [`gitlab-access`](skills/gitlab-access/SKILL.md) | What to do when GitLab is not authorized | GitLab | Paused |
+| [`work-item`](skills/work-item/SKILL.md) | Finding, creating and editing work items, and the gate before changing files | GitLab, GitHub | Paused |
+| [`work-item-branch`](skills/work-item-branch/SKILL.md) | Finding, naming, creating and updating the branch of a work item | GitLab, GitHub | Paused |
+| [`commit-and-merge-request`](skills/commit-and-merge-request/SKILL.md) | Commit messages, pushing and opening merge requests or pull requests | GitLab, GitHub | Paused |
+| [`gitlab-access`](skills/gitlab-access/SKILL.md) | What to do when GitLab or GitHub is not authorized | GitLab, GitHub | Paused |
 | [`branch-switch-safety`](skills/branch-switch-safety/SKILL.md) | Protecting uncommitted changes and local commits on `main` when branches change | Any git repository | Paused |
 
 ### States
@@ -54,8 +54,9 @@ States are updated in the same change that changes a skill's maturity.
 - **Reviews**: a git repository. To post reviews on merge requests or pull requests, the agent needs
   access to GitLab or GitHub.
 - **Testing**: a project that uses Playwright or vitest.
-- **GitLab workflow** (paused): a git repository pushed to GitLab, and a GitLab MCP server connected
-  to the agent with access to that project. `branch-switch-safety` works without GitLab.
+- **Work items and branches** (paused): a git repository pushed to GitLab or GitHub. For GitLab, a
+  GitLab MCP server connected to the agent with access to that project. For GitHub, a GitHub MCP
+  server or a signed-in `gh` CLI. `branch-switch-safety` works without either.
 
 ### Installing
 
@@ -81,7 +82,7 @@ Testing:
 npx skills add coffee-compiler/gitgud --skill stable-tests --copy
 ```
 
-GitLab workflow (work items, branches, commits and merge requests). These skills are paused, see
+Work items and branches (also commits, merge requests and pull requests). These skills are paused, see
 [States](#states):
 
 ```sh
